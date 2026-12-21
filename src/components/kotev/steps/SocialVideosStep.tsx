@@ -22,7 +22,7 @@ export type SocialActivity =
       question: string;
       /** Each answer can open with an emoji, shown large, or a picture: picture answers show as
        *  cards side by side, the picture above the text. */
-      answers: { text: string; icon?: string; image?: string; /** CSS object-position, so a tall card keeps the picture's subject in view. */ imageFocus?: string; /** "contain" shows the whole picture (for objects on white). */ imageFit?: "contain" }[];
+      answers: { text: string; icon?: string; image?: string; /** A 4:3 version made for phones, shown instead of cropping `image`. */ phoneImage?: string; /** CSS object-position, so a tall card keeps the picture's subject in view. */ imageFocus?: string; /** "contain" shows the whole picture (for objects on white). */ imageFit?: "contain" }[];
       correct: number;
       /** Shown once the right answer is picked. */
       explain?: string;
@@ -288,13 +288,16 @@ export function ChoiceActivity({
               )}
             >
               {a.image && (
-                <img
-                  src={a.image}
-                  alt=""
-                  style={{ objectPosition: a.imageFocus, objectFit: a.imageFit }}
-                  draggable={false}
-                  className="aspect-[4/3] w-full rounded-[12px] object-cover lg:aspect-auto lg:min-h-0 lg:flex-1 lg:rounded-[calc(var(--u)*0.729)]"
-                />
+                <picture className="contents">
+                  {a.phoneImage && <source media="(max-width: 767px)" srcSet={a.phoneImage} />}
+                  <img
+                    src={a.image}
+                    alt=""
+                    style={{ objectPosition: a.imageFocus, objectFit: a.imageFit }}
+                    draggable={false}
+                    className="aspect-[4/3] w-full rounded-[12px] object-cover lg:aspect-auto lg:min-h-0 lg:flex-1 lg:rounded-[calc(var(--u)*0.729)]"
+                  />
+                </picture>
               )}
               {/* With a picture, the mark sits on the picture's corner and the text under it. */}
               <span className={cn("flex items-center gap-3 lg:gap-[calc(var(--u)*0.729)]", !pictures && "contents")}>

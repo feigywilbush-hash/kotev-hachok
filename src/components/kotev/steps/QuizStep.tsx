@@ -41,7 +41,7 @@ export type QuizQuestion =
       kind: "pictures";
       question: string;
       /** Listed right to left as they appear on screen. */
-      answers: { text: string; image: string; imageFocus?: string }[];
+      answers: { text: string; image: string; /** A 4:3 version made for phones, shown instead of cropping `image`. */ phoneImage?: string; imageFocus?: string }[];
       correct: number;
     };
 
