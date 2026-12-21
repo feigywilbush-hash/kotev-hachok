@@ -17,10 +17,12 @@ export const softShadow =
 
 /** "חוק מספר N" in handwriting over the law's name in coral. A long name wraps with tight lines; the padding keeps a one-line name as tall as before. */
 export function LawTitle({ lawNumber, title, className }: { lawNumber: number; title: string; className?: string }) {
+  // Short titles ("אין כניסה!", "היררכיות") get a bigger size on phones; longer ones keep 48px so they don't wrap more.
+  const shortTitle = title.replace(/[!?]/g, "").length <= 9;
   return (
     <header className={cn("text-right motion-safe:animate-fade-up", className)}>
       <p className="font-hand text-[42px] leading-normal md:text-[56px] lg:text-[calc(var(--u)*5)]">חוק מספר {lawNumber}</p>
-      <h1 className="-mt-6 text-[48px] py-[0.2em] font-bold leading-[1.1] text-primary md:-mt-5 md:text-[64px] lg:-mt-[calc(var(--u)*2.969)] lg:py-[0.15em] lg:text-[calc(var(--u)*5.208)]">
+      <h1 className={cn("-mt-6 py-[0.2em] font-bold leading-[1.1] text-primary md:-mt-5 md:text-[64px] lg:-mt-[calc(var(--u)*2.969)] lg:py-[0.15em] lg:text-[calc(var(--u)*5.208)]", shortTitle ? "text-[56px]" : "text-[48px]")}>
         {title}
       </h1>
     </header>

@@ -39,9 +39,9 @@ export const lesson1: LessonContent = {
       kind: "pictures",
       question: "קבעתי עם יוני שאבוא אליו אחר הצהריים. אני מגיע לבית שלו והדלת סגורה.\nאם קבענו, זה אומר שאפשר פשוט לפתוח ולהיכנס? 🤔",
       answers: [
-        { image: "./assets/door-answer-open.webp", text: "אני אפתח את הדלת ואכנס לבד. יוני הזמין אותי, אז בטח אפשר להיכנס גם בלי לדפוק." },
-        { image: "./assets/door-answer-walk-in.webp", text: "לא פותחים דלת בלי לדפוק, אבל אם הדלת פתוחה אני פשוט אכנס." },
-        { image: "./assets/door-answer-knock.webp", text: "זה לא הבית שלי, אז אני אדפוק בדלת ואחכה שיפתחו לי ויזמינו אותי להיכנס." },
+        { image: "./assets/door-answer-open.webp", phoneImage: "./assets/door-answer-open-phone.webp", text: "אני אפתח את הדלת ואכנס לבד. יוני הזמין אותי, אז בטח אפשר להיכנס גם בלי לדפוק." },
+        { image: "./assets/door-answer-walk-in.webp", phoneImage: "./assets/door-answer-walk-in-phone.webp", text: "לא פותחים דלת בלי לדפוק, אבל אם הדלת פתוחה אני פשוט אכנס." },
+        { image: "./assets/door-answer-knock.webp", phoneImage: "./assets/door-answer-knock-phone.webp", text: "זה לא הבית שלי, אז אני אדפוק בדלת ואחכה שיפתחו לי ויזמינו אותי להיכנס." },
       ],
       correct: 2,
     },

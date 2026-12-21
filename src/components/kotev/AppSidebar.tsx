@@ -220,8 +220,16 @@ export function AppSidebar({ user, activeHref, onLogout }: AppSidebarProps) {
       </aside>
 
       <header className="sticky top-0 z-40 flex h-20 items-center justify-between bg-sidebar px-4 text-sidebar-foreground md:h-24 md:px-8 lg:hidden">
-        {/* The menu button and the points on the right; the logo mark on the left */}
+        {/* The logo mark on the right; the points and, at the far left, the menu button */}
+        <a href="/" aria-label="כותב החוק - דף הבית">
+          <LogoMark className="h-[38px] w-auto md:h-[46px]" />
+        </a>
         <div className="flex items-center gap-3 md:gap-4">
+          <PointsBadge
+            points={user.points}
+            className="h-10 min-w-[76px] gap-1 p-2 text-[18px] md:h-[49px] md:min-w-[90px] md:text-[20px]"
+            snailClassName="w-[34px] md:w-[42px]"
+          />
           <Sheet>
             <SheetTrigger
               className="flex size-10 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:size-12"
@@ -237,26 +245,18 @@ export function AppSidebar({ user, activeHref, onLogout }: AppSidebarProps) {
               <SidebarBody user={user} activeHref={activeHref} onLogout={onLogout} variant="drawer" />
             </SheetContent>
           </Sheet>
-          <PointsBadge
-            points={user.points}
-            className="h-10 min-w-[76px] gap-1 p-2 text-[18px] md:h-[49px] md:min-w-[90px] md:text-[20px]"
-            snailClassName="w-[34px] md:w-[42px]"
-          />
         </div>
-        <a href="/" aria-label="כותב החוק - דף הבית">
-          <LogoMark className="h-[38px] w-auto md:h-[46px]" />
-        </a>
       </header>
     </>
   );
 }
 
-/** Three lines of different lengths, aligned to the right (the menu button on mobile). */
+/** Three lines of different lengths, aligned to the left (the menu button on mobile, at the far left of the header). */
 function MenuIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 62 62" fill="none" aria-hidden="true" className={className}>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path
-        d="M54.2498 18.0837H20.6665C19.2405 18.0837 18.0832 16.9263 18.0832 15.5003C18.0832 14.0743 19.2405 12.917 20.6665 12.917H54.2498C55.6758 12.917 56.8332 14.0743 56.8332 15.5003C56.8332 16.9263 55.6758 18.0837 54.2498 18.0837ZM56.8332 31.0003C56.8332 29.5743 55.6758 28.417 54.2498 28.417H7.74984C6.32384 28.417 5.1665 29.5743 5.1665 31.0003C5.1665 32.4263 6.32384 33.5837 7.74984 33.5837H54.2498C55.6758 33.5837 56.8332 32.4263 56.8332 31.0003ZM56.8332 46.5003C56.8332 45.0743 55.6758 43.917 54.2498 43.917H30.9998C29.5738 43.917 28.4165 45.0743 28.4165 46.5003C28.4165 47.9263 29.5738 49.0837 30.9998 49.0837H54.2498C55.6758 49.0837 56.8332 47.9263 56.8332 46.5003Z"
+        d="M16 6.75H3C2.586 6.75 2.25 6.414 2.25 6C2.25 5.586 2.586 5.25 3 5.25H16C16.414 5.25 16.75 5.586 16.75 6C16.75 6.414 16.414 6.75 16 6.75ZM21.75 12C21.75 11.586 21.414 11.25 21 11.25H3C2.586 11.25 2.25 11.586 2.25 12C2.25 12.414 2.586 12.75 3 12.75H21C21.414 12.75 21.75 12.414 21.75 12ZM12.75 18C12.75 17.586 12.414 17.25 12 17.25H3C2.586 17.25 2.25 17.586 2.25 18C2.25 18.414 2.586 18.75 3 18.75H12C12.414 18.75 12.75 18.414 12.75 18Z"
         fill="#286B85"
       />
     </svg>
