@@ -648,10 +648,7 @@ export function NoEntryDriveGame({
       {/* Turn choice */}
       {showChoices && junction && phase !== "wrong" && (
         <div className="absolute inset-x-0 top-2 flex flex-col items-center gap-1.5 motion-safe:animate-fade-up md:top-4 md:gap-2 lg:top-[calc(var(--u)*1.042)] lg:gap-[calc(var(--u)*0.521)]">
-          <p className="rounded-full bg-card/85 px-3 py-0.5 text-[13px] md:text-[16px] lg:px-[calc(var(--u)*0.833)] lg:py-[calc(var(--u)*0.156)] lg:text-[calc(var(--u)*1.042)]">
-            לאן פונים?
-          </p>
-          <div className="flex gap-2 md:gap-3 lg:gap-[calc(var(--u)*0.729)]">
+          <div role="group" aria-label="לאן פונים?" className="flex gap-2 md:gap-3 lg:gap-[calc(var(--u)*0.729)]">
             {order
               .filter((d) => junction.options.includes(d))
               .map((d) => (
