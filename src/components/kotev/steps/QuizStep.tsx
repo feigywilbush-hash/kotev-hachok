@@ -119,13 +119,6 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
     );
   };
 
-  // A right answer moves on to the next question by itself, after the success sound and check mark.
-  useEffect(() => {
-    if (justSolved === null || justSolved !== index || last || q.kind === "knock") return;
-    const t = window.setTimeout(() => go(index + 1), 2000);
-    return () => window.clearTimeout(t);
-  }, [justSolved, index, last, q.kind]);
-
   useEffect(() => {
     if (!bubbles.length) return;
     const t = window.setTimeout(() => setBubbles((b) => b.slice(1)), 1100);
@@ -148,10 +141,16 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
     setKnockRound((k) => k + 1);
   };
 
-  // Questions move on by themselves; only the last one has buttons: the next step, and play again.
-  // The knock question doesn't move on by itself: knock again, or go on once it is solved.
+  // Every question but the last has a "next question" button, enabled once it is solved; the knock
+  // question also has "knock again". The last one has play again and the next step.
   const endButtons = (className?: string) =>
-    q.kind === "knock" && !last ? (
+    !last && q.kind !== "knock" ? (
+      <div className={cn("flex flex-col gap-3 md:flex-row md:gap-[14px] lg:gap-[calc(var(--u)*0.729)]", className)}>
+        <NavButton tone="next" onClick={() => solved && go(index + 1)} disabled={!solved} className="md:max-w-none md:flex-1 lg:w-auto">
+          לשאלה הבאה
+        </NavButton>
+      </div>
+    ) : q.kind === "knock" && !last ? (
       <div className={cn("flex flex-col gap-3 md:flex-row md:gap-[14px] lg:gap-[calc(var(--u)*0.729)]", className)}>
         <ReplayButton onClick={knockAgain} className="md:flex-1" />
         <NavButton tone="next" onClick={() => solved && go(index + 1)} disabled={!solved} className="md:max-w-none md:flex-1 lg:w-auto">
