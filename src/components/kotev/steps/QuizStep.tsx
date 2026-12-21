@@ -125,11 +125,6 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
     return () => window.clearTimeout(t);
   }, [bubbles]);
 
-  const replay = () => {
-    setSolvedSet(new Set());
-    go(0);
-  };
-
   const knockAgain = () => {
     setSolvedSet((s) => {
       const n = new Set(s);
@@ -142,7 +137,7 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
   };
 
   // Every question but the last has a "next question" button, enabled once it is solved; the knock
-  // question also has "knock again". The last one has play again and the next step.
+  // question also has "knock again". The last one has only the next step.
   const endButtons = (className?: string) =>
     !last && q.kind !== "knock" ? (
       <div className={cn("flex flex-col gap-3 md:flex-row md:gap-[14px] lg:gap-[calc(var(--u)*0.729)]", className)}>
@@ -159,7 +154,6 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
       </div>
     ) : last ? (
       <div className={cn("flex flex-col gap-3 md:flex-row md:gap-[14px] lg:flex-col lg:gap-[calc(var(--u)*0.729)]", className)}>
-        <ReplayButton onClick={replay} />
         <NextStepButton step={step} totalSteps={totalSteps} onNext={() => solved && onFinish?.()} disabled={!solved} />
       </div>
     ) : null;
