@@ -6,7 +6,8 @@ import type { TopicRound } from "@/components/kotev/steps/TopicBubbleStep";
 import type { SpaceRound } from "@/components/kotev/steps/SpaceChoiceStep";
 import type { SocialPart } from "@/components/kotev/steps/SocialVideosStep";
 
-type Picture = { src: string; alt: string };
+/** `phoneSrc`: an optional landscape version shown on phones instead of cropping `src`. */
+type Picture = { src: string; alt: string; phoneSrc?: string };
 
 /** Everything that changes from one law to the next; the five steps themselves are shared. */
 export type LessonContent = {
