@@ -73,7 +73,6 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
   const solved = solvedSet.has(index);
 
   // The question just answered right moves on by itself (not when coming back to an answered one).
-  const [justSolved, setJustSolved] = useState<number | null>(null);
 
   // The knock question stays put when it is solved (with confetti), and the learner can knock again.
   const [knockRound, setKnockRound] = useState(0);
@@ -84,7 +83,6 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
       const r = doorRef.current?.getBoundingClientRect();
       if (r) burstConfetti({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
     }
-    setJustSolved(index);
     onSolve?.(index);
   };
 
@@ -100,7 +98,6 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
   };
 
   const go = (to: number) => {
-    setJustSolved(null);
     setIndex(to);
     setWrong([]);
     setBubbles([]);
@@ -131,7 +128,6 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
       n.delete(index);
       return n;
     });
-    setJustSolved(null);
     setBubbles([]);
     setKnockRound((k) => k + 1);
   };
