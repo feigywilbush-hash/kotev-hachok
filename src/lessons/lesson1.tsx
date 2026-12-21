@@ -6,7 +6,7 @@ export const lesson1: LessonContent = {
   title: "אין כניסה!",
   cardImage: { src: "./assets/lesson-1.webp", alt: "ילד עם תיק על הגב מביט בשלט אין כניסה" },
   intro: {
-    image: { src: "./assets/intro-no-entry.webp", alt: "ילד עומד ליד שלט אין כניסה ומביט בו" },
+    image: { src: "./assets/intro-no-entry.webp", phoneSrc: "./assets/intro-no-entry-phone.webp", alt: "ילד עומד ליד שלט אין כניסה ומביט בו" },
     trafficText: "שלט ‘אין כניסה’ אוסר על הנהג להכנס לשטח מסוים. כניסה לשטח זה מהווה סכנה.",
     trafficWarning: "על נהג הנכנס בשלט אין כניסה לשלם קנס של כ - 500 ש”ח.",
     socialText: (

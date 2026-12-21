@@ -84,7 +84,7 @@ export function ReplayButton({ onClick, className }: { onClick: () => void; clas
 
 /** A photo in a white card with a tilted blue plate behind it. Width and placement come from className. */
 /** `wideOnPhone`: below md the photo is cropped to a landscape frame (and the plate tilts less) so it sits flatter in the page. */
-export function TiltedPhoto({ image, wideOnPhone = false, className }: { image: { src: string; alt: string }; wideOnPhone?: boolean; className?: string }) {
+export function TiltedPhoto({ image, wideOnPhone = false, className }: { image: { src: string; alt: string; phoneSrc?: string }; wideOnPhone?: boolean; className?: string }) {
   return (
     <figure className={cn("group relative motion-safe:animate-fade-in-scale motion-safe:[animation-delay:80ms]", className)}>
       <div
@@ -104,14 +104,20 @@ export function TiltedPhoto({ image, wideOnPhone = false, className }: { image: 
           softShadow,
         )}
       >
-        <img
-          src={image.src}
-          alt={image.alt}
-          className={cn(
-            "w-full rounded-[26px] object-cover lg:rounded-[calc(var(--u)*2.083)]",
-            wideOnPhone ? "aspect-[5/4] rounded-[30px] object-[50%_22%] md:aspect-[432/603] md:rounded-[26px] md:object-center" : "aspect-[432/603]",
-          )}
-        />
+        <picture>
+          {/* A landscape version made for phones, so nothing important is cropped there. */}
+          {wideOnPhone && image.phoneSrc && <source media="(max-width: 767px)" srcSet={image.phoneSrc} />}
+          <img
+            src={image.src}
+            alt={image.alt}
+            className={cn(
+              "w-full rounded-[26px] object-cover lg:rounded-[calc(var(--u)*2.083)]",
+              wideOnPhone
+                ? cn("aspect-[5/4] rounded-[30px] md:aspect-[432/603] md:rounded-[26px] md:object-center", image.phoneSrc ? "object-center" : "object-[50%_22%]")
+                : "aspect-[432/603]",
+            )}
+          />
+        </picture>
       </div>
     </figure>
   );
