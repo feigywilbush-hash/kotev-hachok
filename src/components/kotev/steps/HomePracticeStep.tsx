@@ -55,7 +55,7 @@ export function HomePracticeStep({ lawNumber, title, text, sheet, downloadHref, 
       <div ref={columnRef} className="contents lg:order-1 lg:flex lg:min-h-[calc(var(--u)*35.3)] lg:min-w-0 lg:flex-1 lg:flex-col">
         <LawTitle lawNumber={lawNumber} title={title} className="order-1" />
 
-        <div className="order-3 text-right text-[18px] leading-normal motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] md:text-[22px] lg:max-w-[calc(var(--u)*41.719)] lg:self-start lg:text-[calc(var(--u)*1.25)]">
+        <div className="order-3 max-md:order-2 text-right text-[18px] leading-normal motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] md:text-[22px] lg:max-w-[calc(var(--u)*41.719)] lg:self-start lg:text-[calc(var(--u)*1.25)]">
           {text}
         </div>
 

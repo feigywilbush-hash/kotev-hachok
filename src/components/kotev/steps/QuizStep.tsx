@@ -151,7 +151,7 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
           <LawTitle lawNumber={lawNumber} title={title} className="order-1" />
           <p
             key={`q${index}`}
-            className="order-2 whitespace-pre-line text-right text-[19px] font-bold leading-normal motion-safe:animate-fade-up md:text-[22px] lg:mt-[calc(var(--u)*0.833)] lg:text-[calc(var(--u)*1.25)]"
+            className="order-2 whitespace-normal text-right md:whitespace-pre-line text-[19px] font-bold leading-normal motion-safe:animate-fade-up md:text-[22px] lg:mt-[calc(var(--u)*0.833)] lg:text-[calc(var(--u)*1.25)]"
           >
             {q.question}
           </p>
@@ -281,10 +281,10 @@ export function NavButton({
         disabled={disabled}
         aria-label={children}
         title={children}
-        className="group flex shrink-0 items-center justify-center rounded-full bg-lime-soft p-3 transition-[filter,transform,opacity] duration-200 hover:brightness-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 md:p-4 lg:p-[calc(var(--u)*0.833)]"
+        className="group flex shrink-0 items-center justify-center rounded-full bg-lime-soft/50 p-3 transition-[filter,transform,opacity] duration-200 hover:brightness-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 md:p-4 lg:p-[calc(var(--u)*0.833)]"
       >
         <span className="flex size-11 items-center justify-center md:size-[53px] lg:size-[calc(var(--u)*2.76)]">
-          <ArrowLeftIcon className="size-6 rotate-180 text-primary transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-1 lg:size-[calc(var(--u)*1.25)] lg:motion-safe:group-hover:translate-x-[calc(var(--u)*0.26)]" />
+          <ArrowLeftIcon className="size-6 rotate-180 text-foreground transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-1 lg:size-[calc(var(--u)*1.25)] lg:motion-safe:group-hover:translate-x-[calc(var(--u)*0.26)]" />
         </span>
       </button>
     );
