@@ -33,12 +33,80 @@ const LESSON_COUNT = 20;
 /** The laws that are built, in order (index = law number - 1). */
 const BUILT_LESSONS: LessonContent[] = [lesson1, lesson2, lesson3, lesson4];
 
+/** Laws that have a name and a picture but aren't built yet: their card shows them and doesn't open. */
+const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title" | "image">> = {
+  5: {
+    title: "ניהול שיחה",
+    image: { src: "./assets/lesson-5.webp", alt: "שני ילדים משוחחים ברחוב: אחד מדבר והשני מקשיב ומחכה לתורו" },
+  },
+  6: {
+    title: "קבלת ביקורת",
+    image: { src: "./assets/lesson-6.webp", alt: "ילד מקבל הערה בנחמדות מחבר שלו ומקשיב לה ברוגע" },
+  },
+  7: {
+    title: "בקשת סליחה",
+    image: { src: "./assets/lesson-7.webp", alt: "ילד מבקש סליחה מחבר שלו, והחבר סולח לו" },
+  },
+  8: {
+    title: "בדיחות בכביש",
+    image: { src: "./assets/lesson-8.webp", alt: "שני ילדים צוחקים מבדיחה על המדרכה, רחוק משפת הכביש" },
+  },
+  9: {
+    title: "קשר עין",
+    image: { src: "./assets/lesson-9.webp", alt: "שני ילדים מדברים ומסתכלים זה לזה בעיניים" },
+  },
+  10: {
+    title: "נקיון אישי",
+    image: { src: "./assets/lesson-10.webp", alt: "ילד שוטף ידיים עם סבון בברזייה בפארק, וחבר שלו מחכה לו עם מגבת" },
+  },
+  11: {
+    title: "עצור",
+    image: { src: "./assets/lesson-11.webp", alt: "שני ילדים עוצרים על שפת המדרכה ליד תמרור עצור ומחכים לפני שחוצים את הכביש" },
+  },
+  12: {
+    title: "הבט סביב",
+    image: { src: "./assets/lesson-12.webp", alt: "שני ילדים עומדים על שפת המדרכה ליד מעבר החצייה ומסתכלים לשני הצדדים לפני שהם חוצים" },
+  },
+  13: {
+    title: "מהירות מותרת",
+    image: { src: "./assets/lesson-13.webp", alt: "ילד עם קסדה רוכב לאט ובזהירות על אופניים בשביל האופניים ליד תמרור, וחבר שלו מעודד אותו" },
+  },
+  14: {
+    title: "זכות קדימה",
+    image: { src: "./assets/lesson-14.webp", alt: "ילד עוצר על המדרכה ומסמן לחבר שלו לעבור ראשון, והחבר מנופף לו תודה" },
+  },
+  15: {
+    title: "עצמת קול",
+    image: { src: "./assets/lesson-15.webp", alt: "שני ילדים יושבים על ספסל, ואחד מדבר אל השני בקול שקט ונעים" },
+  },
+  16: {
+    title: "אמירת תודה",
+    image: { src: "./assets/lesson-16.webp", alt: "ילד מקבל מתנה קטנה מחבר שלו ואומר לו תודה בחיוך" },
+  },
+  17: {
+    title: "אהיה חכם",
+    image: { src: "./assets/lesson-17.webp", alt: "כדור התגלגל לכביש, וילד עוצר וחושב לפני שהוא רץ אחריו, ונורה דולקת מעל ראשו" },
+  },
+  18: {
+    title: "סע רגוע!",
+    image: { src: "./assets/lesson-18.webp", alt: "שני ילדים יושבים רגועים וחגורים במושב האחורי של המכונית" },
+  },
+  19: {
+    title: "בזמן הארוחה",
+    image: { src: "./assets/lesson-19.webp", alt: "שני ילדים יושבים יפה ליד שולחן בפארק ואוכלים ארוחה במזלג, עם מפית על הברכיים" },
+  },
+  20: {
+    title: "זיהוי קשב",
+    image: { src: "./assets/lesson-20.webp", alt: "ילד מספר סיפור ושם לב שהחבר שלו מסתכל על פרפר ולא מקשיב" },
+  },
+};
+
 /** Built laws open from their card; the rest keep an empty picture frame and a placeholder name until they're written. */
 const LESSONS: Lesson[] = Array.from({ length: LESSON_COUNT }, (_, i) => {
   const lesson = BUILT_LESSONS[i];
   return lesson
     ? { number: lesson.number, title: lesson.title, image: lesson.cardImage, href: stepHash(lesson.number, 0) }
-    : { number: i + 1, title: "בקרוב..." };
+    : { number: i + 1, ...(UPCOMING_LESSONS[i + 1] ?? { title: "בקרוב..." }) };
 });
 
 const LESSONS_HASH = "#lessons";
