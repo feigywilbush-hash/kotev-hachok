@@ -43,7 +43,7 @@ export function KotevLayout({
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background md:rounded-tr-[64px] lg:rounded-tr-[5.938vw]">
         <section
           aria-label={steps ? "התקדמות בשיעור" : undefined}
-          className={cn("rounded-bl-[32px] bg-surface px-11 pb-7 pt-5 md:rounded-bl-[64px] md:rounded-tr-[64px] md:px-14 md:pb-9 md:pt-8 lg:rounded-bl-[5.677vw] lg:rounded-tr-[5.885vw] lg:px-[5.385vw] lg:h-[var(--banner-h)] lg:pb-[2.708vw] lg:pt-[3.021vw]")}
+          className={cn(!steps && "max-md:!bg-transparent max-md:!pb-0", "rounded-bl-[32px] bg-surface px-11 pb-7 pt-5 md:rounded-bl-[64px] md:rounded-tr-[64px] md:px-14 md:pb-9 md:pt-8 lg:rounded-bl-[5.677vw] lg:rounded-tr-[5.885vw] lg:px-[5.385vw] lg:h-[var(--banner-h)] lg:pb-[2.708vw] lg:pt-[3.021vw]")}
         >
           {steps ? (
             <>
@@ -63,7 +63,7 @@ export function KotevLayout({
         {/* --u is the desktop size unit of the steps: 1vw, shrunk on short screens so the step (847px tall
             below the banner in Figma, 44.115 units) always fits the height left under the banner.
             The steps' outer side padding stays in vw so it follows the screen width. */}
-        <main className={cn("flex-1 lg:flex lg:flex-col lg:justify-center lg:[--u:min(1vw,calc((100dvh-var(--banner-h))/44.115))]", "max-md:pb-[calc(84px+env(safe-area-inset-bottom))]")}>
+        <main className={cn("flex-1 lg:flex lg:flex-col lg:justify-center lg:[--u:min(1vw,calc((100dvh-var(--banner-h))/44.115))]", "max-md:pb-[calc(92px+env(safe-area-inset-bottom))]")}>
           {children}
         </main>
 

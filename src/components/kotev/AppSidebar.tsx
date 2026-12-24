@@ -72,7 +72,7 @@ const SIZES = {
     greeting: "-mb-[5px] text-[16px] leading-[37px]",
   },
   rail: {
-    pill: "w-[calc(var(--rail)*0.79323)] py-[calc(var(--rail)*0.03008)] pe-[calc(var(--rail)*0.03008)] ps-[calc(var(--rail)*0.06015)] text-[length:calc(var(--rail)*0.07519)]",
+    pill: "w-[calc(var(--rail)*0.79323)] py-[calc(var(--rail)*0.045)] pe-[calc(var(--rail)*0.03008)] ps-[calc(var(--rail)*0.06015)] text-[length:calc(var(--rail)*0.07519)]",
     iconBox: "size-[calc(var(--rail)*0.13534)]",
     icon: "size-[calc(var(--rail)*0.09023)]",
     nav: "grow-[132] justify-between",
@@ -250,12 +250,12 @@ const TAB_ITEMS: NavItem[] = [
   { label: "קבצים", href: "#printables", icon: PrintIcon },
 ];
 
-/** Phones: the main pages in a bar fixed to the bottom of the screen, in the rail's colors (hidden inside a lesson). */
+/** Phones: the main pages in a bar fixed to the bottom of the screen, in the color of the rail's lower part (sidebar + its shape) (hidden inside a lesson). */
 function PhoneTabBar({ activeHref }: { activeHref?: string }) {
   return (
     <nav
       aria-label="ניווט ראשי"
-      className="fixed inset-x-0 bottom-0 z-40 flex justify-around rounded-t-[28px] bg-sidebar px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 text-sidebar-foreground shadow-[0_-6px_24px_rgba(40,107,133,0.14)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex justify-around rounded-t-[28px] bg-sidebar px-3 before:pointer-events-none before:absolute before:inset-0 before:rounded-t-[28px] before:bg-sidebar-shape/[0.13] before:content-[''] pb-[calc(10px+env(safe-area-inset-bottom))] pt-4 text-sidebar-foreground shadow-[0_-6px_24px_rgba(40,107,133,0.14)] md:hidden"
     >
       {TAB_ITEMS.map((item) => {
         const Icon = item.icon;
@@ -266,7 +266,7 @@ function PhoneTabBar({ activeHref }: { activeHref?: string }) {
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "group/tab flex min-w-[64px] flex-col items-center gap-1 rounded-2xl text-[15px] leading-none transition-opacity [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "group/tab relative flex min-w-[64px] flex-col items-center gap-1 rounded-2xl text-[15px] leading-none transition-opacity [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             )}
           >
             <span

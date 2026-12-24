@@ -76,7 +76,7 @@ export function IntroStep({
       <div className="contents lg:order-1 lg:flex lg:min-w-0 lg:flex-1 lg:flex-col">
         <LawTitle lawNumber={lawNumber} title={title} className="order-1" />
 
-        <div className="order-3 flex flex-col gap-4 motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] md:flex-row md:gap-5 lg:mt-[calc(var(--u)*1.615)] lg:gap-[calc(var(--u)*1.458)]">
+        <div className="order-3 flex flex-col gap-4 motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] md:flex-row md:gap-5 lg:mt-[calc(var(--u)*0.6)] lg:gap-[calc(var(--u)*1.458)]">
           <InfoCard title="בכביש התנועה:" compact={compactCards} small={smallText} className={cn("md:flex-1 lg:flex-none", wideTraffic ? "lg:basis-[55.39%]" : "lg:basis-[41.7%]")}>
             <p>{trafficText}</p>
             {trafficWarning && <p className="mt-[1.4em] text-alert">{trafficWarning}</p>}

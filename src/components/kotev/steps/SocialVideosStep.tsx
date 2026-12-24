@@ -107,12 +107,15 @@ export function SocialVideosStep({ lawNumber, title, parts, step, totalSteps, on
           (level with the stage's bottom edge), so the stage on the right can take the whole height. */}
       <div className="contents lg:flex lg:w-[calc(var(--u)*22.813)] lg:shrink-0 lg:flex-col lg:self-stretch">
         <LawTitle lawNumber={lawNumber} title={title} className="order-1" />
-        <div key={part} className="order-2 text-right motion-safe:animate-fade-up lg:mt-[calc(var(--u)*1.25)]">
-          <p className="text-[15px] font-bold text-primary md:text-[18px] lg:text-[calc(var(--u)*1.042)]">
-            סרטון {part + 1} מתוך {parts.length}: {p.label}
-          </p>
-          <p className="mt-1 text-[17px] leading-normal md:text-[20px] lg:mt-[calc(var(--u)*0.26)] lg:text-[calc(var(--u)*1.042)]">{p.instruction}</p>
-        </div>
+        {/* While a video plays it speaks for itself: the part's label and instruction show only with its questions. */}
+        {view !== "video" && (
+          <div key={part} className="order-2 text-right motion-safe:animate-fade-up lg:mt-[calc(var(--u)*1.25)]">
+            <p className="text-[15px] font-bold text-primary md:text-[18px] lg:text-[calc(var(--u)*1.042)]">
+              סרטון {part + 1} מתוך {parts.length}: {p.label}
+            </p>
+            <p className="mt-1 text-[17px] leading-normal md:text-[20px] lg:mt-[calc(var(--u)*0.26)] lg:text-[calc(var(--u)*1.042)]">{p.instruction}</p>
+          </div>
+        )}
         {/* Buttons under the instruction, as in the quiz: "לשאלה הבאה" moves from the video to its questions and
             between them, "לסרטון הבא" opens the next video, and the last question of the last video
             ends the step with the wide "התקדם לשלב הבא" button. */}
@@ -122,7 +125,6 @@ export function SocialVideosStep({ lawNumber, title, parts, step, totalSteps, on
             step={step}
             totalSteps={totalSteps}
             onNext={onNext}
-            disabled={!videoOnly && !partDone}
             className="order-5 lg:mt-auto"
           />
         ) : (
@@ -152,11 +154,11 @@ export function SocialVideosStep({ lawNumber, title, parts, step, totalSteps, on
                 לשאלה הבאה
               </NavButton>
             ) : lastActivity ? (
-              <NavButton tone="next" onClick={() => goPart(part + 1, true)} disabled={!partDone} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
+              <NavButton tone="next" onClick={() => goPart(part + 1, true)} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
                 לסרטון הבא
               </NavButton>
             ) : (
-              <NavButton tone="next" onClick={() => goActivity(activity + 1)} disabled={!answered} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
+              <NavButton tone="next" onClick={() => goActivity(activity + 1)} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
                 לשאלה הבאה
               </NavButton>
             )}
