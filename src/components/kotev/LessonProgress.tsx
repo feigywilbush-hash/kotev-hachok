@@ -32,7 +32,7 @@ const GEOMETRY = cn(
 /** One-word step names for the compact bar on phones (same order as the lesson steps). */
 const SHORT_LABELS = ["הקדמה", "בכביש", "בחברה", "משחק", "תרגול"];
 
-const COMPACT_GEOMETRY = "[--snail:30px] [--gap:13px] [--label:26px] [--tail:14px] [--over:6px]";
+const COMPACT_GEOMETRY = "[--snail:36px] [--gap:7px] [--label:26px] [--tail:14px] [--over:6px]";
 
 /**
  * The "road" at the top of the page: a track with a dot per step, a coral line
