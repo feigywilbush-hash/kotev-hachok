@@ -65,6 +65,11 @@
     @apply border-border;
   }
 
+  /* The tab bar's color (sidebar + its shape), so the phone browser's bars and the area under the bar match it. */
+  html {
+    background-color: #b5e3ed;
+  }
+
   body {
     @apply bg-sidebar font-sans text-foreground antialiased;
   }
