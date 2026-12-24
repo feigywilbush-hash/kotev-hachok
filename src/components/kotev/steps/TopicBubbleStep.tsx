@@ -4,7 +4,7 @@ import { burstConfetti } from "@/lib/confetti";
 import { cn } from "@/lib/utils";
 import { playFail, playSuccess } from "../games/driveSounds";
 import { NavButton } from "./QuizStep";
-import { LawTitle, NextStepButton } from "./StepParts";
+import { LawTitle, NextStepButton, ReplayIconButton } from "./StepParts";
 
 /*
  * "משחק ותרגול" step of the joining-a-group law (Figma "משחק ותרגול חוק 3/4/5"): two friends talk on a
@@ -195,13 +195,17 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, bubble, 
             )}
           </p>
         </div>
-        {/* As in law 2's pyramid: from the second round a round "previous" arrow, then "next question"
+        {/* As in law 2's pyramid: from the second round a round "previous" arrow (on the last round a round "play again" icon), then "next question"
             (the last round has the wide "next step" button instead). Neither waits for an answer. */}
         <div className="order-5 flex items-center gap-3 self-stretch md:gap-[14px] lg:mt-auto lg:gap-[calc(var(--u)*0.729)]">
-          {round > 0 && (
-            <NavButton tone="back" onClick={() => goRound(round - 1)}>
-              לשאלה הקודמת
-            </NavButton>
+          {last ? (
+            <ReplayIconButton onClick={() => goRound(0)} />
+          ) : (
+            round > 0 && (
+              <NavButton tone="back" onClick={() => goRound(round - 1)}>
+                לשאלה הקודמת
+              </NavButton>
+            )
           )}
           {last ? (
             <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} className="min-w-0 flex-1" />
