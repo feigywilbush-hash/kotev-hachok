@@ -224,20 +224,21 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
             </p>
           </div>
         ) : (
-          <div key={`k${index}`} className="order-5 motion-safe:animate-fade-up motion-safe:[animation-delay:100ms]">
-            <p className="whitespace-pre-line text-right text-[16px] leading-normal md:text-[18px] lg:mt-[calc(var(--u)*0.755)] lg:text-[calc(var(--u)*1.042)]">
+          <div key={`k${index}`} className="order-5 motion-safe:animate-fade-up motion-safe:[animation-delay:100ms] max-md:contents">
+            {/* Phones: instruction, then the door, then the knocks (the door sits between them by order). */}
+            <p className="max-md:order-5 whitespace-pre-line text-right text-[16px] leading-normal md:text-[18px] lg:mt-[calc(var(--u)*0.755)] lg:text-[calc(var(--u)*1.042)]">
               {q.instruction}
             </p>
-            <KnockActivity key={`knock${index}-${knockRound}`} solved={solved} onSolved={markSolved} onEffect={onDoor} className="mt-4 md:mt-5 lg:mt-[calc(var(--u)*1.302)]" />
+            <KnockActivity key={`knock${index}-${knockRound}`} solved={solved} onSolved={markSolved} onEffect={onDoor} className="max-md:order-7 md:mt-5 lg:mt-[calc(var(--u)*1.302)]" />
           </div>
         )}
 
-        {endButtons(cn("order-6", q.kind === "choice" && "lg:mt-[calc(var(--u)*1.406)]"))}
+        {endButtons(cn("order-6", q.kind === "choice" && "lg:mt-[calc(var(--u)*1.406)]", q.kind === "knock" && "max-md:order-8"))}
       </div>
 
-      <div className="relative order-2 mx-auto w-full max-w-[280px] md:max-w-[340px] lg:order-none lg:mx-0 lg:w-[calc(var(--u)*25.625)] lg:max-w-none lg:shrink-0">
+      <div className={cn("relative order-2 mx-auto w-full max-w-[280px] md:max-w-[340px] lg:order-none lg:mx-0 lg:w-[calc(var(--u)*25.625)] lg:max-w-none lg:shrink-0", q.kind === "knock" && "max-md:order-6 max-md:max-w-none")}>
         <div ref={doorRef}>
-          <TiltedPhoto key={`photo${index}`} image={q.image} />
+          <TiltedPhoto key={`photo${index}`} image={q.image} bareOnPhone={q.kind === "knock"} />
         </div>
         {bubbles.map((b) => (
           <span

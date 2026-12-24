@@ -86,7 +86,9 @@ export function ReplayButton({ onClick, className }: { onClick: () => void; clas
 
 /** A photo in a white card with a tilted blue plate behind it. Width and placement come from className. */
 /** `wideOnPhone`: below md the photo is cropped to a landscape frame (and the plate tilts less) so it sits flatter in the page. */
-export function TiltedPhoto({ image, wideOnPhone = false, className }: { image: { src: string; alt: string; phoneSrc?: string }; wideOnPhone?: boolean; className?: string }) {
+/** `bareOnPhone`: below md the photo keeps its shape but loses the plate and the white frame. */
+export function TiltedPhoto({ image, wideOnPhone = false, bareOnPhone = false, className }: { image: { src: string; alt: string; phoneSrc?: string }; wideOnPhone?: boolean; bareOnPhone?: boolean; className?: string }) {
+  const bare = wideOnPhone || bareOnPhone;
   return (
     <figure className={cn("group relative motion-safe:animate-fade-in-scale motion-safe:[animation-delay:80ms]", className)}>
       <div
@@ -94,7 +96,7 @@ export function TiltedPhoto({ image, wideOnPhone = false, className }: { image: 
         className={cn(
           "absolute inset-0 translate-y-[9px] rounded-[40px] bg-plate transition-transform duration-500 ease-out motion-safe:group-hover:rotate-[7deg] lg:translate-x-[calc(var(--u)*0.039)] lg:translate-y-[calc(var(--u)*0.729)] lg:rounded-[calc(var(--u)*3.125)]",
           // Phones show the bare picture: no tilted plate behind it.
-          wideOnPhone ? "max-md:hidden md:rotate-[4.96deg]" : "rotate-[4.96deg]",
+          bare ? "max-md:hidden md:rotate-[4.96deg]" : "rotate-[4.96deg]",
           softCard,
           softShadow,
         )}
@@ -102,11 +104,11 @@ export function TiltedPhoto({ image, wideOnPhone = false, className }: { image: 
       <div
         className={cn(
           "relative rounded-[40px] bg-card transition-transform duration-500 ease-out motion-safe:group-hover:-rotate-1 lg:rounded-[calc(var(--u)*3.125)] lg:p-[calc(var(--u)*1.5625)]",
-          wideOnPhone ? "md:p-5" : "p-5",
+          bare ? "md:p-5" : "p-5",
           softCard,
           softShadow,
           // ...and no white frame around it.
-          wideOnPhone && "max-md:!border-0 max-md:!bg-transparent max-md:!shadow-none",
+          bare && "max-md:!border-0 max-md:!bg-transparent max-md:!shadow-none",
         )}
       >
         <picture>
