@@ -21,6 +21,12 @@ export function LawTitle({ lawNumber, title, className }: { lawNumber: number; t
   const shortTitle = title.replace(/[!?]/g, "").length <= 9;
   return (
     <header className={cn("text-right motion-safe:animate-fade-up", className)}>
+      {/* Phones have no header or menu inside a lesson: breadcrumbs lead back to the lessons. */}
+      <nav aria-label="פירורי לחם" className="mb-1 text-[16px] text-muted-foreground md:hidden">
+        <a href="#lessons" className="underline-offset-4 hover:underline">שיעורים</a>
+        <span aria-hidden="true" className="mx-1.5">‹</span>
+        <span aria-current="page">חוק {lawNumber}</span>
+      </nav>
       <p className="font-hand text-[42px] leading-normal md:text-[56px] lg:text-[calc(var(--u)*5)]">חוק מספר {lawNumber}</p>
       <h1 className={cn("-mt-6 py-[0.2em] font-bold leading-[1.1] text-primary md:-mt-5 md:text-[64px] lg:-mt-[calc(var(--u)*2.969)] lg:py-[0.15em] lg:text-[calc(var(--u)*5.208)]", shortTitle ? "text-[56px]" : "text-[48px]")}>
         {title}

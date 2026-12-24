@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 import { AppSidebar, type SidebarUser } from "./AppSidebar";
-import { ArrowLeftIcon } from "./icons";
 import { LessonProgress } from "./LessonProgress";
 
 type KotevLayoutProps = {
@@ -41,19 +40,10 @@ export function KotevLayout({
     <div dir="rtl" className="flex min-h-dvh w-full flex-col bg-sidebar font-sans text-foreground lg:flex-row lg:[--banner-h:12.136vw]">
       <AppSidebar user={user} activeHref={activeHref} onLogout={onLogout} showTabs={!steps} />
 
-      {/* Phones have no header. Inside a lesson (where the tab bar is hidden) a small arrow leads back to the lessons. */}
-      {steps && (
-        <div className="flex h-14 items-center px-4 md:hidden">
-          <a href="#lessons" aria-label="חזרה לשיעורים" className="flex size-10 items-center justify-center rounded-full bg-card text-primary">
-            <ArrowLeftIcon className="size-5 -scale-x-100" />
-          </a>
-        </div>
-      )}
-
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-tr-[32px] bg-background md:rounded-tr-[64px] lg:rounded-tr-[5.938vw]">
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background md:rounded-tr-[64px] lg:rounded-tr-[5.938vw]">
         <section
           aria-label={steps ? "התקדמות בשיעור" : undefined}
-          className={cn(steps && "max-md:hidden", "rounded-bl-[32px] rounded-tr-[32px] bg-surface px-11 pb-7 pt-5 md:rounded-bl-[64px] md:rounded-tr-[64px] md:px-14 md:pb-9 md:pt-8 lg:rounded-bl-[5.677vw] lg:rounded-tr-[5.885vw] lg:px-[5.385vw] lg:h-[var(--banner-h)] lg:pb-[2.708vw] lg:pt-[3.021vw]")}
+          className={cn(steps && "max-md:hidden", "rounded-bl-[32px] bg-surface px-11 pb-7 pt-5 md:rounded-bl-[64px] md:rounded-tr-[64px] md:px-14 md:pb-9 md:pt-8 lg:rounded-bl-[5.677vw] lg:rounded-tr-[5.885vw] lg:px-[5.385vw] lg:h-[var(--banner-h)] lg:pb-[2.708vw] lg:pt-[3.021vw]")}
         >
           {steps ? (
             <LessonProgress steps={steps} current={currentStep} progress={stepProgress} onStepSelect={onStepSelect} />
