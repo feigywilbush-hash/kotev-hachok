@@ -5,13 +5,15 @@ import { Check, X } from "lucide-react";
 import { burstConfetti } from "@/lib/confetti";
 import { cn } from "@/lib/utils";
 import { playFail, playSuccess } from "../games/driveSounds";
-import { LawTitle, NextStepButton, ReplayButton } from "./StepParts";
+import { NavButton } from "./QuizStep";
+import { LawTitle, NextStepButton, ReplayIconButton } from "./StepParts";
 
 /*
  * "משחק ותרגול" step of the personal-space law (Figma "משחק ותרגול חוק 4"): two pictures side by side,
  * and the player taps the one where the children keep a proper personal space. A right pick gets a
- * green ring, a check, confetti and a success sound; a wrong one shakes and shows a hint. The green
- * "next" button moves to the next question; the last one has the yellow "התקדם לשלב הבא" button instead.
+ * green ring, a check, confetti and a success sound; a wrong one shakes and shows a hint. "לשאלה הבאה"
+ * moves to the next question (a right pick also moves on by itself), from the second question a round
+ * "previous" arrow goes back; the last one has a round replay icon and the yellow "התקדם לשלב הבא" button.
  * Sizes: px on mobile/tablet; on desktop multiples of --u (u = px / 19.2 from the 1920px Figma frame).
  * Mobile stacks: title → instruction → pictures → buttons.
  */
@@ -134,18 +136,31 @@ export function SpaceChoiceStep({ lawNumber, title, instruction, rounds, step, t
             )}
           </p>
         </div>
-        {/* Questions move on by themselves; only the last one has buttons: the next step, and play again */}
-        {last && (
-          <div className="order-5 flex flex-col gap-3 md:flex-row md:gap-[14px] lg:mt-auto lg:flex-col lg:gap-[calc(var(--u)*0.729)]">
-            <ReplayButton
+        {/* One row, as in law 2's pyramid: from the second question a round "previous" arrow (on the last
+            question a round "play again" icon instead), then "next question", or the next step on the last one */}
+        <div className="order-5 flex items-center gap-3 md:gap-[14px] lg:mt-auto lg:gap-[calc(var(--u)*0.729)]">
+          {last ? (
+            <ReplayIconButton
               onClick={() => {
                 setDone(new Set());
                 goRound(0);
               }}
             />
-            <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} disabled={!solved} />
-          </div>
-        )}
+          ) : (
+            round > 0 && (
+              <NavButton tone="back" onClick={() => goRound(round - 1)}>
+                לשאלה הקודמת
+              </NavButton>
+            )
+          )}
+          {last ? (
+            <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} disabled={!solved} className="min-w-0 flex-1" />
+          ) : (
+            <NavButton tone="next" onClick={() => goRound(round + 1)} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
+              לשאלה הבאה
+            </NavButton>
+          )}
+        </div>
       </div>
 
       {/* Game column (left on desktop): the two pictures, as tall as the step allows */}
