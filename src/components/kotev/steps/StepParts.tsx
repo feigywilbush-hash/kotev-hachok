@@ -93,7 +93,8 @@ export function TiltedPhoto({ image, wideOnPhone = false, className }: { image: 
         aria-hidden="true"
         className={cn(
           "absolute inset-0 translate-y-[9px] rounded-[40px] bg-plate transition-transform duration-500 ease-out motion-safe:group-hover:rotate-[7deg] lg:translate-x-[calc(var(--u)*0.039)] lg:translate-y-[calc(var(--u)*0.729)] lg:rounded-[calc(var(--u)*3.125)]",
-          wideOnPhone ? "rotate-[2.5deg] md:rotate-[4.96deg]" : "rotate-[4.96deg]",
+          // Phones show the bare picture: no tilted plate behind it.
+          wideOnPhone ? "max-md:hidden md:rotate-[4.96deg]" : "rotate-[4.96deg]",
           softCard,
           softShadow,
         )}
@@ -101,9 +102,11 @@ export function TiltedPhoto({ image, wideOnPhone = false, className }: { image: 
       <div
         className={cn(
           "relative rounded-[40px] bg-card transition-transform duration-500 ease-out motion-safe:group-hover:-rotate-1 lg:rounded-[calc(var(--u)*3.125)] lg:p-[calc(var(--u)*1.5625)]",
-          wideOnPhone ? "p-3 md:p-5" : "p-5",
+          wideOnPhone ? "md:p-5" : "p-5",
           softCard,
           softShadow,
+          // ...and no white frame around it.
+          wideOnPhone && "max-md:!border-0 max-md:!bg-transparent max-md:!shadow-none",
         )}
       >
         <picture>
@@ -115,7 +118,7 @@ export function TiltedPhoto({ image, wideOnPhone = false, className }: { image: 
             className={cn(
               "w-full rounded-[26px] object-cover lg:rounded-[calc(var(--u)*2.083)]",
               wideOnPhone
-                ? cn("aspect-[5/4] rounded-[30px] md:aspect-[432/603] md:rounded-[26px] md:object-center", image.phoneSrc ? "object-center" : "object-[50%_22%]")
+                ? cn("aspect-[960/687] rounded-[30px] md:aspect-[432/603] md:rounded-[26px] md:object-center", image.phoneSrc ? "object-center" : "object-[50%_22%]")
                 : "aspect-[432/603]",
             )}
           />

@@ -134,7 +134,7 @@ const Index = () => {
         <IntroStep
           key={`intro-${lesson.number}`}
           {...shared}
-          image={lesson.intro.image}
+          image={{ ...lesson.intro.image, phoneSrc: lesson.cardImage.src }}
           trafficText={lesson.intro.trafficText}
           trafficWarning={lesson.intro.trafficWarning}
           wideTraffic={lesson.intro.wideTraffic}
