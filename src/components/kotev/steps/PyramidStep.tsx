@@ -287,7 +287,7 @@ export function PyramidStep({ lawNumber, title, instruction, rounds, step, total
               className={cn(
                 fourCards
                   ? "aspect-square w-[calc((100%-2.25rem)/4)] md:size-[150px] lg:size-auto lg:w-[min(calc(var(--u)*9.84),calc((100%-var(--u)*2.34)/4))]"
-                  : "size-[120px] md:size-[150px] lg:aspect-square lg:size-auto lg:w-[min(calc(var(--u)*12.7),calc((100%-var(--u)*2.08)/3))]",
+                  : "aspect-square w-[calc((100%-1.5rem)/3)] self-start md:size-[150px] lg:aspect-square lg:size-auto lg:w-[min(calc(var(--u)*12.7),calc((100%-var(--u)*2.08)/3))]",
                 drag?.id === card.id && "relative z-30",
               )}
             >
