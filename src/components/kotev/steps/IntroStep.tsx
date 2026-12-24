@@ -14,7 +14,7 @@ import { LawTitle, NextStepButton, TiltedPhoto } from "./StepParts";
 type IntroStepProps = {
   lawNumber: number;
   title: string;
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; phoneSrc?: string };
   trafficText: ReactNode;
   /** Shown in red under the traffic text, e.g. the fine. */
   trafficWarning?: ReactNode;
