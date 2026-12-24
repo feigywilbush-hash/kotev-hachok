@@ -203,7 +203,7 @@ export function SpaceChoiceStep({ lawNumber, title, instruction, rounds, step, t
                 {/* Checklist circle at the top of the picture, like the quiz answers: empty until picked, a coral check on the right one, a red x on a wrong pick */}
                 <span
                   aria-hidden="true"
-                  className="absolute left-1/2 top-3 flex size-9 -translate-x-1/2 items-center justify-center rounded-full bg-card shadow-[0_4px_12px_hsl(var(--mist)/0.8)] md:top-5 md:size-12 lg:top-[calc(var(--u)*1.25)] lg:size-[calc(var(--u)*2.76)]"
+                  className="absolute left-1/2 top-3 flex size-9 max-md:hidden -translate-x-1/2 items-center justify-center rounded-full bg-card shadow-[0_4px_12px_hsl(var(--mist)/0.8)] md:top-5 md:size-12 lg:top-[calc(var(--u)*1.25)] lg:size-[calc(var(--u)*2.76)]"
                 >
                   {right && <Check strokeWidth={3} className="size-5 text-primary motion-safe:animate-fade-in-scale md:size-6 lg:size-[calc(var(--u)*1.25)]" />}
                   {wrong === i && !solved && <X strokeWidth={3} className="size-5 text-alert motion-safe:animate-fade-in-scale md:size-6 lg:size-[calc(var(--u)*1.25)]" />}
