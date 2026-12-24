@@ -696,8 +696,8 @@ export function NoEntryDriveGame({
 
       {phase === "ready" && (
         <Panel>
-          <h3 className="text-[18px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">בוא נצא לנסיעה!</h3>
-          <p className="max-w-[260px] text-[13px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
+          <h3 className="text-[22px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">בוא נצא לנסיעה!</h3>
+          <p className="max-w-[320px] text-[16px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
             בכל צומת בחר לאן לפנות, ושים לב לא להיכנס לרחוב עם תמרור אין כניסה.
           </p>
           <PanelButton onClick={start}>יוצאים לדרך</PanelButton>
@@ -707,8 +707,8 @@ export function NoEntryDriveGame({
       {phase === "wrong" && (
         <Panel tone="alert">
           <NoEntryBadge />
-          <h3 className="text-[18px] font-bold text-alert md:text-[26px] lg:text-[calc(var(--u)*1.667)]">עצור!</h3>
-          <p className="max-w-[260px] text-[13px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
+          <h3 className="text-[22px] font-bold text-alert md:text-[26px] lg:text-[calc(var(--u)*1.667)]">עצור!</h3>
+          <p className="max-w-[320px] text-[16px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
             בפנייה הזאת יש תמרור אין כניסה, אסור להיכנס לשם. בחר דרך אחרת.
           </p>
           <PanelButton onClick={retry}>לבחור שוב</PanelButton>
@@ -717,8 +717,8 @@ export function NoEntryDriveGame({
 
       {phase === "done" && (
         <Panel>
-          <h3 className="text-[18px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">🏁 הגעת ליעד!</h3>
-          <p className="max-w-[260px] text-[13px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
+          <h3 className="text-[22px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">🏁 הגעת ליעד!</h3>
+          <p className="max-w-[320px] text-[16px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
             {mistakes === 0
               ? "עברת את כל הצמתים ולא נכנסת אף פעם לאין כניסה. נהג אלוף!"
               : `עברת את כל הצמתים! ${mistakes === 1 ? "פעם אחת" : `${mistakes} פעמים`} כמעט נכנסת לאין כניסה, בפעם הבאה שים לב לתמרורים.`}
@@ -735,7 +735,7 @@ export function Panel({ children, tone }: { children: ReactNode; tone?: "alert" 
     <div className="absolute inset-0 flex items-center justify-center bg-background/40 p-3 backdrop-blur-[2px]">
       <div
         className={cn(
-          "flex flex-col items-center gap-2 rounded-[24px] bg-card px-5 py-4 text-center shadow-[0_8px_24px_hsl(var(--mist)/0.6)] motion-safe:animate-fade-in-scale md:gap-3 md:rounded-[32px] md:px-8 md:py-6 lg:gap-[calc(var(--u)*0.729)] lg:rounded-[calc(var(--u)*2.083)] lg:px-[calc(var(--u)*2.5)] lg:py-[calc(var(--u)*1.667)] lg:shadow-[0_calc(var(--u)*0.417)_calc(var(--u)*1.25)_hsl(var(--mist)/0.6)]",
+          "flex flex-col items-center gap-3 rounded-[28px] bg-card px-7 py-6 text-center shadow-[0_8px_24px_hsl(var(--mist)/0.6)] motion-safe:animate-fade-in-scale md:gap-3 md:rounded-[32px] md:px-8 md:py-6 lg:gap-[calc(var(--u)*0.729)] lg:rounded-[calc(var(--u)*2.083)] lg:px-[calc(var(--u)*2.5)] lg:py-[calc(var(--u)*1.667)] lg:shadow-[0_calc(var(--u)*0.417)_calc(var(--u)*1.25)_hsl(var(--mist)/0.6)]",
           tone === "alert" && "ring-2 ring-alert/30",
         )}
       >
@@ -750,10 +750,10 @@ export function PanelButton({ onClick, children }: { onClick: () => void; childr
     <button
       type="button"
       onClick={onClick}
-      className="group mt-1 flex items-center gap-2 rounded-full bg-brand-sun py-1.5 pe-1.5 ps-4 text-[15px] transition-[filter,transform] duration-200 hover:brightness-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] md:gap-3 md:ps-5 md:text-[18px] lg:gap-[calc(var(--u)*0.729)] lg:py-[calc(var(--u)*0.417)] lg:pe-[calc(var(--u)*0.417)] lg:ps-[calc(var(--u)*1.25)] lg:text-[calc(var(--u)*1.25)]"
+      className="group mt-1 flex items-center gap-2 rounded-full bg-brand-sun py-2 pe-2 ps-5 text-[17px] md:py-1.5 md:pe-1.5 transition-[filter,transform] duration-200 hover:brightness-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] md:gap-3 md:ps-5 md:text-[18px] lg:gap-[calc(var(--u)*0.729)] lg:py-[calc(var(--u)*0.417)] lg:pe-[calc(var(--u)*0.417)] lg:ps-[calc(var(--u)*1.25)] lg:text-[calc(var(--u)*1.25)]"
     >
       {children}
-      <span className="flex size-8 items-center justify-center rounded-full bg-card md:size-10 lg:size-[calc(var(--u)*2.292)]">
+      <span className="flex size-9 items-center justify-center rounded-full bg-card md:size-10 lg:size-[calc(var(--u)*2.292)]">
         <ArrowLeftIcon className="size-4 text-primary transition-transform duration-300 ease-out motion-safe:group-hover:-translate-x-0.5 md:size-5 lg:size-[calc(var(--u)*1.042)]" />
       </span>
     </button>

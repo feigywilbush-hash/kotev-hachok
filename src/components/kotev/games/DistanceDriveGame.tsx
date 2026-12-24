@@ -744,8 +744,8 @@ export function DistanceDriveGame({
 
       {phase === "ready" && (
         <Panel>
-          <h3 className="text-[18px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">שומרים מרחק!</h3>
-          <p className="max-w-[260px] text-[13px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
+          <h3 className="text-[22px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">שומרים מרחק!</h3>
+          <p className="max-w-[320px] text-[16px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
             אתה נוסע מאחורי רכב אחר. הקו על הכביש מראה איפה הוא היה לפני 2 שניות. האט והאץ כדי להישאר תמיד מאחורי הקו.
           </p>
           <PanelButton onClick={start}>יוצאים לדרך</PanelButton>
@@ -757,8 +757,8 @@ export function DistanceDriveGame({
           <span aria-hidden="true" className="text-[34px] leading-none motion-safe:animate-bob md:text-[44px] lg:text-[calc(var(--u)*2.6)]">
             😮
           </span>
-          <h3 className="text-[18px] font-bold text-alert md:text-[26px] lg:text-[calc(var(--u)*1.667)]">{HINT.title}</h3>
-          <p className="max-w-[260px] text-[13px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
+          <h3 className="text-[22px] font-bold text-alert md:text-[26px] lg:text-[calc(var(--u)*1.667)]">{HINT.title}</h3>
+          <p className="max-w-[320px] text-[16px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
             {HINT.text}
           </p>
           <PanelButton onClick={tryAgain}>לנסות שוב</PanelButton>
@@ -767,8 +767,8 @@ export function DistanceDriveGame({
 
       {phase === "done" && (
         <Panel>
-          <h3 className="text-[18px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">🏁 שמרת על מרחק בטוח!</h3>
-          <p className="max-w-[260px] text-[13px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
+          <h3 className="text-[22px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">🏁 שמרת על מרחק בטוח!</h3>
+          <p className="max-w-[320px] text-[16px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
             {mistakes === 0
               ? "בכל הסיבובים נשארת מאחורי הקו של 2 השניות. נהג אלוף!"
               : "הצלחת בכל הסיבובים! זכור: מגיעים למקום שבו עמד הרכב שלפניך רק 2 שניות אחריו."}

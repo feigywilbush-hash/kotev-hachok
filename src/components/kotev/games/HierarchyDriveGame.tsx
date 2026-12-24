@@ -715,8 +715,8 @@ export function HierarchyDriveGame({
 
       {phase === "ready" && (
         <Panel>
-          <h3 className="text-[18px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">בוא נצא לנסיעה!</h3>
-          <p className="max-w-[260px] text-[13px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
+          <h3 className="text-[22px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">בוא נצא לנסיעה!</h3>
+          <p className="max-w-[320px] text-[16px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
             בכל צומת בחר למי מקשיבים: קודם לשוטר, אם אין שוטר לרמזור, ואם אין רמזור לתמרור.
           </p>
           <PanelButton onClick={start}>יוצאים לדרך</PanelButton>
@@ -728,8 +728,8 @@ export function HierarchyDriveGame({
           <span aria-hidden="true" className="text-[34px] leading-none motion-safe:animate-bob md:text-[44px] lg:text-[calc(var(--u)*2.6)]">
             🤔
           </span>
-          <h3 className="text-[18px] font-bold text-alert md:text-[26px] lg:text-[calc(var(--u)*1.667)]">רגע!</h3>
-          <p className="max-w-[260px] text-[13px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
+          <h3 className="text-[22px] font-bold text-alert md:text-[26px] lg:text-[calc(var(--u)*1.667)]">רגע!</h3>
+          <p className="max-w-[320px] text-[16px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
             {hint}
           </p>
           <PanelButton onClick={() => setPhase("asking")}>לבחור שוב</PanelButton>
@@ -738,8 +738,8 @@ export function HierarchyDriveGame({
 
       {phase === "done" && (
         <Panel>
-          <h3 className="text-[18px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">🏁 הגעת ליעד!</h3>
-          <p className="max-w-[260px] text-[13px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
+          <h3 className="text-[22px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">🏁 הגעת ליעד!</h3>
+          <p className="max-w-[320px] text-[16px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
             {mistakes === 0
               ? "בכל הצמתים הקשבת למי שצריך: שוטר, רמזור ותמרור. נהג אלוף!"
               : `עברת את כל הצמתים! ${mistakes === 1 ? "פעם אחת" : `${mistakes} פעמים`} התבלבלת, זכור: קודם שוטר, אחר כך רמזור ואחר כך תמרור.`}
