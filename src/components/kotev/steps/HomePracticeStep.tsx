@@ -75,18 +75,22 @@ export function HomePracticeStep({ lawNumber, title, text, sheet, downloadHref, 
 
         {/* A short text leaves the room above the next-law button, so the sheet never gets smaller than before */}
         <div aria-hidden="true" className="hidden lg:order-5 lg:block lg:grow" />
+        {/* Phones: the praise sits above the button, so the button only says "next law". */}
+        <p className="order-5 -mb-2 text-right text-[20px] font-bold text-primary md:hidden">
+          כל הכבוד סיימת חוק מספר {lawNumber}! <span aria-hidden="true">🎉</span>
+        </p>
         <button
           type="button"
           onClick={onNextLaw}
           className="group order-5 flex w-full items-center justify-between gap-3 rounded-full bg-primary p-3 text-right text-[18px] leading-snug text-primary-foreground transition-[filter,transform] duration-200 hover:brightness-[1.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] motion-safe:animate-fade-up motion-safe:[animation-delay:240ms] md:p-4 md:text-[24px] lg:mt-[calc(var(--u)*3.958)] lg:p-[calc(var(--u)*0.833)] lg:text-[calc(var(--u)*1.25)]"
         >
-          <span className="ps-2 md:ps-3 lg:ps-[calc(var(--u)*0.417)]">
+          <span className="ps-2 max-md:hidden md:ps-3 lg:ps-[calc(var(--u)*0.417)]">
             כל הכבוד סיימת חוק מספר {lawNumber}!{" "}
             <span aria-hidden="true" className="inline-block motion-safe:group-hover:animate-bob">
               🎉
             </span>
           </span>
-          <span className="flex shrink-0 items-center gap-3 md:gap-6 lg:gap-[calc(var(--u)*1.25)]">
+          <span className="flex shrink-0 items-center gap-3 max-md:w-full max-md:justify-between max-md:ps-3 md:gap-6 lg:gap-[calc(var(--u)*1.25)]">
             <span>לחוק הבא</span>
             <span className="flex size-11 items-center justify-center rounded-full bg-card md:size-[53px] lg:size-[calc(var(--u)*2.76)]">
               <ArrowLeftIcon className="size-6 text-primary transition-transform duration-300 ease-out motion-safe:group-hover:-translate-x-1 lg:size-[calc(var(--u)*1.25)] lg:motion-safe:group-hover:-translate-x-[calc(var(--u)*0.26)]" />

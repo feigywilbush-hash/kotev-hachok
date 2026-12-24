@@ -5,7 +5,7 @@ import { burstConfetti } from "@/lib/confetti";
 import { cn } from "@/lib/utils";
 import { ArrowLeftIcon } from "../icons";
 import { playFail, playSuccess } from "../games/driveSounds";
-import { LawTitle, NextStepButton, ReplayButton, TiltedPhoto } from "./StepParts";
+import { LawTitle, NextStepButton, TiltedPhoto } from "./StepParts";
 import { KnockActivity, type DoorEffect } from "./quiz/KnockActivity";
 import { ChoiceActivity } from "./SocialVideosStep";
 
@@ -17,7 +17,7 @@ import { ChoiceActivity } from "./SocialVideosStep";
  *  - knock: the learner practises knocking politely on the door in the photo.
  *  - pictures: a choice question whose answers are picture cards, laid out as the questions after
  *    the videos of law 3 (title on the right, question and cards on the left, no side photo).
- * Solving a question unlocks "לשאלה הבאה"; from the second question on, "לשאלה הקודמת" goes back.
+ * "לשאלה הבאה" works whether or not the question was answered; from the second question on, "לשאלה הקודמת" goes back.
  * The last question ends the step with the wide yellow "התקדם לשלב הבא" button instead.
  * Sizes: px on mobile/tablet; on desktop multiples of --u (1vw on a 16:9 screen, smaller on short
  * screens so the step fits without scrolling; u = px / 19.2 from the 1920px Figma frame). See KotevLayout.
@@ -75,7 +75,7 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
   // The question just answered right moves on by itself (not when coming back to an answered one).
 
   // The knock question stays put when it is solved (with confetti), and the learner can knock again.
-  const [knockRound, setKnockRound] = useState(0);
+  const knockRound = 0;
 
   const markSolved = () => {
     setSolvedSet((s) => new Set(s).add(index));
@@ -122,37 +122,24 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
     return () => window.clearTimeout(t);
   }, [bubbles]);
 
-  const knockAgain = () => {
-    setSolvedSet((s) => {
-      const n = new Set(s);
-      n.delete(index);
-      return n;
-    });
-    setBubbles([]);
-    setKnockRound((k) => k + 1);
-  };
-
-  // Every question but the last has a "next question" button, enabled once it is solved; the knock
-  // question also has "knock again". The last one has only the next step.
-  const endButtons = (className?: string) =>
-    !last && q.kind !== "knock" ? (
-      <div className={cn("flex flex-col gap-3 md:flex-row md:gap-[14px] lg:gap-[calc(var(--u)*0.729)]", className)}>
-        <NavButton tone="next" onClick={() => solved && go(index + 1)} disabled={!solved} className="md:max-w-none md:flex-1 lg:w-auto">
+  // One row: from the second question on, the round "previous question" arrow, then "next question"
+  // (or, on the last question, the next step). Neither waits for an answer.
+  const endButtons = (className?: string) => (
+    <div className={cn("flex items-center gap-3 md:gap-[14px] lg:gap-[calc(var(--u)*0.729)]", className)}>
+      {index > 0 && (
+        <NavButton tone="back" onClick={() => go(index - 1)}>
+          לשאלה הקודמת
+        </NavButton>
+      )}
+      {last ? (
+        <NextStepButton step={step} totalSteps={totalSteps} onNext={() => onFinish?.()} className="min-w-0 flex-1" />
+      ) : (
+        <NavButton tone="next" onClick={() => go(index + 1)} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
           לשאלה הבאה
         </NavButton>
-      </div>
-    ) : q.kind === "knock" && !last ? (
-      <div className={cn("flex flex-col gap-3 md:flex-row md:gap-[14px] lg:gap-[calc(var(--u)*0.729)]", className)}>
-        <ReplayButton onClick={knockAgain} className="md:flex-1" />
-        <NavButton tone="next" onClick={() => solved && go(index + 1)} disabled={!solved} className="md:max-w-none md:flex-1 lg:w-auto">
-          לשאלה הבאה
-        </NavButton>
-      </div>
-    ) : last ? (
-      <div className={cn("flex flex-col gap-3 md:flex-row md:gap-[14px] lg:flex-col lg:gap-[calc(var(--u)*0.729)]", className)}>
-        <NextStepButton step={step} totalSteps={totalSteps} onNext={() => solved && onFinish?.()} disabled={!solved} />
-      </div>
-    ) : null;
+      )}
+    </div>
+  );
 
   if (q.kind === "pictures") {
     // Picture answers: the title, the question, the question dots and the buttons sit in the right
@@ -237,20 +224,21 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
             </p>
           </div>
         ) : (
-          <div key={`k${index}`} className="order-5 motion-safe:animate-fade-up motion-safe:[animation-delay:100ms]">
-            <p className="whitespace-pre-line text-right text-[16px] leading-normal md:text-[18px] lg:mt-[calc(var(--u)*0.755)] lg:text-[calc(var(--u)*1.042)]">
+          <div key={`k${index}`} className="order-5 motion-safe:animate-fade-up motion-safe:[animation-delay:100ms] max-md:contents">
+            {/* Phones: instruction, then the door, then the knocks (the door sits between them by order). */}
+            <p className="max-md:order-5 whitespace-pre-line text-right text-[16px] leading-normal md:text-[18px] lg:mt-[calc(var(--u)*0.755)] lg:text-[calc(var(--u)*1.042)]">
               {q.instruction}
             </p>
-            <KnockActivity key={`knock${index}-${knockRound}`} solved={solved} onSolved={markSolved} onEffect={onDoor} className="mt-4 md:mt-5 lg:mt-[calc(var(--u)*1.302)]" />
+            <KnockActivity key={`knock${index}-${knockRound}`} solved={solved} onSolved={markSolved} onEffect={onDoor} className="max-md:order-7 md:mt-5 lg:mt-[calc(var(--u)*1.302)]" />
           </div>
         )}
 
-        {endButtons(cn("order-6", q.kind === "choice" && "lg:mt-[calc(var(--u)*1.406)]"))}
+        {endButtons(cn("order-6", q.kind === "choice" && "lg:mt-[calc(var(--u)*1.406)]", q.kind === "knock" && "max-md:order-8"))}
       </div>
 
-      <div className="relative order-2 mx-auto w-full max-w-[280px] md:max-w-[340px] lg:order-none lg:mx-0 lg:w-[calc(var(--u)*25.625)] lg:max-w-none lg:shrink-0">
+      <div className={cn("relative order-2 mx-auto w-full max-w-[280px] md:max-w-[340px] lg:order-none lg:mx-0 lg:w-[calc(var(--u)*25.625)] lg:max-w-none lg:shrink-0", q.kind === "knock" && "max-md:order-6 max-md:max-w-none")}>
         <div ref={doorRef}>
-          <TiltedPhoto key={`photo${index}`} image={q.image} />
+          <TiltedPhoto key={`photo${index}`} image={q.image} bareOnPhone={q.kind === "knock"} />
         </div>
         {bubbles.map((b) => (
           <span

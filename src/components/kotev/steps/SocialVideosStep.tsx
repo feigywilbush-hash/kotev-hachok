@@ -292,7 +292,7 @@ export function ChoiceActivity({
                 <span
                   className={cn(
                     "flex size-8 shrink-0 items-center justify-center rounded-full bg-answer lg:size-[calc(var(--u)*1.875)]",
-                    pictures && "absolute right-4 top-4 bg-card shadow-md ring-1 ring-mist lg:right-[calc(var(--u)*0.833)] lg:top-[calc(var(--u)*0.833)]",
+                    pictures && "absolute right-4 top-6 bg-card shadow-md ring-1 ring-mist lg:right-[calc(var(--u)*0.833)] lg:top-[calc(var(--u)*1.25)]",
                   )}
                 >
                   {isRight && <Check aria-hidden="true" strokeWidth={3} className="size-4 text-primary lg:size-[calc(var(--u)*1.042)]" />}

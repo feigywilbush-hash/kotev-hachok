@@ -679,8 +679,8 @@ export function MergeDriveGame({
 
       {phase === "ready" && (
         <Panel>
-          <h3 className="text-[18px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">בוא נצטרף לנסיעה!</h3>
-          <p className="max-w-[260px] text-[13px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
+          <h3 className="text-[22px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">בוא נצטרף לנסיעה!</h3>
+          <p className="max-w-[320px] text-[16px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
             הרכב שלך עומד בצד הכביש. בדוק אם הכביש עמוס ואם המכוניות נוסעות מהר, אותת, וצא לנתיב רק כשיש רווח גדול.
           </p>
           <PanelButton onClick={start}>יוצאים לדרך</PanelButton>
@@ -692,8 +692,8 @@ export function MergeDriveGame({
           <span aria-hidden="true" className="text-[34px] leading-none motion-safe:animate-bob md:text-[44px] lg:text-[calc(var(--u)*2.6)]">
             {reason === "nosignal" ? "🤔" : "😮"}
           </span>
-          <h3 className="text-[18px] font-bold text-alert md:text-[26px] lg:text-[calc(var(--u)*1.667)]">{HINTS[reason].title}</h3>
-          <p className="max-w-[260px] text-[13px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
+          <h3 className="text-[22px] font-bold text-alert md:text-[26px] lg:text-[calc(var(--u)*1.667)]">{HINTS[reason].title}</h3>
+          <p className="max-w-[320px] text-[16px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
             {HINTS[reason].text}
           </p>
           <PanelButton onClick={tryAgain}>לנסות שוב</PanelButton>
@@ -702,8 +702,8 @@ export function MergeDriveGame({
 
       {phase === "done" && (
         <Panel>
-          <h3 className="text-[18px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">🏁 הצטרפת לנסיעה!</h3>
-          <p className="max-w-[260px] text-[13px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
+          <h3 className="text-[22px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.667)]">🏁 הצטרפת לנסיעה!</h3>
+          <p className="max-w-[320px] text-[16px] leading-snug md:max-w-[380px] md:text-[16px] lg:max-w-[calc(var(--u)*22)] lg:text-[calc(var(--u)*1.042)]">
             {mistakes === 0
               ? "בכל הסיבובים בדקת את הכביש, איתתת וחיכית לרווח בטוח. נהג אלוף!"
               : "הצלחת להשתלב בכל הסיבובים! זכור: בודקים את הכביש, מאותתים, ויוצאים רק כשיש רווח גדול."}
