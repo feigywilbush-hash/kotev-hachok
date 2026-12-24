@@ -116,6 +116,15 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
     );
   };
 
+  // Load every question's pictures as soon as the step opens, so the next questions show at once.
+  useEffect(() => {
+    const phone = window.matchMedia("(max-width: 767px)").matches;
+    for (const q of questions) {
+      const urls = q.kind === "pictures" ? q.answers.map((a) => (phone && a.phoneImage) || a.image) : "image" in q && q.image ? [q.image.src] : [];
+      for (const src of urls) new Image().src = src;
+    }
+  }, [questions]);
+
   useEffect(() => {
     if (!bubbles.length) return;
     const t = window.setTimeout(() => setBubbles((b) => b.slice(1)), 1100);
