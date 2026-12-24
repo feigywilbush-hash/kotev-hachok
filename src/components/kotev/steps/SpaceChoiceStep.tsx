@@ -154,7 +154,7 @@ export function SpaceChoiceStep({ lawNumber, title, instruction, rounds, step, t
             )
           )}
           {last ? (
-            <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} disabled={!solved} className="min-w-0 flex-1" />
+            <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} className="min-w-0 flex-1" />
           ) : (
             <NavButton tone="next" onClick={() => goRound(round + 1)} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
               לשאלה הבאה
