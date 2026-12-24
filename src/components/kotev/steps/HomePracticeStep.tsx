@@ -101,7 +101,7 @@ export function HomePracticeStep({ lawNumber, title, text, sheet, downloadHref, 
 
       <figure
         style={sheetWidth ? { width: sheetWidth } : undefined}
-        className="order-2 mx-auto w-full max-w-[300px] motion-safe:animate-fade-in-scale motion-safe:[animation-delay:80ms] md:max-w-[360px] lg:order-none lg:mx-0 lg:w-[calc(var(--u)*25)] lg:max-w-none lg:shrink-0">
+        className="order-2 mx-auto w-full max-w-[360px] motion-safe:animate-fade-in-scale motion-safe:[animation-delay:80ms] md:max-w-[360px] lg:order-none lg:mx-0 lg:w-[calc(var(--u)*25)] lg:max-w-none lg:shrink-0">
         <img
           src={sheet.src}
           alt={sheet.alt}
