@@ -267,7 +267,7 @@ export function PyramidStep({ lawNumber, title, instruction, rounds, step, total
           lines the buttons up with that base; the pyramid sits at the row's bottom for the same reason. */}
       <div className="contents lg:order-2 lg:flex lg:w-[calc(var(--u)*41.72)] lg:min-w-0 lg:flex-1 lg:flex-col lg:self-stretch lg:pb-[calc(var(--u)*2)] lg:items-end">
         <LawTitle lawNumber={lawNumber} title={title} className="order-1 lg:self-stretch" />
-        <p className="order-2 text-right text-[17px] leading-normal motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] md:text-[20px] lg:-mt-[calc(var(--u)*0.6)] lg:self-stretch lg:text-[calc(var(--u)*1.25)]">
+        <p className="order-2 max-md:-mt-3 text-right text-[17px] leading-normal motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] md:text-[20px] lg:-mt-[calc(var(--u)*0.6)] lg:self-stretch lg:text-[calc(var(--u)*1.25)]">
           {instruction}
         </p>
 
@@ -355,7 +355,7 @@ export function PyramidStep({ lawNumber, title, instruction, rounds, step, total
       {/* The pyramid */}
       <div
         ref={pyramidRef}
-        className="relative order-4 max-md:order-3 mx-auto aspect-[840/748] w-full max-w-[500px] motion-safe:animate-fade-in-scale motion-safe:[animation-delay:80ms] md:max-w-[620px] lg:order-1 lg:mx-0 lg:-mr-[calc(var(--u)*2.35)] lg:self-end lg:w-[calc(var(--u)*43.75)] lg:min-w-0 lg:max-w-none lg:shrink"
+        className="relative order-4 max-md:order-3 max-md:-mt-9 mx-auto aspect-[840/748] w-full max-w-[500px] motion-safe:animate-fade-in-scale motion-safe:[animation-delay:80ms] md:max-w-[620px] lg:order-1 lg:mx-0 lg:-mr-[calc(var(--u)*2.35)] lg:self-end lg:w-[calc(var(--u)*43.75)] lg:min-w-0 lg:max-w-none lg:shrink"
       >
         <svg viewBox={`0 0 ${VW} ${VH}`} className="absolute inset-0 size-full" aria-hidden="true">
           <defs>
