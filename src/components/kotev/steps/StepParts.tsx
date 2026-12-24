@@ -27,7 +27,7 @@ export function LawTitle({ lawNumber, title, className }: { lawNumber: number; t
         <span aria-hidden="true" className="mx-1.5">‹</span>
         <span aria-current="page">חוק {lawNumber}</span>
       </nav>
-      <p className="font-hand text-[42px] leading-normal md:text-[56px] lg:text-[calc(var(--u)*5)]">חוק מספר {lawNumber}</p>
+      <p className="font-hand text-[42px] leading-normal md:text-[56px] lg:text-[calc(var(--u)*4.25)]">חוק מספר {lawNumber}</p>
       <h1 className={cn("-mt-3.5 py-[0.2em] font-bold text-primary md:-mt-1.5 md:text-[64px] lg:-mt-[calc(var(--u)*1.8)] lg:py-[0.15em] lg:text-[calc(var(--u)*5.208)]", shortTitle ? "text-[56px]" : "text-[48px]", "leading-[1.05]")}>
         {title}
       </h1>
