@@ -126,37 +126,37 @@ export function SocialVideosStep({ lawNumber, title, parts, step, totalSteps, on
             className="order-5 lg:mt-auto"
           />
         ) : (
-          <div className="order-5 flex flex-col-reverse gap-3 md:flex-row md:items-center md:justify-between md:gap-[14px] lg:mt-auto lg:flex-col-reverse lg:items-stretch lg:gap-[calc(var(--u)*0.729)]">
+          <div className="order-5 flex items-center gap-3 md:gap-[14px] lg:mt-auto lg:gap-[calc(var(--u)*0.729)]">
             {view === "activity" && activity > 0 && (
-              <NavButton tone="back" onClick={() => goActivity(activity - 1)} className="md:max-w-none md:flex-1 lg:w-full">
+              <NavButton tone="back" onClick={() => goActivity(activity - 1)} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
                 לשאלה הקודמת
               </NavButton>
             )}
             {/* From the first question, back goes to the video it is about. */}
             {view === "activity" && activity === 0 && (
-              <NavButton tone="back" onClick={() => goPart(part)} className="md:max-w-none md:flex-1 lg:w-full">
+              <NavButton tone="back" onClick={() => goPart(part)} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
                 לסרטון הקודם
               </NavButton>
             )}
             {view === "video" && part > 0 && (
-              <NavButton tone="back" onClick={() => goPart(part - 1)} className="md:max-w-none md:flex-1 lg:w-full">
+              <NavButton tone="back" onClick={() => goPart(part - 1)} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
                 לסרטון הקודם
               </NavButton>
             )}
             {view === "video" && videoOnly ? (
-              <NavButton tone="next" onClick={() => goPart(part + 1, true)} className="md:max-w-none md:flex-1 lg:w-full">
+              <NavButton tone="next" onClick={() => goPart(part + 1, true)} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
                 לסרטון הבא
               </NavButton>
             ) : view === "video" ? (
-              <NavButton tone="next" onClick={() => goActivity(0)} className="md:max-w-none md:flex-1 lg:w-full">
+              <NavButton tone="next" onClick={() => goActivity(0)} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
                 לשאלה הבאה
               </NavButton>
             ) : lastActivity ? (
-              <NavButton tone="next" onClick={() => goPart(part + 1, true)} disabled={!partDone} className="md:max-w-none md:flex-1 lg:w-full">
+              <NavButton tone="next" onClick={() => goPart(part + 1, true)} disabled={!partDone} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
                 לסרטון הבא
               </NavButton>
             ) : (
-              <NavButton tone="next" onClick={() => goActivity(activity + 1)} disabled={!answered} className="md:max-w-none md:flex-1 lg:w-full">
+              <NavButton tone="next" onClick={() => goActivity(activity + 1)} disabled={!answered} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
                 לשאלה הבאה
               </NavButton>
             )}
