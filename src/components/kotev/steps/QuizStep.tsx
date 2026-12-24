@@ -226,7 +226,7 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
         ) : (
           <div key={`k${index}`} className="order-5 motion-safe:animate-fade-up motion-safe:[animation-delay:100ms] max-md:contents">
             {/* Phones: instruction, then the door, then the knocks (the door sits between them by order). */}
-            <p className="max-md:order-5 whitespace-pre-line text-right text-[16px] leading-normal md:text-[18px] lg:mt-[calc(var(--u)*0.755)] lg:text-[calc(var(--u)*1.042)]">
+            <p className="max-md:order-5 whitespace-normal text-right md:whitespace-pre-line text-[16px] leading-normal md:text-[18px] lg:mt-[calc(var(--u)*0.755)] lg:text-[calc(var(--u)*1.042)]">
               {q.instruction}
             </p>
             <KnockActivity key={`knock${index}-${knockRound}`} solved={solved} onSolved={markSolved} onEffect={onDoor} className="max-md:order-7 md:mt-5 lg:mt-[calc(var(--u)*1.302)]" />
@@ -283,7 +283,7 @@ export function NavButton({
         title={children}
         className="group flex shrink-0 items-center justify-center rounded-full bg-lime-soft p-3 transition-[filter,transform,opacity] duration-200 hover:brightness-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 md:p-4 lg:p-[calc(var(--u)*0.833)]"
       >
-        <span className="flex size-11 items-center justify-center rounded-full bg-card md:size-[53px] lg:size-[calc(var(--u)*2.76)]">
+        <span className="flex size-11 items-center justify-center md:size-[53px] lg:size-[calc(var(--u)*2.76)]">
           <ArrowLeftIcon className="size-6 rotate-180 text-primary transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-1 lg:size-[calc(var(--u)*1.25)] lg:motion-safe:group-hover:translate-x-[calc(var(--u)*0.26)]" />
         </span>
       </button>
