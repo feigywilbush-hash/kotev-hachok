@@ -73,6 +73,19 @@ export function StageStep({
     };
   }, [expanded]);
 
+  // Phones: no real fullscreen (the browser would pin its "to exit full screen…" note on top). The stage
+  // just covers the window, and while the phone is held upright it is turned a quarter, so the game
+  // opens landscape and the player turns the phone to play.
+  const isPhone = () => window.matchMedia("(pointer: coarse)").matches && Math.min(window.innerWidth, window.innerHeight) < 600;
+  const [portrait, setPortrait] = useState(false);
+  useEffect(() => {
+    if (!expanded) return;
+    const check = () => setPortrait(isPhone() && window.innerHeight > window.innerWidth);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, [expanded]);
+
   const toggleExpanded = () => {
     const el = stageRef.current;
     if (expanded) {
@@ -81,7 +94,7 @@ export function StageStep({
       return;
     }
     setExpanded(true);
-    el?.requestFullscreen?.().catch(() => {});
+    if (!isPhone()) el?.requestFullscreen?.().catch(() => {});
   };
 
   if (layout === "video") {
@@ -129,6 +142,9 @@ export function StageStep({
             stageClassName,
             expanded &&
               "!fixed !inset-0 z-[60] !aspect-auto !h-dvh !w-screen !rounded-none motion-safe:!animate-none [&:fullscreen]:!h-full [&:fullscreen]:!w-full",
+            expanded &&
+              portrait &&
+              "!inset-auto !left-1/2 !top-1/2 !h-[100vw] !w-[100dvh] -translate-x-1/2 -translate-y-1/2 rotate-90",
           )}
         >
           {children}

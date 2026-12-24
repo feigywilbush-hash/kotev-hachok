@@ -324,10 +324,10 @@ export function MergeDriveGame({
     let W = 0;
     let H = 0;
     const resize = () => {
-      const r = wrap.getBoundingClientRect();
+      // Layout size, not the on-screen box: on phones the fullscreen stage may be rotated a quarter turn.
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = r.width;
-      H = r.height;
+      W = wrap.clientWidth;
+      H = wrap.clientHeight;
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
