@@ -63,7 +63,7 @@ export function KotevLayout({
         {/* --u is the desktop size unit of the steps: 1vw, shrunk on short screens so the step (847px tall
             below the banner in Figma, 44.115 units) always fits the height left under the banner.
             The steps' outer side padding stays in vw so it follows the screen width. */}
-        <main className={cn("flex-1 lg:flex lg:flex-col lg:justify-center lg:[--u:min(1vw,calc((100dvh-var(--banner-h))/44.115))]", "max-md:pb-[calc(84px+env(safe-area-inset-bottom))]")}>
+        <main className={cn("flex-1 lg:flex lg:flex-col lg:justify-center lg:[--u:min(1vw,calc((100dvh-var(--banner-h))/44.115))]", "max-md:pb-[calc(92px+env(safe-area-inset-bottom))]")}>
           {children}
         </main>
 
