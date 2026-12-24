@@ -1,8 +1,8 @@
 import type { LessonContent } from "./types";
 
-/** Law 1: no entry. */
+/** No entry: law 3 (the file keeps its old name). */
 export const lesson1: LessonContent = {
-  number: 1,
+  number: 3,
   title: "אין כניסה!",
   cardImage: { src: "./assets/lesson-1.webp", alt: "ילד עם תיק על הגב מביט בשלט אין כניסה" },
   intro: {

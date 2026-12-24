@@ -30,8 +30,8 @@ const STEP_PROGRESS = [0.18, 0.16, 0.066, 0.122, 0];
 
 const LESSON_COUNT = 24;
 
-/** The laws that are built, in order. */
-const BUILT_LESSONS: LessonContent[] = [lesson1, lesson2, lesson3, lesson4];
+/** The laws that are built, in order (index = law number - 1). Joining a group is law 1, no entry is law 3. */
+const BUILT_LESSONS: LessonContent[] = [lesson3, lesson2, lesson1, lesson4];
 
 /** Built laws open from their card; the rest keep an empty picture frame and a placeholder name until they're written. */
 const LESSONS: Lesson[] = Array.from({ length: LESSON_COUNT }, (_, i) => {
