@@ -17,7 +17,7 @@ import { ChoiceActivity } from "./SocialVideosStep";
  *  - knock: the learner practises knocking politely on the door in the photo.
  *  - pictures: a choice question whose answers are picture cards, laid out as the questions after
  *    the videos of law 3 (title on the right, question and cards on the left, no side photo).
- * Solving a question unlocks "לשאלה הבאה"; from the second question on, "לשאלה הקודמת" goes back.
+ * "לשאלה הבאה" works whether or not the question was answered; from the second question on, "לשאלה הקודמת" goes back.
  * The last question ends the step with the wide yellow "התקדם לשלב הבא" button instead.
  * Sizes: px on mobile/tablet; on desktop multiples of --u (1vw on a 16:9 screen, smaller on short
  * screens so the step fits without scrolling; u = px / 19.2 from the 1920px Figma frame). See KotevLayout.
@@ -137,20 +137,20 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
   const endButtons = (className?: string) =>
     !last && q.kind !== "knock" ? (
       <div className={cn("flex flex-col gap-3 md:flex-row md:gap-[14px] lg:gap-[calc(var(--u)*0.729)]", className)}>
-        <NavButton tone="next" onClick={() => solved && go(index + 1)} disabled={!solved} className="md:max-w-none md:flex-1 lg:w-auto">
+        <NavButton tone="next" onClick={() => go(index + 1)} className="md:max-w-none md:flex-1 lg:w-auto">
           לשאלה הבאה
         </NavButton>
       </div>
     ) : q.kind === "knock" && !last ? (
       <div className={cn("flex flex-col gap-3 md:flex-row md:gap-[14px] lg:gap-[calc(var(--u)*0.729)]", className)}>
         <ReplayButton onClick={knockAgain} className="md:flex-1" />
-        <NavButton tone="next" onClick={() => solved && go(index + 1)} disabled={!solved} className="md:max-w-none md:flex-1 lg:w-auto">
+        <NavButton tone="next" onClick={() => go(index + 1)} className="md:max-w-none md:flex-1 lg:w-auto">
           לשאלה הבאה
         </NavButton>
       </div>
     ) : last ? (
       <div className={cn("flex flex-col gap-3 md:flex-row md:gap-[14px] lg:flex-col lg:gap-[calc(var(--u)*0.729)]", className)}>
-        <NextStepButton step={step} totalSteps={totalSteps} onNext={() => solved && onFinish?.()} disabled={!solved} />
+        <NextStepButton step={step} totalSteps={totalSteps} onNext={() => onFinish?.()} />
       </div>
     ) : null;
 
