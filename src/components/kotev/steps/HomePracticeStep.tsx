@@ -76,7 +76,7 @@ export function HomePracticeStep({ lawNumber, title, text, sheet, downloadHref, 
         {/* A short text leaves the room above the next-law button, so the sheet never gets smaller than before */}
         <div aria-hidden="true" className="hidden lg:order-5 lg:block lg:grow" />
         {/* Phones: the praise sits above the button, so the button only says "next law". */}
-        <p className="order-5 -mb-2 text-right text-[20px] font-bold text-primary md:hidden">
+        <p className="order-5 -mb-2 mt-4 text-right text-[20px] font-bold text-primary md:hidden">
           כל הכבוד סיימת חוק מספר {lawNumber}! <span aria-hidden="true">🎉</span>
         </p>
         <button
