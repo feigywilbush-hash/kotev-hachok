@@ -89,7 +89,7 @@ const SIZES = {
   },
 } as const;
 
-export function PointsBadge({ points, className, snailClassName }: { points: number; className?: string; snailClassName?: string }) {
+function PointsBadge({ points, className, snailClassName }: { points: number; className?: string; snailClassName?: string }) {
   // Each new point pops the badge and floats a small "+1" up from it.
   const prev = useRef(points);
   const [gain, setGain] = useState<{ id: number; n: number } | null>(null);

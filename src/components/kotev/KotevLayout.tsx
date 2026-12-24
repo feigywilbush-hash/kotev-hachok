@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-import { AppSidebar, PointsBadge, type SidebarUser } from "./AppSidebar";
+import { AppSidebar, type SidebarUser } from "./AppSidebar";
 import { ArrowLeftIcon } from "./icons";
 import { LessonProgress } from "./LessonProgress";
 
@@ -41,17 +41,14 @@ export function KotevLayout({
     <div dir="rtl" className="flex min-h-dvh w-full flex-col bg-sidebar font-sans text-foreground lg:flex-row lg:[--banner-h:12.136vw]">
       <AppSidebar user={user} activeHref={activeHref} onLogout={onLogout} showTabs={!steps} />
 
-      {/* Phones have no header: a slim row with the way back to the lessons (inside a lesson) and the points. */}
-      <div className="flex h-16 items-center justify-between px-4 md:hidden">
-        {steps ? (
+      {/* Phones have no header. Inside a lesson (where the tab bar is hidden) a small arrow leads back to the lessons. */}
+      {steps && (
+        <div className="flex h-14 items-center px-4 md:hidden">
           <a href="#lessons" aria-label="חזרה לשיעורים" className="flex size-10 items-center justify-center rounded-full bg-card text-primary">
             <ArrowLeftIcon className="size-5 -scale-x-100" />
           </a>
-        ) : (
-          <span className="text-[18px] font-bold text-sidebar-foreground">היי {user.name} 👋</span>
-        )}
-        <PointsBadge points={user.points} className="h-10 min-w-[76px] gap-1 p-2 text-[18px]" snailClassName="w-[34px]" />
-      </div>
+        </div>
+      )}
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-tr-[32px] bg-background md:rounded-tr-[64px] lg:rounded-tr-[5.938vw]">
         <section
