@@ -122,7 +122,7 @@ export function SpaceChoiceStep({ lawNumber, title, instruction, rounds, step, t
             role="status"
             key={`${round}-${solved}-${hint}`}
             className={cn(
-              "min-h-[1.5em] text-[18px] font-bold leading-snug motion-safe:animate-fade-up md:text-[22px] lg:text-[calc(var(--u)*1.146)]",
+              "min-h-[1.5em] text-[18px] font-bold leading-snug max-md:empty:hidden motion-safe:animate-fade-up md:text-[22px] lg:text-[calc(var(--u)*1.146)]",
               solved ? "text-primary" : "text-alert",
             )}
           >
