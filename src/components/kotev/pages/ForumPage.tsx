@@ -654,7 +654,7 @@ export function ForumPage({ userName, onEarn }: { userName: string; onEarn?: (ke
         role="status"
         aria-live="polite"
         className={cn(
-          "pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4 transition-[opacity,translate] duration-300",
+          "pointer-events-none fixed inset-x-0 bottom-[calc(96px+env(safe-area-inset-bottom))] z-50 md:bottom-6 flex justify-center px-4 transition-[opacity,translate] duration-300",
           toast ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
         )}
       >

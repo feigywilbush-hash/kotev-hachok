@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-import { AppSidebar, type SidebarUser } from "./AppSidebar";
+import { AppSidebar, PointsBadge, type SidebarUser } from "./AppSidebar";
+import { ArrowLeftIcon } from "./icons";
 import { LessonProgress } from "./LessonProgress";
 
 type KotevLayoutProps = {
@@ -38,7 +39,19 @@ export function KotevLayout({
 }: KotevLayoutProps) {
   return (
     <div dir="rtl" className="flex min-h-dvh w-full flex-col bg-sidebar font-sans text-foreground lg:flex-row lg:[--banner-h:12.136vw]">
-      <AppSidebar user={user} activeHref={activeHref} onLogout={onLogout} />
+      <AppSidebar user={user} activeHref={activeHref} onLogout={onLogout} showTabs={!steps} />
+
+      {/* Phones have no header: a slim row with the way back to the lessons (inside a lesson) and the points. */}
+      <div className="flex h-16 items-center justify-between px-4 md:hidden">
+        {steps ? (
+          <a href="#lessons" aria-label="חזרה לשיעורים" className="flex size-10 items-center justify-center rounded-full bg-card text-primary">
+            <ArrowLeftIcon className="size-5 -scale-x-100" />
+          </a>
+        ) : (
+          <span className="text-[18px] font-bold text-sidebar-foreground">היי {user.name} 👋</span>
+        )}
+        <PointsBadge points={user.points} className="h-10 min-w-[76px] gap-1 p-2 text-[18px]" snailClassName="w-[34px]" />
+      </div>
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-tr-[32px] bg-background md:rounded-tr-[64px] lg:rounded-tr-[5.938vw]">
         <section
@@ -55,7 +68,7 @@ export function KotevLayout({
         {/* --u is the desktop size unit of the steps: 1vw, shrunk on short screens so the step (847px tall
             below the banner in Figma, 44.115 units) always fits the height left under the banner.
             The steps' outer side padding stays in vw so it follows the screen width. */}
-        <main className={cn("flex-1 lg:flex lg:flex-col lg:justify-center lg:[--u:min(1vw,calc((100dvh-var(--banner-h))/44.115))]", steps && "max-md:pb-[calc(128px+env(safe-area-inset-bottom))]")}>
+        <main className={cn("flex-1 lg:flex lg:flex-col lg:justify-center lg:[--u:min(1vw,calc((100dvh-var(--banner-h))/44.115))]", steps ? "max-md:pb-[calc(128px+env(safe-area-inset-bottom))]" : "max-md:pb-[calc(84px+env(safe-area-inset-bottom))]")}>
           {children}
         </main>
 
