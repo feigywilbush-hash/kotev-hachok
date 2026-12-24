@@ -56,9 +56,9 @@ export const lesson1: LessonContent = {
       kind: "pictures",
       question: "בבית של יוני אני רואה יומן שכתוב עליו: \"היומן האישי שלי\".\nהאם מותר להציץ ביומן של מישהו אחר? 🤔",
       answers: [
-        { image: "./assets/diary-answer-open.webp", text: "יוני חבר ממש טוב שלי, לכן אני חושב שמותר לי לפתוח ולהסתכל ביומן שלו." },
-        { image: "./assets/diary-answer-no-touch.webp", text: "היומן שייך ליוני, וזה חפץ אישי שלו, ולכן אני לא נוגע ולא מסתכל בו." },
-        { image: "./assets/diary-answer-peek.webp", text: "ליד יוני אני לא אסתכל כדי שלא יכעס, אבל כשלא יראה אני אציץ קצת." },
+        { image: "./assets/diary-answer-open.webp", phoneImage: "./assets/diary-answer-open-phone.webp", text: "יוני חבר ממש טוב שלי, לכן אני חושב שמותר לי לפתוח ולהסתכל ביומן שלו." },
+        { image: "./assets/diary-answer-no-touch.webp", phoneImage: "./assets/diary-answer-no-touch-phone.webp", text: "היומן שייך ליוני, וזה חפץ אישי שלו, ולכן אני לא נוגע ולא מסתכל בו." },
+        { image: "./assets/diary-answer-peek.webp", phoneImage: "./assets/diary-answer-peek-phone.webp", text: "ליד יוני אני לא אסתכל כדי שלא יכעס, אבל כשלא יראה אני אציץ קצת." },
       ],
       correct: 1,
     },
