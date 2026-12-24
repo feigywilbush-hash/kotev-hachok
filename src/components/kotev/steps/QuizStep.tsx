@@ -151,7 +151,7 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
           <LawTitle lawNumber={lawNumber} title={title} className="order-1" />
           <p
             key={`q${index}`}
-            className="order-2 whitespace-pre-line text-right text-[19px] font-bold leading-normal motion-safe:animate-fade-up md:text-[22px] lg:mt-[calc(var(--u)*0.833)] lg:text-[calc(var(--u)*1.25)]"
+            className="order-2 whitespace-normal text-right md:whitespace-pre-line text-[19px] font-bold leading-normal motion-safe:animate-fade-up md:text-[22px] lg:mt-[calc(var(--u)*0.833)] lg:text-[calc(var(--u)*1.25)]"
           >
             {q.question}
           </p>
