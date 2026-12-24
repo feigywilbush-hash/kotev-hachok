@@ -119,7 +119,7 @@ export function KnockActivity({
         ))}
       </div>
 
-      <div className="flex min-h-[64px] items-center md:min-h-[80px] lg:h-[calc(var(--u)*5.469)] lg:min-h-0">
+      <div className="flex items-center max-md:empty:hidden md:min-h-[80px] lg:h-[calc(var(--u)*5.469)] lg:min-h-0">
         {feedback && (
           <p
             key={feedback.id}
