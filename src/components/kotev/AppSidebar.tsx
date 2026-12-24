@@ -9,7 +9,7 @@ import {
   LessonsIcon,
   ParentsIcon,
   PrintIcon,
-  SettingsIcon,
+  AccountIcon,
 } from "./icons";
 
 /*
@@ -35,7 +35,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "פורום לילדים", href: "#forum", icon: ForumIcon, fullSize: true },
   { label: "קבצים להדפסה", href: "/printables", icon: PrintIcon },
   { label: "הדרכה להורים", href: "/parents", icon: ParentsIcon },
-  { label: "הגדרות", href: "/settings", icon: SettingsIcon, fullSize: true },
+  { label: "חשבון", href: "/account", icon: AccountIcon, fullSize: true },
 ];
 
 export type SidebarUser = {
@@ -247,7 +247,7 @@ const TAB_ITEMS: NavItem[] = [
   { label: "בית", href: "./", icon: HomeIcon },
   { label: "שיעורים", href: "#lessons", icon: LessonsIcon },
   { label: "פורום", href: "#forum", icon: ForumIcon, fullSize: true },
-  { label: "קבצים", href: "#printables", icon: PrintIcon },
+  { label: "חשבון", href: "#account", icon: AccountIcon, fullSize: true },
 ];
 
 /** Phones: the main pages in a bar fixed to the bottom of the screen, in the color of the rail's lower part (sidebar + its shape) (hidden inside a lesson). */
