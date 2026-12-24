@@ -275,7 +275,11 @@ function PhoneTabBar({ activeHref }: { activeHref?: string }) {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className="group/tab flex min-w-[64px] flex-col items-center gap-1 rounded-2xl text-[15px] leading-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={cn(
+              "group/tab flex min-w-[64px] flex-col items-center gap-1 rounded-2xl text-[15px] leading-none transition-opacity [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              // The open page in full color, the others faded.
+              !active && "opacity-50",
+            )}
           >
             <span className="flex h-9 w-14 items-center justify-center transition-transform duration-200 group-active/tab:scale-90">
               <Icon className={cn("text-primary", item.fullSize ? "size-9" : "size-6")} />
