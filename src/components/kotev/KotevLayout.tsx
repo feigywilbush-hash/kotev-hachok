@@ -43,7 +43,7 @@ export function KotevLayout({
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background md:rounded-tr-[64px] lg:rounded-tr-[5.938vw]">
         <section
           aria-label={steps ? "התקדמות בשיעור" : undefined}
-          className={cn(!steps && "max-md:!bg-transparent max-md:!px-4 max-md:!pb-0", "rounded-bl-[32px] bg-surface px-11 pb-7 pt-5 md:rounded-bl-[64px] md:rounded-tr-[64px] md:px-14 md:pb-9 md:pt-8 lg:rounded-bl-[5.677vw] lg:rounded-tr-[5.885vw] lg:px-[5.385vw] lg:h-[var(--banner-h)] lg:pb-[2.708vw] lg:pt-[3.021vw]")}
+          className={cn(!steps && "max-md:!bg-transparent max-md:!px-4 max-md:!pb-0 max-md:!pt-10", "rounded-bl-[32px] bg-surface px-11 pb-7 pt-5 md:rounded-bl-[64px] md:rounded-tr-[64px] md:px-14 md:pb-9 md:pt-8 lg:rounded-bl-[5.677vw] lg:rounded-tr-[5.885vw] lg:px-[5.385vw] lg:h-[var(--banner-h)] lg:pb-[2.708vw] lg:pt-[3.021vw]")}
         >
           {steps ? (
             <>
