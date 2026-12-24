@@ -37,7 +37,7 @@ const BUILT_LESSONS: LessonContent[] = [lesson1, lesson2, lesson3, lesson4];
 const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title" | "image">> = {
   5: {
     title: "ניהול שיחה",
-    image: { src: "./assets/lesson-5.webp", alt: "ילד יושב על ספסל עם סבא שלו, מקשיב לו ומחכה לתורו לדבר" },
+    image: { src: "./assets/lesson-5.webp", alt: "שני ילדים עם כובעים יושבים על ספסל בפארק, אחד מדבר והשני מקשיב ומחכה לתורו" },
   },
   6: {
     title: "קבלת ביקורת",
@@ -45,11 +45,11 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title" | "image">> = {
   },
   7: {
     title: "בקשת סליחה",
-    image: { src: "./assets/lesson-7.webp", alt: "ילד בחצר בית הספר מרים בקבוק שנפל לחבר שלו ומבקש ממנו סליחה" },
+    image: { src: "./assets/lesson-7.webp", alt: "ילד מבקש סליחה מחבר שלו על הגלידה שנפלה, והחבר מושיט לו יד ומחייך" },
   },
   8: {
     title: "בדיחות בכביש",
-    image: { src: "./assets/lesson-8.webp", alt: "שלושה ילדים צוחקים מבדיחה בתחנת אוטובוס, רחוק משפת הכביש" },
+    image: { src: "./assets/lesson-8.webp", alt: "שלושה ילדים עם כובעים יושבים בתחנת אוטובוס וצוחקים מבדיחה, רחוק משפת הכביש" },
   },
   9: {
     title: "קשר עין",
@@ -57,7 +57,7 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title" | "image">> = {
   },
   10: {
     title: "נקיון אישי",
-    image: { src: "./assets/lesson-10.webp", alt: "ילד שוטף ידיים עם סבון בכיור בבית ומחייך למראה" },
+    image: { src: "./assets/lesson-10.webp", alt: "ילד שוטף ידיים עם סבון בברזייה ברחוב, וחבר שלו מחכה לו עם מגבת" },
   },
   11: {
     title: "עצור",
@@ -65,7 +65,7 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title" | "image">> = {
   },
   12: {
     title: "הבט סביב",
-    image: { src: "./assets/lesson-12.webp", alt: "ילד עם ילקוט עומד ליד מעבר חצייה מול בית הספר ומסתכל לצדדים" },
+    image: { src: "./assets/lesson-12.webp", alt: "ילד ואבא שלו עוצרים בחניון ליד הסופר ומסתכלים לשני הצדדים לפני שהם עוברים" },
   },
   13: {
     title: "מהירות מותרת",
@@ -77,7 +77,7 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title" | "image">> = {
   },
   15: {
     title: "עצמת קול",
-    image: { src: "./assets/lesson-15.webp", alt: "שני ילדים בספרייה מדברים בלחש, והספרן מחייך אליהם" },
+    image: { src: "./assets/lesson-15.webp", alt: "שני ילדים באוטובוס מדברים בלחש כדי לא להפריע לנוסעים" },
   },
   16: {
     title: "אמירת תודה",
@@ -85,11 +85,11 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title" | "image">> = {
   },
   17: {
     title: "אהיה חכם",
-    image: { src: "./assets/lesson-17.webp", alt: "ילד במגרש המשחקים עוצר לחשוב ומראה לחבר שלו לעלות בסולם" },
+    image: { src: "./assets/lesson-17.webp", alt: "כדור התגלגל לכביש, וילד עוצר על המדרכה וחושב, ואבא שלו בא לעזור" },
   },
   18: {
     title: "סע רגוע!",
-    image: { src: "./assets/lesson-18.webp", alt: "שני ילדים יושבים רגועים וחגורים באוטובוס של בית הספר" },
+    image: { src: "./assets/lesson-18.webp", alt: "שני ילדים עם כובעים יושבים רגועים וחגורים במושב האחורי של המכונית" },
   },
   19: {
     title: "בזמן הארוחה",
@@ -97,7 +97,7 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title" | "image">> = {
   },
   20: {
     title: "זיהוי קשב",
-    image: { src: "./assets/lesson-20.webp", alt: "שני ילדים יושבים על הטיילת ליד הים, ואחד שם לב שהחבר שלו מפהק ומסתכל על עפיפון" },
+    image: { src: "./assets/lesson-20.webp", alt: "שני ילדים עם כובעים יושבים על הטיילת ליד הים, ואחד שם לב שהחבר שלו מפהק ומסתכל על עפיפון" },
   },
 };
 
