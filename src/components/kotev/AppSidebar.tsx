@@ -7,7 +7,6 @@ import {
   HomeIcon,
   KotevLogo,
   LessonsIcon,
-  LogoutIcon,
   ParentsIcon,
   PrintIcon,
   SettingsIcon,
@@ -152,8 +151,8 @@ function NavPill({ item, variant, active }: { item: NavItem; variant: Variant; a
   return variant === "drawer" ? <SheetClose asChild>{link}</SheetClose> : link;
 }
 
-/** Greeting, navigation and logout. Shared by the desktop rail and the mobile drawer. */
-function SidebarBody({ user, activeHref, onLogout, variant }: AppSidebarProps & { variant: Variant }) {
+/** Greeting and navigation. Shared by the desktop rail and the mobile drawer. */
+function SidebarBody({ user, activeHref, variant }: AppSidebarProps & { variant: Variant }) {
   const s = SIZES[variant];
   return (
     <>
@@ -170,15 +169,6 @@ function SidebarBody({ user, activeHref, onLogout, variant }: AppSidebarProps & 
         ))}
       </nav>
 
-      <div className={cn("shrink-0", s.spacer)} />
-
-      <div className={cn("flex flex-col items-center", s.footer)}>
-        <div className={cn("rounded-full bg-sidebar-border", s.divider)} />
-        <button type="button" onClick={onLogout} className={cn(pillBase, s.pill, s.logout)}>
-          <span>יציאה</span>
-          <LogoutIcon className={cn("shrink-0 text-primary transition-transform duration-200 group-hover/pill:scale-110", s.icon)} />
-        </button>
-      </div>
     </>
   );
 }
@@ -202,10 +192,11 @@ function SidebarShape() {
   );
 }
 
-/** Desktop: rail on the right. Tablet and mobile: top bar with a drawer. */
-export function AppSidebar({ user, activeHref, onLogout }: AppSidebarProps) {
+/** Desktop: rail on the right. Tablet: top bar with a drawer. Phones: a tab bar at the bottom (see PhoneTabBar). */
+export function AppSidebar({ user, activeHref, onLogout, showTabs = true }: AppSidebarProps & { showTabs?: boolean }) {
   return (
     <>
+      {showTabs && <PhoneTabBar activeHref={activeHref} />}
       <aside className="sticky top-0 hidden h-[100vh] w-[var(--rail)] shrink-0 flex-col items-center overflow-hidden bg-sidebar text-sidebar-foreground [--rail:max(13.854vw,24.63vh)] lg:flex">
         <SidebarShape />
         <div className="relative flex h-full flex-col items-center">
@@ -219,7 +210,7 @@ export function AppSidebar({ user, activeHref, onLogout }: AppSidebarProps) {
         </div>
       </aside>
 
-      <header className="sticky top-0 z-40 flex h-20 items-center justify-between bg-sidebar px-4 text-sidebar-foreground md:h-24 md:px-8 lg:hidden">
+      <header className="sticky top-0 z-40 hidden h-24 items-center justify-between bg-sidebar px-8 text-sidebar-foreground md:flex lg:hidden">
         {/* The logo mark on the right; the points and, at the far left, the menu button */}
         <a href="/" aria-label="כותב החוק - דף הבית">
           <LogoMark className="h-[38px] w-auto md:h-[46px]" />
@@ -248,6 +239,50 @@ export function AppSidebar({ user, activeHref, onLogout }: AppSidebarProps) {
         </div>
       </header>
     </>
+  );
+}
+
+/** The four main pages, in the phone tab bar. */
+const TAB_ITEMS: NavItem[] = [
+  { label: "בית", href: "./", icon: HomeIcon },
+  { label: "שיעורים", href: "#lessons", icon: LessonsIcon },
+  { label: "פורום", href: "#forum", icon: ForumIcon, fullSize: true },
+  { label: "קבצים", href: "#printables", icon: PrintIcon },
+];
+
+/** Phones: the main pages in a bar fixed to the bottom of the screen, in the rail's colors (hidden inside a lesson). */
+function PhoneTabBar({ activeHref }: { activeHref?: string }) {
+  return (
+    <nav
+      aria-label="ניווט ראשי"
+      className="fixed inset-x-0 bottom-0 z-40 flex justify-around rounded-t-[28px] bg-sidebar px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 text-sidebar-foreground shadow-[0_-6px_24px_rgba(40,107,133,0.14)] md:hidden"
+    >
+      {TAB_ITEMS.map((item) => {
+        const Icon = item.icon;
+        const active = item.href === activeHref;
+        return (
+          <a
+            key={item.href}
+            href={item.href}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "group/tab flex min-w-[64px] flex-col items-center gap-1 rounded-2xl text-[15px] leading-none transition-opacity [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            )}
+          >
+            <span
+              className={cn(
+                "flex h-9 w-14 items-center justify-center rounded-full transition-transform duration-200 group-active/tab:scale-90",
+                // A soft background under the icon of the open page.
+                active && "bg-card/50",
+              )}
+            >
+              <Icon className={cn("text-primary", item.fullSize ? "size-9" : "size-6")} />
+            </span>
+            <span>{item.label}</span>
+          </a>
+        );
+      })}
+    </nav>
   );
 }
 

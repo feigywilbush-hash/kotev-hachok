@@ -284,6 +284,22 @@ export function NavButton({
   children: string;
 }) {
   const back = tone === "back";
+  // "Back" is only its round arrow, beside the wide "next" button on the same row; its text stays for screen readers.
+  if (back)
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        disabled={disabled}
+        aria-label={children}
+        title={children}
+        className="group flex shrink-0 items-center justify-center rounded-full bg-lime-soft p-3 transition-[filter,transform,opacity] duration-200 hover:brightness-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 md:p-4 lg:p-[calc(var(--u)*0.833)]"
+      >
+        <span className="flex size-11 items-center justify-center rounded-full bg-card md:size-[53px] lg:size-[calc(var(--u)*2.76)]">
+          <ArrowLeftIcon className="size-6 rotate-180 text-primary transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-1 lg:size-[calc(var(--u)*1.25)] lg:motion-safe:group-hover:translate-x-[calc(var(--u)*0.26)]" />
+        </span>
+      </button>
+    );
   return (
     <button
       type="button"

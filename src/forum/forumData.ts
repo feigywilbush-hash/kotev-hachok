@@ -19,9 +19,9 @@ export type Topic = {
 };
 
 export const TOPICS: Topic[] = [
-  { id: "privacy", label: "פרטיות", law: 1, chip: "bg-alert/10 text-alert" },
+  { id: "join", label: "הצטרפות לקבוצה", law: 1, chip: "bg-lime/70 text-foreground" },
   { id: "hierarchy", label: "למי מקשיבים", law: 2, chip: "bg-plate/60 text-foreground" },
-  { id: "join", label: "הצטרפות לקבוצה", law: 3, chip: "bg-lime/70 text-foreground" },
+  { id: "privacy", label: "פרטיות", law: 3, chip: "bg-alert/10 text-alert" },
   { id: "space", label: "שמירת מרחק", law: 4, chip: "bg-brand-sun/70 text-foreground" },
   { id: "friends", label: "חברים", chip: "bg-primary/15 text-primary" },
 ];
@@ -106,7 +106,7 @@ function sampleThreads(now: number): Thread[] {
         {
           id: "r1",
           author: { name: "אליהו", grade: "כיתה ד'" },
-          text: "עשיתי שלט \"אין כניסה\" מהדף להדפסה של חוק 1 ותליתי על הדלת. אח שלי מאוד אהב אותו וזה עזר!",
+          text: "עשיתי שלט \"אין כניסה\" מהדף להדפסה של חוק 3 ותליתי על הדלת. אח שלי מאוד אהב אותו וזה עזר!",
           at: now - 2 * DAY,
           helpful: 7,
         },
