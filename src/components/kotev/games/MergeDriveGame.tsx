@@ -280,7 +280,6 @@ export function MergeDriveGame({
     setSignal(false);
     startDriveMusic();
     setPhase("parked");
-    flash(`סיבוב 1 מתוך ${ROUNDS.length}: ${ROUNDS[0].name}`);
   }, [flash, setPhase]);
 
   const signalOn = useCallback(() => {
@@ -397,7 +396,6 @@ export function MergeDriveGame({
             startRound(sim, sim.round + 1);
             setRound(sim.round);
             setPhase("parked");
-            flash(`סיבוב ${sim.round + 1} מתוך ${ROUNDS.length}: ${ROUNDS[sim.round].name}`);
           } else {
             sim.doneIn = 0.1;
           }
@@ -574,24 +572,6 @@ export function MergeDriveGame({
       const blinkOn = sim.signal && Math.floor(sim.blinkClock * 3) % 2 === 0;
       drawCar(me.x, meY, COLORS.me, 1, { blink: blinkOn, v: me.v, me: true });
 
-      // "אתה" over the player's car while it waits
-      const phase = phaseRef.current;
-      if (phase === "parked" || phase === "ready") {
-        const fs = Math.max(11, 0.62 * k);
-        ctx.font = `700 ${fs}px Polin, system-ui, sans-serif`;
-        const label = "אתה";
-        const tw = ctx.measureText(label).width;
-        const bx = X(me.x);
-        const by = meY + (CW * k) / 2 + fs * 1.05 + Math.sin(sim.time * 3) * 2;
-        ctx.fillStyle = "rgba(255,255,255,0.92)";
-        ctx.beginPath();
-        ctx.roundRect(bx - tw / 2 - fs * 0.5, by - fs * 0.75, tw + fs, fs * 1.5, fs * 0.75);
-        ctx.fill();
-        ctx.fillStyle = COLORS.me;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(label, bx, by + fs * 0.05);
-      }
       if (sim.fade > 0) {
         ctx.fillStyle = `rgba(250,251,251,${Math.min(1, sim.fade / 0.45)})`;
         ctx.fillRect(0, 0, W, H);
@@ -676,9 +656,6 @@ export function MergeDriveGame({
       {/* Signal, then pull out: in the bottom corner, away from the lane the player watches */}
       {phase === "parked" && (
         <div className="absolute bottom-2 left-2 flex flex-col items-start gap-1.5 motion-safe:animate-fade-up md:bottom-4 md:left-4 md:gap-2 lg:bottom-[calc(var(--u)*1.042)] lg:left-[calc(var(--u)*1.042)] lg:gap-[calc(var(--u)*0.521)]">
-          <p className="rounded-full bg-card/85 px-3 py-0.5 text-[13px] md:text-[16px] lg:px-[calc(var(--u)*0.833)] lg:py-[calc(var(--u)*0.156)] lg:text-[calc(var(--u)*1.042)]">
-            {signal ? "יש רווח גדול? צא לנתיב!" : "בדוק את הכביש: עמוס? מהיר?"}
-          </p>
           <div className="flex items-center gap-1.5 md:gap-2 lg:gap-[calc(var(--u)*0.521)]">
             <ActionButton icon="💡" onClick={signalOn} disabled={signal} active={signal}>
               {signal ? "מאותת…" : "לאותת"}

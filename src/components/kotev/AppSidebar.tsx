@@ -72,10 +72,10 @@ const SIZES = {
     greeting: "-mb-[5px] text-[16px] leading-[37px]",
   },
   rail: {
-    pill: "w-[calc(var(--rail)*0.79323)] py-[calc(var(--rail)*0.045)] pe-[calc(var(--rail)*0.03008)] ps-[calc(var(--rail)*0.06015)] text-[length:calc(var(--rail)*0.07519)]",
+    pill: "w-[calc(var(--rail)*0.79323)] py-[calc(var(--rail)*0.03008)] pe-[calc(var(--rail)*0.03008)] ps-[calc(var(--rail)*0.06015)] text-[length:calc(var(--rail)*0.07519)]",
     iconBox: "size-[calc(var(--rail)*0.13534)]",
     icon: "size-[calc(var(--rail)*0.09023)]",
-    nav: "grow-[132] justify-between",
+    nav: "shrink-0 gap-[calc(var(--rail)*0.05)]",
     spacer: "grow-[62]",
     footer: "w-[calc(var(--rail)*0.79323)] gap-[calc(var(--rail)*0.11278)]",
     logout: "h-[calc(var(--rail)*0.15038)] py-0",
