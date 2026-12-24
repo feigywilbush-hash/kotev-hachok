@@ -125,7 +125,6 @@ export function SocialVideosStep({ lawNumber, title, parts, step, totalSteps, on
             step={step}
             totalSteps={totalSteps}
             onNext={onNext}
-            disabled={!videoOnly && !partDone}
             className="order-5 lg:mt-auto"
           />
         ) : (
@@ -155,11 +154,11 @@ export function SocialVideosStep({ lawNumber, title, parts, step, totalSteps, on
                 לשאלה הבאה
               </NavButton>
             ) : lastActivity ? (
-              <NavButton tone="next" onClick={() => goPart(part + 1, true)} disabled={!partDone} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
+              <NavButton tone="next" onClick={() => goPart(part + 1, true)} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
                 לסרטון הבא
               </NavButton>
             ) : (
-              <NavButton tone="next" onClick={() => goActivity(activity + 1)} disabled={!answered} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
+              <NavButton tone="next" onClick={() => goActivity(activity + 1)} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
                 לשאלה הבאה
               </NavButton>
             )}
