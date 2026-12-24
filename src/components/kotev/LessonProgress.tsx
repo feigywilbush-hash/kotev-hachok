@@ -57,7 +57,8 @@ export function LessonProgress({ steps, current, progress = 0, onStepSelect, com
       {/* completed part */}
       <div
         className={cn("absolute -right-[var(--over)] top-[var(--track-y)] -translate-y-1/2 origin-right rounded-full bg-primary transition-[width] duration-700 ease-out motion-safe:animate-grow-x motion-safe:[animation-delay:150ms]", compact ? "h-[3px]" : "h-1.5 md:h-2 lg:h-[0.422vw]")}
-        style={{ width: `calc(${at(done)} + var(--over))` }}
+        // On the last step the line also covers the bit of track past the last dot.
+        style={{ width: done >= last ? "calc(100% + var(--over) * 2)" : `calc(${at(done)} + var(--over))` }}
       />
 
       <img
