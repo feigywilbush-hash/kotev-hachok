@@ -28,7 +28,7 @@ const BUILT_STEPS = 5;
 /** How far the coral line reaches past the current step, per step (from the Figma frames). */
 const STEP_PROGRESS = [0.18, 0.16, 0.066, 0.122, 0];
 
-const LESSON_COUNT = 24;
+const LESSON_COUNT = 20;
 
 /** The laws that are built, in order (index = law number - 1). */
 const BUILT_LESSONS: LessonContent[] = [lesson1, lesson2, lesson3, lesson4];
