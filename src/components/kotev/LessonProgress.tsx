@@ -53,7 +53,7 @@ export function LessonProgress({ steps, current, progress = 0, onStepSelect, com
       )}
     >
       {/* track */}
-      <div className={cn("absolute -left-[var(--over)] -right-[var(--over)] top-[var(--track-y)] -translate-y-1/2 rounded-full bg-progress-track", compact ? "h-[5px]" : "h-2 md:h-[10px] lg:h-[0.531vw]")} />
+      <div className={cn("absolute -left-[var(--over)] -right-[var(--over)] top-[var(--track-y)] -translate-y-1/2 rounded-full bg-progress-track", compact ? "h-[3px]" : "h-1.5 md:h-2 lg:h-[0.422vw]")} />
       {/* completed part */}
       <div
         className={cn("absolute -right-[var(--over)] top-[var(--track-y)] -translate-y-1/2 origin-right rounded-full bg-primary transition-[width] duration-700 ease-out motion-safe:animate-grow-x motion-safe:[animation-delay:150ms]", compact ? "h-[3px]" : "h-1.5 md:h-2 lg:h-[0.422vw]")}
