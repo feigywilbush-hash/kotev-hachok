@@ -43,7 +43,7 @@ export function ForumBanner() {
   // Same sizes and spacing as a law's title ("חוק מספר 1" over its name, see LawTitle), in vw like the banner.
   return (
     <header className="flex h-full flex-col justify-center text-right motion-safe:animate-fade-up">
-      <h1 className="whitespace-nowrap py-[0.2em] text-[min(46px,calc((100vw-88px)/6.6))] font-bold leading-[1.1] text-primary md:text-[64px] lg:py-[0.15em] lg:text-[4.5vw]">
+      <h1 className="whitespace-nowrap py-[0.2em] text-[min(46px,calc((100vw-88px)/6.6))] font-bold leading-[1.1] text-primary md:text-[64px] lg:py-[0.15em] lg:text-[3.8vw]">
         פורום לילדים
       </h1>
     </header>
