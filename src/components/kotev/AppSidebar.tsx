@@ -7,7 +7,6 @@ import {
   HomeIcon,
   KotevLogo,
   LessonsIcon,
-  LogoutIcon,
   ParentsIcon,
   PrintIcon,
   SettingsIcon,
@@ -152,8 +151,8 @@ function NavPill({ item, variant, active }: { item: NavItem; variant: Variant; a
   return variant === "drawer" ? <SheetClose asChild>{link}</SheetClose> : link;
 }
 
-/** Greeting, navigation and logout. Shared by the desktop rail and the mobile drawer. */
-function SidebarBody({ user, activeHref, onLogout, variant }: AppSidebarProps & { variant: Variant }) {
+/** Greeting and navigation. Shared by the desktop rail and the mobile drawer. */
+function SidebarBody({ user, activeHref, variant }: AppSidebarProps & { variant: Variant }) {
   const s = SIZES[variant];
   return (
     <>
@@ -170,15 +169,6 @@ function SidebarBody({ user, activeHref, onLogout, variant }: AppSidebarProps & 
         ))}
       </nav>
 
-      <div className={cn("shrink-0", s.spacer)} />
-
-      <div className={cn("flex flex-col items-center", s.footer)}>
-        <div className={cn("rounded-full bg-sidebar-border", s.divider)} />
-        <button type="button" onClick={onLogout} className={cn(pillBase, s.pill, s.logout)}>
-          <span>יציאה</span>
-          <LogoutIcon className={cn("shrink-0 text-primary transition-transform duration-200 group-hover/pill:scale-110", s.icon)} />
-        </button>
-      </div>
     </>
   );
 }
