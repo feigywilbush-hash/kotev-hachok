@@ -5,7 +5,7 @@ import { burstConfetti } from "@/lib/confetti";
 import { cn } from "@/lib/utils";
 import { ArrowLeftIcon } from "../icons";
 import { playFail, playSuccess } from "../games/driveSounds";
-import { LawTitle, NextStepButton, ReplayButton, TiltedPhoto } from "./StepParts";
+import { LawTitle, NextStepButton, TiltedPhoto } from "./StepParts";
 import { KnockActivity, type DoorEffect } from "./quiz/KnockActivity";
 import { ChoiceActivity } from "./SocialVideosStep";
 
@@ -75,7 +75,7 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
   // The question just answered right moves on by itself (not when coming back to an answered one).
 
   // The knock question stays put when it is solved (with confetti), and the learner can knock again.
-  const [knockRound, setKnockRound] = useState(0);
+  const knockRound = 0;
 
   const markSolved = () => {
     setSolvedSet((s) => new Set(s).add(index));
@@ -122,37 +122,24 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
     return () => window.clearTimeout(t);
   }, [bubbles]);
 
-  const knockAgain = () => {
-    setSolvedSet((s) => {
-      const n = new Set(s);
-      n.delete(index);
-      return n;
-    });
-    setBubbles([]);
-    setKnockRound((k) => k + 1);
-  };
-
-  // Every question but the last has a "next question" button, enabled once it is solved; the knock
-  // question also has "knock again". The last one has only the next step.
-  const endButtons = (className?: string) =>
-    !last && q.kind !== "knock" ? (
-      <div className={cn("flex flex-col gap-3 md:flex-row md:gap-[14px] lg:gap-[calc(var(--u)*0.729)]", className)}>
-        <NavButton tone="next" onClick={() => go(index + 1)} className="md:max-w-none md:flex-1 lg:w-auto">
+  // One row: from the second question on, the round "previous question" arrow, then "next question"
+  // (or, on the last question, the next step). Neither waits for an answer.
+  const endButtons = (className?: string) => (
+    <div className={cn("flex items-center gap-3 md:gap-[14px] lg:gap-[calc(var(--u)*0.729)]", className)}>
+      {index > 0 && (
+        <NavButton tone="back" onClick={() => go(index - 1)}>
+          לשאלה הקודמת
+        </NavButton>
+      )}
+      {last ? (
+        <NextStepButton step={step} totalSteps={totalSteps} onNext={() => onFinish?.()} className="min-w-0 flex-1" />
+      ) : (
+        <NavButton tone="next" onClick={() => go(index + 1)} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
           לשאלה הבאה
         </NavButton>
-      </div>
-    ) : q.kind === "knock" && !last ? (
-      <div className={cn("flex flex-col gap-3 md:flex-row md:gap-[14px] lg:gap-[calc(var(--u)*0.729)]", className)}>
-        <ReplayButton onClick={knockAgain} className="md:flex-1" />
-        <NavButton tone="next" onClick={() => go(index + 1)} className="md:max-w-none md:flex-1 lg:w-auto">
-          לשאלה הבאה
-        </NavButton>
-      </div>
-    ) : last ? (
-      <div className={cn("flex flex-col gap-3 md:flex-row md:gap-[14px] lg:flex-col lg:gap-[calc(var(--u)*0.729)]", className)}>
-        <NextStepButton step={step} totalSteps={totalSteps} onNext={() => onFinish?.()} />
-      </div>
-    ) : null;
+      )}
+    </div>
+  );
 
   if (q.kind === "pictures") {
     // Picture answers: the title, the question, the question dots and the buttons sit in the right
