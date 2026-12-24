@@ -1,8 +1,8 @@
 import type { LessonContent } from "./types";
 
-/** Joining a group: law 1 (the file keeps its old name). */
+/** Law 3: joining a group. */
 export const lesson3: LessonContent = {
-  number: 1,
+  number: 3,
   title: "הצטרפות לקבוצה",
   cardImage: { src: "./assets/lesson-3.webp", alt: "שני ילדים משוחחים על ספסל בפארק וילד שלישי עומד לידם וחושב" },
   intro: {
