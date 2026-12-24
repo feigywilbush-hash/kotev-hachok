@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useState, type VideoHTMLAttributes } from "react";
+import { forwardRef, type PointerEvent, useEffect, useRef, useState, type VideoHTMLAttributes } from "react";
 import { Maximize2, Minimize2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -8,7 +8,9 @@ const isPhone = () =>
 /**
  * A lesson video with the browser's controls. On phones the browser's own fullscreen is swapped for
  * ours: the video covers the window on a light background (no "to exit full screen…" note from the
- * browser), turned a quarter while the phone is held upright so it opens landscape.
+ * browser), turned a quarter while the phone is held upright so it opens landscape. When the phone is
+ * turned sideways the browser's bars would eat the screen, so the next tap there asks the browser for
+ * real fullscreen (a turn alone doesn't count as a tap, so the browser wouldn't allow it then).
  */
 export const StepVideo = forwardRef<HTMLVideoElement, VideoHTMLAttributes<HTMLVideoElement>>(function StepVideo(
   { className, ...props },
@@ -17,6 +19,7 @@ export const StepVideo = forwardRef<HTMLVideoElement, VideoHTMLAttributes<HTMLVi
   const [phone, setPhone] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [portrait, setPortrait] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => setPhone(isPhone()), []);
 
@@ -34,14 +37,24 @@ export const StepVideo = forwardRef<HTMLVideoElement, VideoHTMLAttributes<HTMLVi
     window.addEventListener("keydown", onKey);
     return () => {
       delete root.dataset.videoExpanded;
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
       document.body.style.overflow = overflow;
       window.removeEventListener("resize", check);
       window.removeEventListener("keydown", onKey);
     };
   }, [expanded]);
 
+  // Held sideways in our fullscreen: any tap on the video turns it into the browser's real fullscreen.
+  const goRealFullscreen = (e: PointerEvent) => {
+    if ((e.target as Element).closest("[data-video-toggle]")) return;
+    if (!expanded || portrait || document.fullscreenElement) return;
+    box.current?.requestFullscreen?.({ navigationUI: "hide" }).catch(() => {});
+  };
+
   return (
     <div
+      ref={box}
+      onPointerDownCapture={goRealFullscreen}
       className={cn(
         "absolute inset-0",
         expanded && "!fixed z-[60] bg-surface",
@@ -63,6 +76,7 @@ export const StepVideo = forwardRef<HTMLVideoElement, VideoHTMLAttributes<HTMLVi
       {phone && (
         <button
           type="button"
+          data-video-toggle=""
           onClick={() => setExpanded((v) => !v)}
           aria-label={expanded ? "יציאה ממסך מלא" : "הרחבה למסך מלא"}
           aria-pressed={expanded}
