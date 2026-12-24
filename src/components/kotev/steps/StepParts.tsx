@@ -84,6 +84,26 @@ export function ReplayButton({ onClick, className }: { onClick: () => void; clas
   );
 }
 
+/** Only the round "play again" icon, styled like the round "previous question" arrow; its text stays for screen readers. */
+export function ReplayIconButton({ onClick, className }: { onClick: () => void; className?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="לשחק שוב"
+      title="לשחק שוב"
+      className={cn(
+        "group flex shrink-0 items-center justify-center rounded-full bg-lime-soft/50 p-3 transition-[filter,transform] duration-200 hover:brightness-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] md:p-4 lg:p-[calc(var(--u)*0.833)]",
+        className,
+      )}
+    >
+      <span className="flex size-11 items-center justify-center md:size-[53px] lg:size-[calc(var(--u)*2.76)]">
+        <RotateCcw className="size-6 text-foreground transition-transform duration-500 ease-out motion-safe:group-hover:-rotate-180 lg:size-[calc(var(--u)*1.25)]" />
+      </span>
+    </button>
+  );
+}
+
 /** A photo in a white card with a tilted blue plate behind it. Width and placement come from className. */
 /** `wideOnPhone`: below md the photo is cropped to a landscape frame (and the plate tilts less) so it sits flatter in the page. */
 /** `bareOnPhone`: below md the photo keeps its shape but loses the plate and the white frame. */

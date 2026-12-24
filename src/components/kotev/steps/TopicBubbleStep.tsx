@@ -3,7 +3,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { burstConfetti } from "@/lib/confetti";
 import { cn } from "@/lib/utils";
 import { playFail, playSuccess } from "../games/driveSounds";
-import { LawTitle, NextStepButton, ReplayButton } from "./StepParts";
+import { NavButton } from "./QuizStep";
+import { LawTitle, NextStepButton, ReplayIconButton } from "./StepParts";
 
 /*
  * "משחק ותרגול" step of the joining-a-group law (Figma "משחק ותרגול חוק 3/4/5"): two friends talk on a
@@ -194,13 +195,26 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, bubble, 
             )}
           </p>
         </div>
-        {/* Questions move on by themselves; only the last one has buttons: the next step, and play again */}
-        {last && (
-          <div className="order-5 flex flex-col gap-3 md:flex-row md:gap-[14px] lg:mt-auto lg:flex-col lg:gap-[calc(var(--u)*0.729)]">
-            <ReplayButton onClick={() => goRound(0)} />
-            <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} />
-          </div>
-        )}
+        {/* As in law 2's pyramid: from the second round a round "previous" arrow (on the last round a round "play again" icon), then "next question"
+            (the last round has the wide "next step" button instead). Neither waits for an answer. */}
+        <div className="order-5 flex items-center gap-3 self-stretch md:gap-[14px] lg:mt-auto lg:gap-[calc(var(--u)*0.729)]">
+          {last ? (
+            <ReplayIconButton onClick={() => goRound(0)} />
+          ) : (
+            round > 0 && (
+              <NavButton tone="back" onClick={() => goRound(round - 1)}>
+                לשאלה הקודמת
+              </NavButton>
+            )
+          )}
+          {last ? (
+            <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} className="min-w-0 flex-1" />
+          ) : (
+            <NavButton tone="next" onClick={() => goRound(round + 1)} className="min-w-0 flex-1 md:max-w-none lg:w-auto">
+              לשאלה הבאה
+            </NavButton>
+          )}
+        </div>
       </div>
 
       {/* Game column (left on desktop): the scene, the picture cards beside it, and the buttons under them */}
