@@ -275,7 +275,7 @@ export function PyramidStep({ lawNumber, title, instruction, rounds, step, total
         <div
           key={round}
           className={cn(
-            "relative order-3 flex min-h-[120px] flex-wrap justify-start gap-3 motion-safe:animate-fade-up md:min-h-[150px] lg:mb-[calc(var(--u)*1.6)] lg:mt-[calc(var(--u)*2.4)] lg:min-h-[calc(var(--u)*12.6)] lg:w-full lg:gap-[calc(var(--u)*1.04)]",
+            "relative order-3 max-md:order-4 flex min-h-[120px] flex-wrap justify-start gap-3 motion-safe:animate-fade-up md:min-h-[150px] lg:mb-[calc(var(--u)*1.6)] lg:mt-[calc(var(--u)*2.4)] lg:min-h-[calc(var(--u)*12.6)] lg:w-full lg:gap-[calc(var(--u)*1.04)]",
             fourCards && "lg:gap-[calc(var(--u)*0.78)]",
             // Lift the tray over the pyramid while one of its cards is dragged
             drag && tray.some((c) => c.id === drag.id) && "z-40",
@@ -287,7 +287,7 @@ export function PyramidStep({ lawNumber, title, instruction, rounds, step, total
               className={cn(
                 fourCards
                   ? "aspect-square w-[calc((100%-2.25rem)/4)] md:size-[150px] lg:size-auto lg:w-[min(calc(var(--u)*9.84),calc((100%-var(--u)*2.34)/4))]"
-                  : "size-[120px] md:size-[150px] lg:aspect-square lg:size-auto lg:w-[min(calc(var(--u)*12.7),calc((100%-var(--u)*2.08)/3))]",
+                  : "aspect-square w-[calc((100%-1.5rem)/3)] self-start md:size-[150px] lg:aspect-square lg:size-auto lg:w-[min(calc(var(--u)*12.7),calc((100%-var(--u)*2.08)/3))]",
                 drag?.id === card.id && "relative z-30",
               )}
             >
@@ -355,7 +355,7 @@ export function PyramidStep({ lawNumber, title, instruction, rounds, step, total
       {/* The pyramid */}
       <div
         ref={pyramidRef}
-        className="relative order-4 mx-auto aspect-[840/748] w-full max-w-[500px] motion-safe:animate-fade-in-scale motion-safe:[animation-delay:80ms] md:max-w-[620px] lg:order-1 lg:mx-0 lg:-mr-[calc(var(--u)*2.35)] lg:self-end lg:w-[calc(var(--u)*43.75)] lg:min-w-0 lg:max-w-none lg:shrink"
+        className="relative order-4 max-md:order-3 mx-auto aspect-[840/748] w-full max-w-[500px] motion-safe:animate-fade-in-scale motion-safe:[animation-delay:80ms] md:max-w-[620px] lg:order-1 lg:mx-0 lg:-mr-[calc(var(--u)*2.35)] lg:self-end lg:w-[calc(var(--u)*43.75)] lg:min-w-0 lg:max-w-none lg:shrink"
       >
         <svg viewBox={`0 0 ${VW} ${VH}`} className="absolute inset-0 size-full" aria-hidden="true">
           <defs>
