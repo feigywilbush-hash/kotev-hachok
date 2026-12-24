@@ -22,7 +22,7 @@ export function LawTitle({ lawNumber, title, className }: { lawNumber: number; t
   return (
     <header className={cn("text-right motion-safe:animate-fade-up", className)}>
       <p className="font-hand text-[42px] leading-normal md:text-[56px] lg:text-[calc(var(--u)*4.25)]">חוק מספר {lawNumber}</p>
-      <h1 className={cn("-mt-5 py-[0.2em] font-bold text-primary md:-mt-1.5 md:text-[64px] lg:-mt-[calc(var(--u)*2.5)] lg:py-[0.15em] lg:text-[calc(var(--u)*5.208)]", shortTitle ? "text-[50px]" : "text-[42px]", "leading-[1.05]")}>
+      <h1 className={cn("-mt-5 pt-[0.2em] font-bold md:pb-[0.2em] text-primary md:-mt-1.5 md:text-[64px] lg:-mt-[calc(var(--u)*2.5)] lg:py-[0.15em] lg:text-[calc(var(--u)*5.208)]", shortTitle ? "text-[50px]" : "text-[42px]", "leading-[1.05]")}>
         {title}
       </h1>
     </header>
