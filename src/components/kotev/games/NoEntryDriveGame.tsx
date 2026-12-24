@@ -647,7 +647,7 @@ export function NoEntryDriveGame({
 
       {/* Turn choice */}
       {showChoices && junction && phase !== "wrong" && (
-        <div className="absolute inset-x-0 top-2 flex flex-col items-center gap-1.5 motion-safe:animate-fade-up md:top-4 md:gap-2 lg:top-[calc(var(--u)*1.042)] lg:gap-[calc(var(--u)*0.521)]">
+        <div className="absolute bottom-3 left-3 flex flex-col items-start gap-1.5 motion-safe:animate-fade-up md:bottom-4 md:left-4 md:gap-2 lg:bottom-[calc(var(--u)*1.042)] lg:left-[calc(var(--u)*1.042)] lg:gap-[calc(var(--u)*0.521)]">
           <div role="group" aria-label="לאן פונים?" className="flex gap-2 md:gap-3 lg:gap-[calc(var(--u)*0.729)]">
             {order
               .filter((d) => junction.options.includes(d))
@@ -658,19 +658,19 @@ export function NoEntryDriveGame({
                   onClick={() => choose(d)}
                   aria-pressed={choice === d}
                   className={cn(
-                    "flex items-center gap-1.5 rounded-full py-1.5 pe-3 ps-1.5 text-[14px] shadow-[0_4px_12px_hsl(var(--mist)/0.5)] transition-[background-color,color,transform] duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95 md:gap-2 md:pe-4 md:text-[18px] lg:gap-[calc(var(--u)*0.521)] lg:py-[calc(var(--u)*0.417)] lg:pe-[calc(var(--u)*1.042)] lg:ps-[calc(var(--u)*0.417)] lg:text-[calc(var(--u)*1.25)] lg:shadow-[0_calc(var(--u)*0.208)_calc(var(--u)*0.625)_hsl(var(--mist)/0.5)]",
+                    "flex items-center gap-1.5 rounded-full py-2 pe-4 ps-2 text-[17px] md:py-1.5 md:ps-1.5 shadow-[0_4px_12px_hsl(var(--mist)/0.5)] transition-[background-color,color,transform] duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95 md:gap-2 md:pe-4 md:text-[18px] lg:gap-[calc(var(--u)*0.521)] lg:py-[calc(var(--u)*0.417)] lg:pe-[calc(var(--u)*1.042)] lg:ps-[calc(var(--u)*0.417)] lg:text-[calc(var(--u)*1.25)] lg:shadow-[0_calc(var(--u)*0.208)_calc(var(--u)*0.625)_hsl(var(--mist)/0.5)]",
                     choice === d ? "bg-primary text-primary-foreground" : "bg-card text-foreground",
                   )}
                 >
                   <span
                     className={cn(
-                      "flex size-7 items-center justify-center rounded-full md:size-9 lg:size-[calc(var(--u)*2.083)]",
+                      "flex size-9 items-center justify-center rounded-full lg:size-[calc(var(--u)*2.083)]",
                       choice === d ? "bg-card text-primary" : "bg-brand-sun text-foreground",
                     )}
                   >
                     <ArrowLeftIcon
                       className={cn(
-                        "size-4 md:size-5 lg:size-[calc(var(--u)*1.042)]",
+                        "size-5 lg:size-[calc(var(--u)*1.042)]",
                         d === "right" && "rotate-180",
                         d === "straight" && "rotate-90",
                       )}

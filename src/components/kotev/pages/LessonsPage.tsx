@@ -22,7 +22,7 @@ export type Lesson = {
 export function LessonsBanner() {
   return (
     <header className="flex h-full flex-col justify-center text-right motion-safe:animate-fade-up">
-      <h1 className="whitespace-nowrap py-[0.2em] text-[min(46px,calc((100vw-88px)/6.6))] font-bold leading-[1.1] text-primary md:text-[64px] lg:py-[0.15em] lg:text-[3.8vw]">
+      <h1 className="whitespace-nowrap py-[0.2em] text-[38px] font-bold leading-[1.1] text-primary md:text-[64px] lg:py-[0.15em] lg:text-[3.8vw]">
         השיעורים שלי
       </h1>
     </header>

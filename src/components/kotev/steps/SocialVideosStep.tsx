@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 
+import { StepVideo } from "./StepVideo";
 import { cn } from "@/lib/utils";
 import { playFail, playSuccess } from "../games/driveSounds";
 import { NavButton } from "./QuizStep";
@@ -167,19 +168,13 @@ export function SocialVideosStep({ lawNumber, title, parts, step, totalSteps, on
           )}
         >
           {view === "video" ? (
-            <video
+            <StepVideo
               key={p.video.src}
               ref={videoRef}
               src={p.video.src}
               poster={p.video.poster}
-              controls
-              controlsList="nodownload"
-              onContextMenu={(e) => e.preventDefault()}
               onEnded={() => !videoOnly && setView("activity")}
-              playsInline
-              preload="metadata"
               aria-label={p.video.title}
-              className="absolute inset-0 size-full bg-foreground object-contain"
             />
           ) : (
             <div className="flex h-full flex-col py-2 lg:absolute lg:inset-0 lg:py-[calc(var(--u)*0.5)]">
