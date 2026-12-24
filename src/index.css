@@ -74,3 +74,8 @@
     @apply bg-sidebar font-sans text-foreground antialiased;
   }
 }
+
+/* Phone video "fullscreen": stop animations so their transforms don't trap the fixed overlay. */
+html[data-video-expanded] * {
+  animation: none !important;
+}
