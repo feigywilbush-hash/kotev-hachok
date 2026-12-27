@@ -163,7 +163,7 @@ export function RuleSortGame({ lawNumber, title, round, onBack, step, totalSteps
   return (
     <div className="flex flex-col gap-6 px-4 pb-10 pt-6 md:gap-8 md:px-8 md:pt-10 lg:flex-row lg:items-start lg:justify-between lg:gap-[calc(var(--u)*2.5)] lg:pb-[calc(var(--u)*1.5)] lg:pl-[2.9vw] lg:pr-[3.6vw] lg:pt-[calc(var(--u)*2.03)]">
       {/* Text column (right on desktop); on mobile its children join the outer column so the boxes sit between them */}
-      <div className="contents lg:order-2 lg:flex lg:w-[calc(var(--u)*41.72)] lg:min-w-0 lg:flex-1 lg:flex-col lg:self-stretch">
+      <div className="contents lg:order-1 lg:flex lg:w-[calc(var(--u)*41.72)] lg:min-w-0 lg:flex-1 lg:flex-col lg:self-stretch">
         <LawTitle lawNumber={lawNumber} title={title} className="order-1 lg:self-stretch" />
         <p className="order-2 max-md:-mt-3 text-right text-[17px] leading-normal motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] md:text-[20px] lg:-mt-[calc(var(--u)*0.6)] lg:text-[calc(var(--u)*1.25)]">
           {round.instruction}
@@ -248,7 +248,7 @@ export function RuleSortGame({ lawNumber, title, round, onBack, step, totalSteps
       </div>
 
       {/* Left column on desktop: the two boxes, and the buttons under them. On mobile its children join the outer column. */}
-      <div className="contents lg:order-1 lg:flex lg:h-[calc(var(--u)*37.9)] lg:w-[calc(var(--u)*43.75)] lg:shrink-0 lg:flex-col">
+      <div className="contents lg:order-2 lg:flex lg:h-[calc(var(--u)*37.9)] lg:w-[calc(var(--u)*43.75)] lg:shrink-0 lg:flex-col">
       <div
         ref={boxesRef}
         className="order-4 grid grid-cols-2 gap-3 motion-safe:animate-fade-in-scale motion-safe:[animation-delay:80ms] md:gap-5 lg:min-h-0 lg:flex-1 lg:gap-[calc(var(--u)*1.56)]"
