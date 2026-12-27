@@ -322,17 +322,26 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, bubble, 
 
       {/* Game column (left on desktop): the scene, the picture cards beside it, and the buttons under them */}
       <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:justify-end">
-        <div className="contents lg:flex lg:h-[calc(var(--u)*34)] lg:items-stretch lg:gap-[calc(var(--u)*1.98)]">
+        {/* In the writing rounds the writing box goes under the scene on desktop too,
+            so the box is as wide as the scene and easy to write in */}
+        <div
+          className={cn(
+            "contents lg:flex lg:h-[calc(var(--u)*34)] lg:items-stretch lg:gap-[calc(var(--u)*1.98)]",
+            currentWrite && "lg:h-auto lg:flex-col lg:items-start lg:gap-[calc(var(--u)*1.2)]",
+          )}
+        >
           {/* Writing rounds: the box where the player writes the boy's sentence, in place of the picture cards */}
           {currentWrite && (
             <div
               key={`write-${writeIndex}`}
               className={cn(
                 "order-4 flex flex-col gap-3 rounded-[22px] bg-card p-4 shadow-[4px_8px_50px_rgba(186,160,160,0.08),0_4px_14px_hsl(var(--mist)/0.35)] motion-safe:animate-fade-up md:rounded-[28px] md:p-5 lg:order-none lg:w-[calc(var(--u)*11.2)] lg:shrink-0 lg:gap-[calc(var(--u)*0.8)] lg:rounded-[calc(var(--u)*1.5625)] lg:p-[calc(var(--u)*1.1)]",
+                // Under the scene: as wide as the scene, the label on top and the field beside its button
+                "lg:order-2 lg:grid lg:h-[calc(var(--u)*7.4)] lg:w-[calc(var(--u)*36.29)] lg:grid-cols-[1fr_auto] lg:grid-rows-[auto_1fr] lg:gap-[calc(var(--u)*0.6)] lg:p-[calc(var(--u)*0.8)]",
                 shaking === "write" && "motion-safe:animate-shake",
               )}
             >
-              <label htmlFor={`join-text-${writeIndex}`} className="text-right text-[17px] font-bold leading-snug md:text-[20px] lg:text-[calc(var(--u)*1.042)]">
+              <label htmlFor={`join-text-${writeIndex}`} className="text-right text-[17px] font-bold leading-snug md:text-[20px] lg:text-[calc(var(--u)*1.042)] lg:col-span-2">
                 מה תגידו כדי להצטרף לשיחה?
               </label>
               <textarea
@@ -353,13 +362,13 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, bubble, 
                     joinConversation();
                   }
                 }}
-                className="min-h-[110px] w-full flex-1 resize-none rounded-[16px] border-2 border-mist/60 bg-background p-3 text-right text-[17px] leading-snug outline-none transition-colors placeholder:text-muted-foreground focus:border-primary md:text-[20px] lg:min-h-0 lg:rounded-[calc(var(--u)*0.8)] lg:p-[calc(var(--u)*0.7)] lg:text-[calc(var(--u)*1.042)]"
+                className="min-h-[110px] w-full flex-1 resize-none rounded-[16px] border-2 border-mist/60 bg-background p-3 text-right text-[17px] leading-snug outline-none transition-colors placeholder:text-muted-foreground focus:border-primary md:text-[20px] lg:min-h-0 lg:rounded-[calc(var(--u)*0.8)] lg:p-[calc(var(--u)*0.7)] lg:text-[calc(var(--u)*1.042)] lg:h-full"
               />
               <button
                 type="button"
                 onClick={joinConversation}
                 disabled={solved}
-                className="whitespace-nowrap rounded-full bg-primary px-5 py-3 text-[17px] font-bold text-primary-foreground transition-[filter,transform,opacity] duration-200 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] disabled:cursor-default disabled:opacity-50 md:text-[20px] lg:px-[calc(var(--u)*0.6)] lg:py-[calc(var(--u)*0.7)] lg:text-[calc(var(--u)*0.94)]"
+                className="whitespace-nowrap rounded-full bg-primary px-5 py-3 text-[17px] font-bold text-primary-foreground transition-[filter,transform,opacity] duration-200 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] disabled:cursor-default disabled:opacity-50 md:text-[20px] lg:px-[calc(var(--u)*0.6)] lg:py-[calc(var(--u)*0.7)] lg:text-[calc(var(--u)*0.94)] lg:self-end"
               >
                 {solved ? "הצטרפת לשיחה ✓" : "הצטרפתי לשיחה"}
               </button>
@@ -410,6 +419,7 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, bubble, 
             ref={sceneRef}
             className={cn(
               "relative order-3 aspect-[682/545] w-full overflow-hidden rounded-[32px] motion-safe:animate-fade-in-scale md:rounded-[48px] lg:order-none lg:h-full lg:w-auto lg:shrink-0 lg:rounded-[calc(var(--u)*3.125)]",
+              currentWrite && "lg:order-1 lg:h-[calc(var(--u)*29)]",
               over && "ring-4 ring-brand-sun",
             )}
           >
