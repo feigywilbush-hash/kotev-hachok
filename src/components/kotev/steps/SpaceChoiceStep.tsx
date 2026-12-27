@@ -116,11 +116,6 @@ export function SpaceChoiceStep({ lawNumber, title, instruction, rounds, desk, s
       <div className="contents lg:flex lg:w-[calc(var(--u)*22.813)] lg:shrink-0 lg:flex-col lg:self-stretch">
         <LawTitle lawNumber={lawNumber} title={title} className="order-1" />
         <div className="order-2 flex flex-col gap-3 text-right lg:mt-[calc(var(--u)*1.25)] lg:gap-[calc(var(--u)*0.8)]">
-          {total > 1 && (
-            <p className="text-[15px] text-muted-foreground md:text-[17px] lg:text-[calc(var(--u)*1.04)]">
-              שאלה {round + 1} מתוך {total}
-            </p>
-          )}
           <p className="text-[17px] leading-normal motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] md:text-[20px] lg:text-[calc(var(--u)*1.042)]">
             {isDesk ? desk.instruction : instruction}
           </p>
