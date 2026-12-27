@@ -33,6 +33,15 @@ export const lesson1: LessonContent = {
     title: "כותב החוק מסביר: אין כניסה במצבים חברתיים",
     src: "./assets/social-road.mp4",
     poster: "./assets/social-road-poster.jpg",
+    next: [
+      {
+        instruction:
+          "צפה בסרטון בלי מילים: שלושה מצבים שבהם ילד נכנס בלי רשות. נסה לזהות איפה היה צריך לעצור.",
+        title: "אין כניסה: שלושה מצבים בלי מילים",
+        src: "./assets/no-entry-silent.mp4",
+        poster: "./assets/no-entry-silent-poster.jpg",
+      },
+    ],
   },
   quiz: [
     {
