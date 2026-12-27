@@ -442,8 +442,8 @@ function ComicAnswers({
               {isRight && <Check aria-hidden="true" strokeWidth={3} className="size-4 text-primary lg:size-[calc(var(--u)*1.042)]" />}
               {isWrong && <X aria-hidden="true" strokeWidth={3} className="size-4 text-alert lg:size-[calc(var(--u)*1.042)]" />}
             </span>
-            <span>{o.label}</span>
             <span aria-hidden="true">{o.icon}</span>
+            <span>{o.label}</span>
           </button>
         );
       })}
