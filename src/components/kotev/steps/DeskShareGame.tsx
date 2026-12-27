@@ -28,15 +28,15 @@ export type DeskRound = {
 
 /*
  * The desk top in the picture, as shares of its width and height: a trapezoid from the back edge
- * (43.5%, 3.6%–97%) to the front edge (82%, 0%–100%), split in the middle at 50.3%.
+ * (51.9%, 3.6%–97%) to the front edge (85%, 0%–100%), split in the middle at 50.3%.
  */
-const DESK = { back: 0.435, front: 0.82, backL: 0.036, backR: 0.97, frontL: 0, frontR: 1, middle: 0.503 };
+const DESK = { back: 0.519, front: 0.85, backL: 0.036, backR: 0.97, frontL: 0, frontR: 1, middle: 0.503 };
 /** Where the items rest when the question is shown again after it was answered (centre, shares of the picture). */
 const RESTING: Record<string, { x: number; y: number }> = {
-  notebook: { x: 0.86, y: 0.6 },
-  "pencil-case": { x: 0.63, y: 0.52 },
-  crayons: { x: 0.64, y: 0.7 },
-  pencil: { x: 0.8, y: 0.76 },
+  notebook: { x: 0.86, y: 0.66 },
+  "pencil-case": { x: 0.63, y: 0.59 },
+  crayons: { x: 0.64, y: 0.745 },
+  pencil: { x: 0.8, y: 0.795 },
 };
 
 type Placed = Record<string, { x: number; y: number }>;
@@ -194,7 +194,7 @@ export function DeskShareGame({ round, solved, onHint, onSolve }: DeskShareGameP
         ref={sceneRef}
         onClick={tapScene}
         className={cn(
-          "relative order-1 aspect-[1500/1106] w-full overflow-hidden rounded-[28px] motion-safe:animate-fade-in-scale md:rounded-[40px] lg:order-2 lg:h-[calc(var(--u)*34)] lg:w-auto lg:rounded-[calc(var(--u)*2.7)]",
+          "relative order-1 aspect-[1504/1296] w-full overflow-hidden rounded-[28px] motion-safe:animate-fade-in-scale md:rounded-[40px] lg:order-2 lg:h-[calc(var(--u)*36)] lg:w-auto lg:rounded-[calc(var(--u)*2.7)]",
           selected && "cursor-pointer ring-4 ring-primary/40",
         )}
       >
