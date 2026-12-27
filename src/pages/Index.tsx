@@ -259,6 +259,7 @@ const Index = () => {
           instruction={lesson.spaceGame.instruction}
           rounds={lesson.spaceGame.rounds}
           desk={lesson.spaceGame.desk}
+          touch={lesson.spaceGame.touch}
           step={shared.step}
           totalSteps={shared.totalSteps}
           onNext={shared.onNext}
