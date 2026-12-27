@@ -17,7 +17,7 @@ import { LawTitle, NextStepButton, softCard, softShadow } from "./StepParts";
  * Mobile stacks: title → instruction → sentences → boxes → buttons.
  */
 
-export type SortBin = { id: string; label: string; emoji: string };
+export type SortBin = { id: string; label: string };
 
 export type SortStatement = {
   id: string;
@@ -248,10 +248,10 @@ export function RuleSortGame({ lawNumber, title, round, onBack, step, totalSteps
       </div>
 
       {/* Left column on desktop: the two boxes, and the buttons under them. On mobile its children join the outer column. */}
-      <div className="contents lg:order-2 lg:flex lg:h-[calc(var(--u)*37.9)] lg:w-[calc(var(--u)*43.75)] lg:shrink-0 lg:flex-col">
+      <div className="contents lg:order-2 lg:flex lg:w-[calc(var(--u)*40)] lg:shrink-0 lg:flex-col lg:self-end">
       <div
         ref={boxesRef}
-        className="order-4 grid grid-cols-2 gap-3 motion-safe:animate-fade-in-scale motion-safe:[animation-delay:80ms] md:gap-5 lg:min-h-0 lg:flex-1 lg:gap-[calc(var(--u)*1.56)]"
+        className="order-4 grid grid-cols-2 gap-3 motion-safe:animate-fade-in-scale motion-safe:[animation-delay:80ms] md:gap-5 lg:h-[calc(var(--u)*28)] lg:gap-[calc(var(--u)*1.25)]"
       >
         {round.bins.map((b, i) => {
           const tone = BIN_TONES[i];
@@ -263,14 +263,13 @@ export function RuleSortGame({ lawNumber, title, round, onBack, step, totalSteps
                 binRefs.current[b.id] = el;
               }}
               className={cn(
-                "relative flex min-h-[220px] flex-col rounded-[20px] border-2 border-dashed p-3 transition-[box-shadow,transform] duration-200 md:min-h-[340px] md:rounded-[28px] md:p-5 lg:min-h-0 lg:rounded-[calc(var(--u)*1.88)] lg:border-[calc(var(--u)*0.16)] lg:p-[calc(var(--u)*1.25)]",
+                "relative flex min-h-[180px] flex-col rounded-[20px] border-2 border-dashed p-3 transition-[box-shadow,transform] duration-200 md:min-h-[280px] md:rounded-[28px] md:p-5 lg:min-h-0 lg:rounded-[calc(var(--u)*1.88)] lg:border-[calc(var(--u)*0.16)] lg:p-[calc(var(--u)*1.25)]",
                 tone.box,
                 (hover === b.id || selected) && cn("ring-4", tone.ring),
                 hover === b.id && "scale-[1.02]",
               )}
             >
               <h2 className={cn("flex flex-col items-center gap-1 text-center text-[16px] font-bold leading-tight md:text-[24px] lg:gap-[calc(var(--u)*0.4)] lg:text-[calc(var(--u)*1.67)]", tone.head)}>
-                <span aria-hidden="true" className="text-[32px] leading-none md:text-[40px] lg:text-[calc(var(--u)*2.6)]">{b.emoji}</span>
                 {b.label}
               </h2>
               <ul className="mt-3 flex flex-col gap-2 md:mt-4 lg:mt-[calc(var(--u)*1.04)] lg:gap-[calc(var(--u)*0.6)]">
