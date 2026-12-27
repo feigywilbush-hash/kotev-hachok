@@ -193,7 +193,7 @@ export const lesson3: LessonContent = {
       </>
     ),
     sheet: { src: "./assets/joining-road-sheet.webp", alt: "דף \"אז איך מצטרפים לקבוצה?\": כביש עם שש תחנות, מבדיקת הקצב ועד ההצטרפות" },
-    downloadHref: "./files/joining-road.pdf",
+    downloadHref: "./files/joining-road-v3.pdf",
     downloadName: "joining-road.pdf",
   },
 };
