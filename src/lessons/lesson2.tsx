@@ -118,8 +118,8 @@ export const lesson2: LessonContent = {
     sort: {
       instruction: "קרא כל מקרה והחלט: האם כאן צריך לזרום עם הכללים, או שאפשר ללכת עם הרצון שלי? גרור כל מקרה לתיבה המתאימה.",
       bins: [
-        { id: "rules", label: "לזרום עם הכללים", emoji: "👍" },
-        { id: "mine", label: "ללכת עם הרצון שלי", emoji: "🙋" },
+        { id: "rules", label: "לזרום עם הכללים" },
+        { id: "mine", label: "ללכת עם הרצון שלי" },
       ],
       statements: [
         {
