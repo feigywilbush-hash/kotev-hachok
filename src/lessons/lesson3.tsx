@@ -107,7 +107,19 @@ export const lesson3: LessonContent = {
       label: "השלבים להצטרפות",
       instruction: "צפו בסרטון: כותב החוק מסביר איך מצטרפים לשיחה, שלב אחרי שלב.",
       video: { src: "./assets/join-4.mp4", poster: "./assets/join-4-poster.jpg", title: "סרטון 4: השלבים להצטרפות לשיחה" },
-      activities: [],
+      activities: [
+        {
+          kind: "choice",
+          question: "הצטרפתי לשיחה, אבל אף אחד לא מקשיב לי. מה לעשות? 🤔",
+          answers: [
+            { image: "./assets/join-answer-repeat.webp", imageFocus: "70% center", text: "לחזור שוב ושוב על אותו דבר עד שישמעו אותי." },
+            { image: "./assets/join-answer-keep-talking.webp", imageFocus: "65% center", text: "להמשיך לדבר למרות שלא מקשיבים לי." },
+            { image: "./assets/join-answer-pause.webp", imageFocus: "72% center", text: "לעצור ולנסות שוב עוד מעט. אסתכל על אחד הילדים, כדי שישים לב שאני רוצה לדבר." },
+          ],
+          correct: 2,
+          explain: "כשלא מקשיבים לנו, עוצרים לרגע ומנסים שוב. מבט אל אחד החברים מראה לו שאנחנו רוצים לדבר.",
+        },
+      ],
     },
   ],
   topicGame: {
