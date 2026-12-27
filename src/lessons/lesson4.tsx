@@ -151,11 +151,11 @@ export const lesson4: LessonContent = {
       instruction: "השולחן משותף לך ולחבר שלך. איפה המקום של המחברת והקלמר שלך?",
       scene: { src: "./assets/desk-game.webp", alt: "שני ילדים יושבים ליד שולחן משותף בכיתה. בצד השמאלי של השולחן מחברת וקלמר של הילד בחולצה הירוקה, והצד הימני ריק" },
       items: [
-        { id: "notebook", src: "./assets/desk-notebook.webp", alt: "המחברת שלי", width: 0.13 },
-        { id: "pencil-case", src: "./assets/desk-pencil-case.webp", alt: "הקלמר שלי", width: 0.14 },
+        { id: "notebook", src: "./assets/desk-notebook.webp", alt: "המחברת שלי", width: 0.14 },
+        { id: "pencil-case", src: "./assets/desk-pencil-case.webp", alt: "הקלמר שלי", width: 0.15 },
+        { id: "pencil", src: "./assets/desk-pencil.webp", alt: "העיפרון שלי", width: 0.1 },
+        { id: "crayons", src: "./assets/desk-crayons.webp", alt: "קופסת הצבעים שלי", width: 0.11 },
       ],
-      explanationImage: { src: "./assets/desk-share-line.webp", alt: "השולחן המשותף עם קו מקווקו באמצע: הדברים של כל ילד בצד שלו" },
-      explanation: "כשיושבים ליד חבר, השולחן מתחלק לשניים: חצי שלי וחצי שלו. אני שם את הדברים שלי רק בצד שלי, ולא משתלט על המקום של החבר.",
       hints: {
         middle: "אופס! הנחת באמצע השולחן, וזה כבר נכנס למקום של החבר. נסה שוב בצד שלך!",
         friend: "אופס! זה הצד של החבר שלך. הנח את הדברים שלך בצד שלך בשולחן.",

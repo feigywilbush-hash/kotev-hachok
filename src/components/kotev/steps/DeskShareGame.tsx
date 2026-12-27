@@ -7,11 +7,11 @@ import { softCard, softShadow } from "./StepParts";
 
 /*
  * The shared-desk question of the personal-space law: two boys share one school desk. The friend's
- * things are already on his half (left); the player drags his own notebook and pencil case from the
- * tray onto the desk (or taps one, then taps the desk). An item that lands wholly on his half (right)
+ * things are already on his half (left); the player drags his own things (notebook, pencil case,
+ * pencil, crayons) from the tray beside the picture onto the desk (or taps one, then taps the desk). An item that lands wholly on his half (right)
  * stays there; one that lands in the middle or on the friend's half shakes, flies back to the tray,
- * the middle line flashes on the desk and a hint shows. When both are in place: confetti and success.
- * Under the game, a short explanation with a picture of the desk split by a dashed line.
+ * the middle line flashes on the desk and a hint shows. When all are in place: confetti and success.
+ * Desktop: the tray is a column on the right of the picture; mobile: a row under it.
  * Sizes: px on mobile/tablet; on desktop multiples of --u (u = px / 19.2 from the 1920px frame).
  */
 
@@ -21,9 +21,6 @@ export type DeskRound = {
   instruction: string;
   scene: { src: string; alt: string };
   items: DeskItem[];
-  /** Picture of the desk split in the middle, shown with the explanation. */
-  explanationImage: { src: string; alt: string };
-  explanation: string;
   /** Shown when an item is put in the middle of the desk / on the friend's half / off the desk. */
   hints: { middle: string; friend: string; off: string };
   praise: string;
@@ -31,13 +28,15 @@ export type DeskRound = {
 
 /*
  * The desk top in the picture, as shares of its width and height: a trapezoid from the back edge
- * (48.3%, 10.1%–89.6%) to the front edge (82.1%, 5.3%–94.1%), split in the middle at 49.7%.
+ * (43.5%, 3.6%–97%) to the front edge (82%, 0%–100%), split in the middle at 50.3%.
  */
-const DESK = { back: 0.483, front: 0.821, backL: 0.101, backR: 0.896, frontL: 0.053, frontR: 0.941, middle: 0.497 };
+const DESK = { back: 0.435, front: 0.82, backL: 0.036, backR: 0.97, frontL: 0, frontR: 1, middle: 0.503 };
 /** Where the items rest when the question is shown again after it was answered (centre, shares of the picture). */
 const RESTING: Record<string, { x: number; y: number }> = {
-  notebook: { x: 0.8, y: 0.655 },
-  "pencil-case": { x: 0.63, y: 0.6 },
+  notebook: { x: 0.86, y: 0.6 },
+  "pencil-case": { x: 0.63, y: 0.52 },
+  crayons: { x: 0.64, y: 0.7 },
+  pencil: { x: 0.8, y: 0.76 },
 };
 
 type Placed = Record<string, { x: number; y: number }>;
@@ -189,13 +188,13 @@ export function DeskShareGame({ round, solved, onHint, onSolve }: DeskShareGameP
   const lineHeight = `${(DESK.front - DESK.back) * 100}%`;
 
   return (
-    <div className="flex flex-col gap-4 md:gap-6 lg:gap-[calc(var(--u)*1.2)]">
+    <div className="flex flex-col gap-4 md:gap-6 lg:flex-row lg:items-stretch lg:gap-[calc(var(--u)*1.2)]">
       {/* The desk picture, with the items the player put on it */}
       <div
         ref={sceneRef}
         onClick={tapScene}
         className={cn(
-          "relative aspect-[2568/1400] w-full overflow-hidden rounded-[28px] motion-safe:animate-fade-in-scale md:rounded-[40px] lg:rounded-[calc(var(--u)*2.7)]",
+          "relative order-1 aspect-[1500/1106] w-full overflow-hidden rounded-[28px] motion-safe:animate-fade-in-scale md:rounded-[40px] lg:order-2 lg:h-[calc(var(--u)*34)] lg:w-auto lg:rounded-[calc(var(--u)*2.7)]",
           selected && "cursor-pointer ring-4 ring-primary/40",
         )}
       >
@@ -225,11 +224,10 @@ export function DeskShareGame({ round, solved, onHint, onSolve }: DeskShareGameP
         })}
       </div>
 
-      {/* Under the desk: the player's things (right) and the explanation (left) */}
-      <div className="flex flex-col gap-4 md:flex-row md:items-stretch md:gap-6 lg:gap-[calc(var(--u)*1.2)]">
-        <div className={cn("flex flex-col gap-2 rounded-[24px] bg-card p-4 md:w-[44%] md:rounded-[32px] lg:gap-[calc(var(--u)*0.5)] lg:rounded-[calc(var(--u)*1.6)] lg:p-[calc(var(--u)*1)]", softCard, softShadow)}>
-          <p className="text-right text-[15px] font-bold md:text-[17px] lg:text-[calc(var(--u)*0.94)]">הדברים שלי</p>
-          <div className="flex flex-1 items-center justify-around gap-3">
+      {/* The player's things: a row under the picture on mobile, a column on its right on desktop */}
+      <div className={cn("order-2 flex flex-col gap-2 rounded-[24px] bg-card p-3 md:rounded-[32px] md:p-4 lg:order-1 lg:w-[calc(var(--u)*9)] lg:gap-[calc(var(--u)*0.6)] lg:rounded-[calc(var(--u)*1.6)] lg:p-[calc(var(--u)*0.8)]", softCard, softShadow)}>
+          <p className="text-right text-[15px] font-bold md:text-[17px] lg:text-center lg:text-[calc(var(--u)*0.94)]">הדברים שלי</p>
+          <div className="flex flex-1 items-center justify-around gap-2 lg:flex-col lg:justify-between lg:gap-[calc(var(--u)*0.6)]">
             {round.items.map((item) => {
               const isPlaced = !!placed[item.id];
               const d = drag?.id === item.id ? drag : null;
@@ -240,7 +238,7 @@ export function DeskShareGame({ round, solved, onHint, onSolve }: DeskShareGameP
                 <div
                   key={item.id}
                   // The slot keeps the item's size on the desk, scaled to the tray, so the drag looks the same.
-                  className="relative flex aspect-[4/3] w-[38%] items-center justify-center rounded-2xl border-2 border-dashed border-mist/60"
+                  className="relative flex aspect-square w-[23%] items-center justify-center rounded-2xl border-2 border-dashed border-mist/60 lg:aspect-auto lg:w-full lg:flex-1 lg:rounded-[calc(var(--u)*0.9)]"
                 >
                   {!isPlaced && (
                     <button
@@ -263,7 +261,7 @@ export function DeskShareGame({ round, solved, onHint, onSolve }: DeskShareGameP
                       )}
                     >
                       <span className={cn("block", shaking === item.id && !back && "motion-safe:animate-shake")}>
-                        <img src={item.src} alt="" draggable={false} className={cn("pointer-events-none max-h-[64px] w-auto select-none drop-shadow-[0_6px_8px_rgba(80,40,10,0.3)] md:max-h-[84px] lg:max-h-[calc(var(--u)*4.4)]", d?.moved && "drop-shadow-[0_14px_14px_rgba(80,40,10,0.35)]")} />
+                        <img src={item.src} alt="" draggable={false} className={cn("pointer-events-none max-h-[56px] max-w-full w-auto select-none drop-shadow-[0_6px_8px_rgba(80,40,10,0.3)] md:max-h-[84px] lg:max-h-[calc(var(--u)*4.6)]", d?.moved && "drop-shadow-[0_14px_14px_rgba(80,40,10,0.35)]")} />
                       </span>
                     </button>
                   )}
@@ -271,16 +269,6 @@ export function DeskShareGame({ round, solved, onHint, onSolve }: DeskShareGameP
               );
             })}
           </div>
-        </div>
-
-        <div className={cn("flex items-center gap-3 rounded-[24px] bg-card p-3 md:flex-1 md:rounded-[32px] md:p-4 lg:gap-[calc(var(--u)*0.9)] lg:rounded-[calc(var(--u)*1.6)] lg:p-[calc(var(--u)*0.8)]", softCard, softShadow)}>
-          <p className="flex-1 text-right text-[15px] leading-snug md:text-[16px] lg:text-[calc(var(--u)*0.9)]">{round.explanation}</p>
-          <img
-            src={round.explanationImage.src}
-            alt={round.explanationImage.alt}
-            className="aspect-[2568/1400] w-[42%] shrink-0 rounded-[14px] object-cover md:rounded-[18px] lg:rounded-[calc(var(--u)*0.9)]"
-          />
-        </div>
       </div>
     </div>
   );
