@@ -107,6 +107,8 @@ type TopicBubbleStepProps = {
   instruction: ReactNode;
   /** The bench scene (its friends' bubble is drawn in the picture) and the joining boy's empty bubble. */
   scene: Picture;
+  /** The same scene widened to the sides (1040×544, the original 180px from its left), for the writing rounds on desktop. */
+  wideScene?: Picture;
   bubble: string;
   rounds: TopicRound[];
   /** Writing rounds after the picture rounds. */
@@ -137,7 +139,7 @@ const pct = (b: { left: number; top: number; width: number; height: number }) =>
   height: `${b.height}%`,
 });
 
-export function TopicBubbleStep({ lawNumber, title, instruction, scene, bubble, rounds, writeRounds = [], step, totalSteps, onNext, onSolve }: TopicBubbleStepProps) {
+export function TopicBubbleStep({ lawNumber, title, instruction, scene, wideScene, bubble, rounds, writeRounds = [], step, totalSteps, onNext, onSolve }: TopicBubbleStepProps) {
   const [round, setRound] = useState(0);
   const [solved, setSolved] = useState(false);
   const [hint, setHint] = useState<string | null>(null);
@@ -158,6 +160,7 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, bubble, 
   const current = rounds[Math.min(round, rounds.length - 1)];
   const currentWrite = writing ? writeRounds[writeIndex] : null;
   const last = round === total - 1;
+  const wideWrite = !!currentWrite && !!wideScene;
 
   /** True when a viewport point is on the scene (the whole picture counts, so small hands still hit it). */
   const onScene = (x: number, y: number) => {
@@ -336,16 +339,14 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, bubble, 
               key={`write-${writeIndex}`}
               className={cn(
                 "order-4 flex flex-col gap-3 rounded-[22px] bg-card p-4 shadow-[4px_8px_50px_rgba(186,160,160,0.08),0_4px_14px_hsl(var(--mist)/0.35)] motion-safe:animate-fade-up md:rounded-[28px] md:p-5 lg:order-none lg:w-[calc(var(--u)*11.2)] lg:shrink-0 lg:gap-[calc(var(--u)*0.8)] lg:rounded-[calc(var(--u)*1.5625)] lg:p-[calc(var(--u)*1.1)]",
-                // Under the scene: as wide as the scene, the label on top and the field beside its button
-                "lg:order-2 lg:grid lg:h-[calc(var(--u)*7.4)] lg:w-[calc(var(--u)*36.29)] lg:grid-cols-[1fr_auto] lg:grid-rows-[auto_1fr] lg:gap-[calc(var(--u)*0.6)] lg:p-[calc(var(--u)*0.8)]",
+                // Under the scene: as wide as the scene, the field with its button beside it
+                "lg:order-2 lg:grid lg:h-[calc(var(--u)*5.4)] lg:w-full lg:grid-cols-[1fr_auto] lg:items-center lg:gap-[calc(var(--u)*0.6)] lg:p-[calc(var(--u)*0.8)]",
                 shaking === "write" && "motion-safe:animate-shake",
               )}
             >
-              <label htmlFor={`join-text-${writeIndex}`} className="text-right text-[17px] font-bold leading-snug md:text-[20px] lg:text-[calc(var(--u)*1.042)] lg:col-span-2">
-                מה תגידו כדי להצטרף לשיחה?
-              </label>
               <textarea
                 id={`join-text-${writeIndex}`}
+                aria-label="מה תגידו כדי להצטרף לשיחה?"
                 dir="rtl"
                 value={texts[writeIndex]}
                 maxLength={90}
@@ -368,7 +369,7 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, bubble, 
                 type="button"
                 onClick={joinConversation}
                 disabled={solved}
-                className="whitespace-nowrap rounded-full bg-primary px-5 py-3 text-[17px] font-bold text-primary-foreground transition-[filter,transform,opacity] duration-200 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] disabled:cursor-default disabled:opacity-50 md:text-[20px] lg:px-[calc(var(--u)*0.6)] lg:py-[calc(var(--u)*0.7)] lg:text-[calc(var(--u)*0.94)] lg:self-end"
+                className="whitespace-nowrap rounded-full bg-primary px-5 py-3 text-[17px] font-bold text-primary-foreground transition-[filter,transform,opacity] duration-200 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] disabled:cursor-default disabled:opacity-50 md:text-[20px] lg:px-[calc(var(--u)*0.6)] lg:py-[calc(var(--u)*0.7)] lg:text-[calc(var(--u)*0.94)]"
               >
                 {solved ? "הצטרפת לשיחה ✓" : "הצטרפתי לשיחה"}
               </button>
@@ -419,10 +420,15 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, bubble, 
             ref={sceneRef}
             className={cn(
               "relative order-3 aspect-[682/545] w-full overflow-hidden rounded-[32px] motion-safe:animate-fade-in-scale md:rounded-[48px] lg:order-none lg:h-full lg:w-auto lg:shrink-0 lg:rounded-[calc(var(--u)*3.125)]",
-              currentWrite && "lg:order-1 lg:h-[calc(var(--u)*29)]",
+              currentWrite && wideScene && "lg:order-1 lg:aspect-[1040/544] lg:h-[calc(var(--u)*25)]",
+              currentWrite && !wideScene && "lg:order-1 lg:h-[calc(var(--u)*29)]",
               over && "ring-4 ring-brand-sun",
             )}
           >
+            {/* Writing rounds on desktop: the scene widened to the sides; the original picture and everything
+                placed on it sit in its middle, where the original was (180px into the 1040px-wide picture) */}
+            {wideWrite && wideScene && <img src={wideScene.src} alt="" draggable={false} className="absolute inset-0 hidden size-full object-cover lg:block" />}
+            <div className={cn("absolute inset-0", wideWrite && "lg:left-[17.31%] lg:right-auto lg:top-[0.18%] lg:w-[65.58%] lg:h-[100.18%]")}>
             <img src={scene.src} alt={scene.alt} draggable={false} className="absolute inset-0 size-full object-cover" />
             {currentWrite ? (
               <FitText key={`topic-${round}`} text={currentWrite.topic} style={pct(TOPIC_TEXT_BOX)} className="motion-safe:animate-fade-in-scale" />
@@ -451,6 +457,7 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, bubble, 
                 style={pct(ANSWER_BOX)}
               />
             )}
+            </div>
           </div>
         </div>
 

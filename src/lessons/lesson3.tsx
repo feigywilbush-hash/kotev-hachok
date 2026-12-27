@@ -113,6 +113,7 @@ export const lesson3: LessonContent = {
   topicGame: {
     instruction: "החברים מדברים על נושא מסוים. גררו לבועה של הילד שרוצה להצטרף תמונה שקשורה למה שהם מדברים עליו!",
     scene: { src: "./assets/game-scene.webp", alt: "שני ילדים יושבים על ספסל ומדברים, וילד שלישי עומד לידם ורוצה להצטרף" },
+    wideScene: { src: "./assets/game-scene-wide.webp", alt: "" },
     bubble: "./assets/game-bubble.webp",
     rounds: [
       {
