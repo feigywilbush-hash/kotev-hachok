@@ -42,6 +42,15 @@ export const lesson2: LessonContent = {
     title: "כותב החוק מסביר: מי מחליט?",
     src: "./assets/who-decides.mp4",
     poster: "./assets/who-decides-poster.jpg",
+    next: [
+      {
+        instruction:
+          "צפה בסרטון שבו כותב החוק מדמיין איך העולם היה נראה בלי חוקים והיררכיות: בכיתה, בכביש ובבית.",
+        title: "כותב החוק מדמיין: עולם בלי חוקים",
+        src: "./assets/world-without-rules.mp4",
+        poster: "./assets/world-without-rules-poster.jpg",
+      },
+    ],
   },
   pyramid: {
     instruction: (

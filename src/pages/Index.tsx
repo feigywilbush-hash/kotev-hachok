@@ -238,18 +238,7 @@ const Index = () => {
         />
       )}
       {step === 2 && !lesson.socialParts && lesson.video && (
-        <StageStep
-          key={`social-${lesson.number}`}
-          {...shared}
-          instruction={lesson.video.instruction}
-          layout="video"
-        >
-          <LessonVideo
-            title={lesson.video.title}
-            src={lesson.video.src}
-            poster={lesson.video.poster}
-          />
-        </StageStep>
+        <VideosStep key={`social-${lesson.number}`} shared={shared} video={lesson.video} />
       )}
       {step === 3 && lesson.spaceGame && (
         <SpaceChoiceStep
@@ -325,3 +314,28 @@ const Index = () => {
 };
 
 export default Index;
+
+/** The "בכביש החברתי" step with one video or several in a row: "לסרטון הבא" until the last one. */
+function VideosStep({
+  shared,
+  video,
+}: {
+  shared: { lawNumber: number; title: string; step: number; totalSteps: number; onNext: () => void };
+  video: NonNullable<LessonContent["video"]>;
+}) {
+  const videos = [video, ...(video.next ?? [])];
+  const [index, setIndex] = useState(0);
+  const current = videos[index];
+  const isLast = index === videos.length - 1;
+  return (
+    <StageStep
+      {...shared}
+      instruction={current.instruction}
+      layout="video"
+      nextLabel={isLast ? undefined : "לסרטון הבא"}
+      onNext={isLast ? shared.onNext : () => setIndex((i) => i + 1)}
+    >
+      <LessonVideo key={current.src} title={current.title} src={current.src} poster={current.poster} />
+    </StageStep>
+  );
+}

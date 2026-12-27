@@ -22,8 +22,17 @@ export type LessonContent = {
    * `game` picks the driving game; the no-entry one when left out.
    */
   drive: { instruction: ReactNode; title?: string; game?: "no-entry" | "hierarchy" | "merge" | "distance" };
-  /** The one "בכביש החברתי" video; left out when `socialParts` replaces it. */
-  video?: { instruction: string; title: string; src: string; poster: string };
+  /**
+   * The "בכביש החברתי" video; left out when `socialParts` replaces it. `next` adds more videos to the
+   * same step: the button under the video reads "לסרטון הבא" until the last one.
+   */
+  video?: {
+    instruction: string;
+    title: string;
+    src: string;
+    poster: string;
+    next?: { instruction: string; title: string; src: string; poster: string }[];
+  };
   /** When set, the "בכביש החברתי" step is these short videos, each followed by an activity, instead of the one video. */
   socialParts?: SocialPart[];
   /** The "משחק ותרגול" quiz; left out when one of the games below replaces it. */
