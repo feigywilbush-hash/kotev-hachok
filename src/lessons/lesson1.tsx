@@ -33,6 +33,15 @@ export const lesson1: LessonContent = {
     title: "כותב החוק מסביר: אין כניסה במצבים חברתיים",
     src: "./assets/social-road.mp4",
     poster: "./assets/social-road-poster.jpg",
+    next: [
+      {
+        instruction:
+          "צפה בסרטון בלי מילים: שלושה מצבים שבהם ילד נכנס בלי רשות. נסה לזהות איפה היה צריך לעצור.",
+        title: "אין כניסה: שלושה מצבים בלי מילים",
+        src: "./assets/no-entry-silent.mp4",
+        poster: "./assets/no-entry-silent-poster.jpg",
+      },
+    ],
   },
   quiz: [
     {
@@ -76,6 +85,7 @@ export const lesson1: LessonContent = {
       kind: "comic",
       question: "תסתכלו על הקומיקס ותחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
       image: "./assets/comic-recess.webp",
+      wide: { image: "./assets/comic-recess-wide.webp", bubble: { left: 13.6, top: 9.0, width: 26.3, height: 18.8 } },
       alt: "שני ילדים בחצר בית הספר, אחד מחזיק כדור והשני שואל אותו שאלה",
       speech: "איזה משחק אתה הכי אוהב לשחק בהפסקה?",
       bubble: { left: 5, top: 4, width: 35, height: 21 },
@@ -86,6 +96,7 @@ export const lesson1: LessonContent = {
       kind: "comic",
       question: "תסתכלו על הקומיקס ותחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
       image: "./assets/comic-classroom.webp",
+      wide: { image: "./assets/comic-classroom-wide.webp", bubble: { left: 14.2, top: 6.6, width: 28.4, height: 18.4 } },
       alt: "שני ילדים בכיתה, אחד שואל והשני נראה לא בנוח",
       speech: "כמה כסף ההורים שלך מרוויחים?",
       bubble: { left: 5, top: 4, width: 35, height: 21 },
@@ -96,6 +107,7 @@ export const lesson1: LessonContent = {
       kind: "comic",
       question: "תסתכלו על הקומיקס ותחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
       image: "./assets/comic-library.webp",
+      wide: { image: "./assets/comic-library-wide.webp", bubble: { left: 11.7, top: 7.1, width: 28.7, height: 20.0 } },
       alt: "שני ילדים בספרייה, אחד קורא ספר והשני מתעניין",
       speech: "איזה ספר אתה קורא? הוא נראה מעניין!",
       bubble: { left: 5, top: 4, width: 35, height: 21 },
@@ -106,6 +118,7 @@ export const lesson1: LessonContent = {
       kind: "comic",
       question: "תסתכלו על הקומיקס ותחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
       image: "./assets/comic-shoes.webp",
+      wide: { image: "./assets/comic-shoes-wide.webp", bubble: { left: 11.1, top: 6.9, width: 27.4, height: 19.2 } },
       alt: "ילד שואל חבר על הנעליים החדשות שלו",
       speech: "כמה עלו הנעליים החדשות שלך?",
       bubble: { left: 5, top: 4, width: 35, height: 21 },
@@ -116,6 +129,7 @@ export const lesson1: LessonContent = {
       kind: "comic",
       question: "תסתכלו על הקומיקס ותחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
       image: "./assets/comic-note.webp",
+      wide: { image: "./assets/comic-note-wide.webp", bubble: { left: 12.2, top: 6.4, width: 27.0, height: 18.8 } },
       alt: "ילד שואל חבר שמחזיק מכתב מהמורה",
       speech: "מה המורה כתבה עליך במכתב להורים?",
       bubble: { left: 5, top: 4, width: 35, height: 21 },

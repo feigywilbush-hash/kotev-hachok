@@ -4,6 +4,7 @@ import { burstConfetti } from "@/lib/confetti";
 import { cn } from "@/lib/utils";
 import { playFail, playSuccess } from "../games/driveSounds";
 import { NavButton } from "./QuizStep";
+import { RuleSortGame, type SortRound } from "./RuleSortGame";
 import { LawTitle, NextStepButton } from "./StepParts";
 
 /*
@@ -38,6 +39,8 @@ type PyramidStepProps = {
   title: string;
   instruction: ReactNode;
   rounds: PyramidRound[];
+  /** An extra last question after the pyramid rounds: sort sentences into two boxes (RuleSortGame). */
+  sort?: SortRound;
   /** Lesson step shown on the last round's "next step" button. */
   step: number;
   totalSteps: number;
@@ -79,7 +82,7 @@ const floorPoints = ({ top, bottom }: { top: number; bottom: number }) =>
 
 type Drag = { id: string; x0: number; y0: number; dx: number; dy: number; moved: boolean };
 
-export function PyramidStep({ lawNumber, title, instruction, rounds, step, totalSteps, onNext, onSolve }: PyramidStepProps) {
+export function PyramidStep({ lawNumber, title, instruction, rounds, sort, step, totalSteps, onNext, onSolve }: PyramidStepProps) {
   const [round, setRound] = useState(0);
   /** Card id → floor index, for the cards on the pyramid. */
   const [placed, setPlaced] = useState<Record<string, number>>({});
@@ -91,7 +94,9 @@ export function PyramidStep({ lawNumber, title, instruction, rounds, step, total
   const pyramidRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<Drag | null>(null);
 
-  const current = rounds[round];
+  const total = rounds.length + (sort ? 1 : 0);
+  const isSort = !!sort && round === rounds.length;
+  const current = rounds[Math.min(round, rounds.length - 1)];
   const cards = current.cards;
   /** A four-card round shrinks its cards so they still fit one row. */
   const fourCards = cards.length > 3;
@@ -160,10 +165,10 @@ export function PyramidStep({ lawNumber, title, instruction, rounds, step, total
   // A solved round moves on by itself to the next one, after the praise and confetti have shown;
   // the buttons stay for anyone who wants to move sooner or go back.
   useEffect(() => {
-    if (!solved || round >= rounds.length - 1) return;
+    if (!solved || round >= total - 1) return;
     const t = window.setTimeout(() => goRound(round + 1), 2200);
     return () => window.clearTimeout(t);
-  }, [solved, round, rounds.length]);
+  }, [solved, round, total]);
 
   // Escape closes the hint popup
   useEffect(() => {
@@ -260,6 +265,20 @@ export function PyramidStep({ lawNumber, title, instruction, rounds, step, total
 
   const tray = cards.filter((c) => placed[c.id] === undefined);
 
+  if (isSort)
+    return (
+      <RuleSortGame
+        lawNumber={lawNumber}
+        title={title}
+        round={sort}
+        onBack={() => goRound(rounds.length - 1)}
+        step={step}
+        totalSteps={totalSteps}
+        onNext={onNext}
+        onSolve={() => onSolve?.(rounds.length)}
+      />
+    );
+
   return (
     <div className="flex flex-col gap-6 px-4 pb-10 pt-6 md:gap-8 md:px-8 md:pt-10 lg:flex-row lg:items-start lg:justify-between lg:gap-[calc(var(--u)*2.5)] lg:pb-[calc(var(--u)*1.5)] lg:pl-[2.9vw] lg:pr-[3.6vw] lg:pt-[calc(var(--u)*2.03)]">
       {/* Text column: on mobile its children join the outer column so the pyramid can sit between them.
@@ -335,7 +354,7 @@ export function PyramidStep({ lawNumber, title, instruction, rounds, step, total
           </div>
         )}
 
-        {round === rounds.length - 1 ? (
+        {round === total - 1 ? (
           // The last round ends the step: one wide "next step" button, as on the other steps.
           <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} className="order-5 lg:mt-auto" />
         ) : (

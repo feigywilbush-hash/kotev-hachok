@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { playFail, playSuccess } from "../games/driveSounds";
 import { DeskShareGame, type DeskRound } from "./DeskShareGame";
 import { NavButton } from "./QuizStep";
+import { TouchGame, type TouchRound } from "./TouchGame";
 import { LawTitle, NextStepButton, ReplayIconButton } from "./StepParts";
 
 /*
@@ -17,7 +18,8 @@ import { LawTitle, NextStepButton, ReplayIconButton } from "./StepParts";
  * "previous" arrow goes back; the last one has a round replay icon and the yellow "התקדם לשלב הבא" button.
  * Sizes: px on mobile/tablet; on desktop multiples of --u (u = px / 19.2 from the 1920px Figma frame).
  * Mobile stacks: title → instruction → pictures → buttons.
- * An optional last question ("desk") is the shared-desk drag game (DeskShareGame) instead of two pictures.
+ * An optional question ("desk") is the shared-desk drag game (DeskShareGame) instead of two pictures,
+ * and optional touch questions after it (TouchGame): pleasant or not, and who the touch fits.
  */
 
 type Picture = { src: string; alt: string };
@@ -40,6 +42,8 @@ type SpaceChoiceStepProps = {
   rounds: SpaceRound[];
   /** An extra last question: put your things on your own half of a shared desk. */
   desk?: DeskRound;
+  /** Touch questions after the desk: pleasant or not, and who each touch fits. */
+  touch?: TouchRound[];
   step: number;
   totalSteps: number;
   onNext?: () => void;
@@ -49,7 +53,7 @@ type SpaceChoiceStepProps = {
 /** The pictures' rounded corners: 52px on the 489×524 picture, as a share of its width and height. */
 const PICTURE_RADIUS = `${(52 / 489) * 100}% / ${(52 / 524) * 100}%`;
 
-export function SpaceChoiceStep({ lawNumber, title, instruction, rounds, desk, step, totalSteps, onNext, onSolve }: SpaceChoiceStepProps) {
+export function SpaceChoiceStep({ lawNumber, title, instruction, rounds, desk, touch = [], step, totalSteps, onNext, onSolve }: SpaceChoiceStepProps) {
   const [round, setRound] = useState(0);
   // Questions answered so far: going back to one shows it answered, and "next" waits for an answer.
   const [done, setDone] = useState<Set<number>>(() => new Set());
@@ -60,14 +64,16 @@ export function SpaceChoiceStep({ lawNumber, title, instruction, rounds, desk, s
   const [justSolved, setJustSolved] = useState<number | null>(null);
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const total = rounds.length + (desk ? 1 : 0);
+  const deskCount = desk ? 1 : 0;
+  const total = rounds.length + deskCount + touch.length;
   const isDesk = !!desk && round === rounds.length;
+  const touchRound = round >= rounds.length + deskCount ? touch[round - rounds.length - deskCount] : undefined;
   const current = rounds[Math.min(round, rounds.length - 1)];
   const last = round === total - 1;
   const solved = done.has(round);
 
   const choose = (i: number) => {
-    if (solved || isDesk) return;
+    if (solved || isDesk || touchRound) return;
     if (i === current.correct) {
       setDone((d) => new Set(d).add(round));
       setJustSolved(round);
@@ -117,7 +123,7 @@ export function SpaceChoiceStep({ lawNumber, title, instruction, rounds, desk, s
         <LawTitle lawNumber={lawNumber} title={title} className="order-1" />
         <div className="order-2 flex flex-col gap-3 text-right lg:mt-[calc(var(--u)*1.25)] lg:gap-[calc(var(--u)*0.8)]">
           <p className="text-[17px] leading-normal motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] md:text-[20px] lg:text-[calc(var(--u)*1.042)]">
-            {isDesk ? desk.instruction : instruction}
+            {touchRound ? touchRound.instruction : isDesk ? desk.instruction : instruction}
           </p>
           <p
             role="status"
@@ -130,7 +136,7 @@ export function SpaceChoiceStep({ lawNumber, title, instruction, rounds, desk, s
             {solved ? (
               <>
                 <span aria-hidden="true">🎉 </span>
-                {isDesk ? desk.praise : current.praise}
+                {touchRound ? touchRound.praise : isDesk ? desk.praise : current.praise}
               </>
             ) : (
               hint
@@ -166,7 +172,20 @@ export function SpaceChoiceStep({ lawNumber, title, instruction, rounds, desk, s
 
       {/* Game column (left on desktop): the two pictures, as tall as the step allows */}
       <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:justify-end">
-        {isDesk ? (
+        {touchRound ? (
+          <div key={`touch-${round}`} className="order-3 lg:w-full lg:max-w-[calc(var(--u)*69.2)]">
+            <TouchGame
+              round={touchRound}
+              solved={solved}
+              onHint={setHint}
+              onSolve={() => {
+                setDone((d) => new Set(d).add(round));
+                setHint(null);
+                onSolve?.(round);
+              }}
+            />
+          </div>
+        ) : isDesk ? (
           <div key="desk" className="order-3">
             <DeskShareGame
               round={desk}

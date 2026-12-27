@@ -33,6 +33,8 @@ type StageStepProps = {
    * so the 16:9 video on the left can take the whole height and grow much larger.
    */
   layout?: "game" | "video";
+  /** Text of the next-step button, when it does something else first (e.g. "לסרטון הבא"). */
+  nextLabel?: string;
 };
 
 export function StageStep({
@@ -47,6 +49,7 @@ export function StageStep({
   stageClassName = "aspect-[4/3]",
   columnClassName,
   layout = "game",
+  nextLabel,
 }: StageStepProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   // The game can open to the whole screen: real fullscreen where the browser allows it on an element,
@@ -107,7 +110,7 @@ export function StageStep({
           <p className="order-2 text-right text-[17px] leading-normal motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] md:text-[20px] lg:mt-[calc(var(--u)*1.25)] lg:text-[calc(var(--u)*1.042)]">
             {instruction}
           </p>
-          <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} className="order-4 lg:mt-auto" />
+          <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} label={nextLabel} className="order-4 lg:mt-auto" />
         </div>
         {/* The video keeps 16:9 and fills the rest of the row, never taller than the step allows. */}
         <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:justify-end">
@@ -164,7 +167,7 @@ export function StageStep({
             </button>
           )}
         </div>
-        <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} className="order-4 lg:mt-[calc(var(--u)*1.042)]" />
+        <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} label={nextLabel} className="order-4 lg:mt-[calc(var(--u)*1.042)]" />
       </div>
     </div>
   );

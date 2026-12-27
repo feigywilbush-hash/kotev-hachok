@@ -69,12 +69,12 @@ function sampleThreads(now: number): Thread[] {
       topic: "join",
       title: "איך מצטרפים למשחק כדורגל באמצע ההפסקה?",
       text: "כל ההפסקה אני עומד ליד המגרש ורוצה לשחק, אבל אני מתבייש לשאול. מה אומרים?",
-      author: { name: "מוישי", grade: "כיתה ב'" },
+      author: { name: "איתי", grade: "כיתה ב'" },
       at: now - 1 * DAY,
       replies: [
         {
           id: "r1",
-          author: { name: "שמעון", grade: "כיתה ה'" },
+          author: { name: "נועם", grade: "כיתה ה'" },
           text: "מחכים שהכדור יוצא מהמגרש או שיש גול, ואז שואלים את מי שמחלק את הקבוצות \"אפשר להצטרף?\"",
           at: now - 22 * HOUR,
           helpful: 8,
@@ -88,7 +88,7 @@ function sampleThreads(now: number): Thread[] {
         },
         {
           id: "r3",
-          author: { name: "דוד", grade: "כיתה ב'" },
+          author: { name: "אורי", grade: "כיתה ב'" },
           text: "אני גם מתבייש! אולי מחר נשאל ביחד?",
           at: now - 18 * HOUR,
           helpful: 4,
@@ -100,19 +100,19 @@ function sampleThreads(now: number): Thread[] {
       topic: "privacy",
       title: "אח שלי הקטן נכנס לחדר שלי בלי לדפוק",
       text: "הוא בן 4 ולוקח לי דברים מהשולחן. אני לא רוצה לצעוק עליו, אבל זה החדר שלי.",
-      author: { name: "שמוליק", grade: "כיתה ד'" },
+      author: { name: "עידו", grade: "כיתה ד'" },
       at: now - 3 * DAY,
       replies: [
         {
           id: "r1",
-          author: { name: "אליהו", grade: "כיתה ד'" },
+          author: { name: "יונתן", grade: "כיתה ד'" },
           text: "עשיתי שלט \"אין כניסה\" מהדף להדפסה של חוק 1 ותליתי על הדלת. אח שלי מאוד אהב אותו וזה עזר!",
           at: now - 2 * DAY,
           helpful: 7,
         },
         {
           id: "r2",
-          author: { name: "בנימין", grade: "כיתה ג'" },
+          author: { name: "רועי", grade: "כיתה ג'" },
           text: "תלמד אותו לדפוק בדלת כמו משחק. ככה הוא יתלהב לדפוק 😄",
           at: now - 2 * DAY + 3 * HOUR,
           helpful: 5,
@@ -124,7 +124,7 @@ function sampleThreads(now: number): Thread[] {
       topic: "hierarchy",
       title: "למה צריך להקשיב למציל אם אבא כבר הרשה?",
       text: "אבא אמר שמותר לי לקפוץ למים, אבל המציל שרק לי ואמר שאסור. אז למי צריך להקשיב?",
-      author: { name: "אהרון", grade: "כיתה ה'" },
+      author: { name: "עומר", grade: "כיתה ה'" },
       at: now - 5 * DAY,
       replies: [
         {
@@ -141,7 +141,7 @@ function sampleThreads(now: number): Thread[] {
       topic: "friends",
       title: "איך מבקשים סליחה מחבר אחרי ריב?",
       text: "רבתי עם החבר הכי טוב שלי על משחק ועכשיו הוא לא מדבר איתי. אני רוצה להשלים אבל לא יודע איך להתחיל.",
-      author: { name: "צבי", grade: "כיתה ג'" },
+      author: { name: "אלון", grade: "כיתה ג'" },
       at: now - 35 * MIN,
       replies: [],
     },

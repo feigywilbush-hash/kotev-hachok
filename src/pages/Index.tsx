@@ -238,18 +238,7 @@ const Index = () => {
         />
       )}
       {step === 2 && !lesson.socialParts && lesson.video && (
-        <StageStep
-          key={`social-${lesson.number}`}
-          {...shared}
-          instruction={lesson.video.instruction}
-          layout="video"
-        >
-          <LessonVideo
-            title={lesson.video.title}
-            src={lesson.video.src}
-            poster={lesson.video.poster}
-          />
-        </StageStep>
+        <VideosStep key={`social-${lesson.number}`} shared={shared} video={lesson.video} />
       )}
       {step === 3 && lesson.spaceGame && (
         <SpaceChoiceStep
@@ -259,6 +248,7 @@ const Index = () => {
           instruction={lesson.spaceGame.instruction}
           rounds={lesson.spaceGame.rounds}
           desk={lesson.spaceGame.desk}
+          touch={lesson.spaceGame.touch}
           step={shared.step}
           totalSteps={shared.totalSteps}
           onNext={shared.onNext}
@@ -272,8 +262,10 @@ const Index = () => {
           title={shared.title}
           instruction={lesson.topicGame.instruction}
           scene={lesson.topicGame.scene}
+          wideScene={lesson.topicGame.wideScene}
           bubble={lesson.topicGame.bubble}
           rounds={lesson.topicGame.rounds}
+          writeRounds={lesson.topicGame.writeRounds}
           step={shared.step}
           totalSteps={shared.totalSteps}
           onNext={shared.onNext}
@@ -287,6 +279,7 @@ const Index = () => {
           title={shared.title}
           instruction={lesson.pyramid.instruction}
           rounds={lesson.pyramid.rounds}
+          sort={lesson.pyramid.sort}
           step={shared.step}
           totalSteps={shared.totalSteps}
           onNext={shared.onNext}
@@ -325,3 +318,28 @@ const Index = () => {
 };
 
 export default Index;
+
+/** The "בכביש החברתי" step with one video or several in a row: "לסרטון הבא" until the last one. */
+function VideosStep({
+  shared,
+  video,
+}: {
+  shared: { lawNumber: number; title: string; step: number; totalSteps: number; onNext: () => void };
+  video: NonNullable<LessonContent["video"]>;
+}) {
+  const videos = [video, ...(video.next ?? [])];
+  const [index, setIndex] = useState(0);
+  const current = videos[index];
+  const isLast = index === videos.length - 1;
+  return (
+    <StageStep
+      {...shared}
+      instruction={current.instruction}
+      layout="video"
+      nextLabel={isLast ? undefined : "לסרטון הבא"}
+      onNext={isLast ? shared.onNext : () => setIndex((i) => i + 1)}
+    >
+      <LessonVideo key={current.src} title={current.title} src={current.src} poster={current.poster} />
+    </StageStep>
+  );
+}
