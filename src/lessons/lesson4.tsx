@@ -148,7 +148,7 @@ export const lesson4: LessonContent = {
       },
     ],
     desk: {
-      instruction: "אתה יושב ליד חבר בשולחן משותף. גרור את המחברת והקלמר שלך והנח אותם בצד שלך בשולחן.",
+      instruction: "השולחן משותף לך ולחבר שלך. איפה המקום של המחברת והקלמר שלך?",
       scene: { src: "./assets/desk-game.webp", alt: "שני ילדים יושבים ליד שולחן משותף בכיתה. בצד השמאלי של השולחן מחברת וקלמר של הילד בחולצה הירוקה, והצד הימני ריק" },
       items: [
         { id: "notebook", src: "./assets/desk-notebook.webp", alt: "המחברת שלי", width: 0.13 },
