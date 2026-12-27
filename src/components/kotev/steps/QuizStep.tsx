@@ -190,13 +190,13 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
             key={`a${index}`}
             part="answers"
             {...comicProps}
-            className="order-5 mx-auto w-full md:max-w-[640px] lg:mx-0 lg:mt-[calc(var(--u)*1.667)] lg:max-w-none"
+            className="order-5 mx-auto w-full md:max-w-[640px] lg:hidden"
           />
           <p
             role="status"
             key={`e${index}`}
             className={cn(
-              "order-5 min-h-[1.5em] text-center text-[16px] leading-normal md:text-[18px] lg:mt-[calc(var(--u)*1.25)] lg:text-right lg:text-[calc(var(--u)*1.146)]",
+              "order-5 min-h-[1.5em] text-center text-[16px] leading-normal md:text-[18px] lg:mt-[calc(var(--u)*1.667)] lg:text-right lg:text-[calc(var(--u)*1.146)]",
               solved && "font-bold motion-safe:animate-fade-up",
             )}
           >
@@ -208,7 +208,7 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
           key={`c${index}`}
           part="figure"
           {...comicProps}
-          className="order-4 mx-auto motion-safe:animate-fade-up md:max-w-[640px] lg:min-w-0 lg:max-w-none lg:flex-1"
+          className="order-4 mx-auto motion-safe:animate-fade-up md:max-w-[640px] lg:mr-auto lg:ml-0 lg:w-[50vw] lg:max-w-none lg:shrink-0"
         />
       </div>
     );
@@ -368,23 +368,6 @@ function ComicActivity({
   onSolved: () => void;
   className?: string;
 }) {
-  if (part === "figure")
-    return (
-      <figure
-        className={cn(
-          "relative w-full overflow-hidden rounded-[18px] bg-card p-2 shadow-[0_4px_14px_hsl(var(--mist)/0.4)] lg:rounded-[calc(var(--u)*1.042)] lg:p-[calc(var(--u)*0.417)]",
-          className,
-        )}
-      >
-        <ComicPanel image={q.image} bubble={q.bubble} alt={q.alt} speech={q.speech} className={cn("aspect-[3/2]", q.wide && "lg:hidden")} />
-        {q.wide && <ComicPanel image={q.wide.image} bubble={q.wide.bubble} alt={q.alt} speech={q.speech} className="hidden aspect-video lg:block" />}
-      </figure>
-    );
-
-  const options = [
-    { fits: true, label: "מתאים", icon: "👍" },
-    { fits: false, label: "לא מתאים", icon: "✋" },
-  ];
   const pick = (fits: boolean) => {
     if (solved || wrong === fits) return;
     if (fits === q.fits) {
@@ -395,6 +378,45 @@ function ComicActivity({
       onWrong(fits);
     }
   };
+  if (part === "figure")
+    return (
+      <figure
+        className={cn(
+          "relative w-full overflow-hidden rounded-[18px] bg-card p-2 shadow-[0_4px_14px_hsl(var(--mist)/0.4)] lg:rounded-[calc(var(--u)*1.042)] lg:p-[calc(var(--u)*0.417)]",
+          className,
+        )}
+      >
+        <ComicPanel image={q.image} bubble={q.bubble} alt={q.alt} speech={q.speech} className={cn("aspect-[3/2]", q.wide && "lg:hidden")} />
+        {q.wide && <ComicPanel image={q.wide.image} bubble={q.wide.bubble} alt={q.alt} speech={q.speech} className="hidden aspect-video lg:block" />}
+        {/* Desktop: the two answers sit on the picture, near its bottom. */}
+        <ComicAnswers
+          {...{ q, solved, wrong, pick }}
+          className="absolute bottom-[calc(var(--u)*1.25)] left-1/2 hidden w-[calc(var(--u)*22)] -translate-x-1/2 lg:grid [&>button]:!opacity-100 [&>button]:shadow-[0_6px_20px_rgb(0_0_0/0.25)] [&>button[data-dim=true]>span]:opacity-50"
+        />
+      </figure>
+    );
+
+  return <ComicAnswers {...{ q, solved, wrong, pick }} className={className} />;
+}
+
+/** The two answers of a comic question: fits / doesn't fit. */
+function ComicAnswers({
+  q,
+  solved,
+  wrong,
+  pick,
+  className,
+}: {
+  q: Extract<QuizQuestion, { kind: "comic" }>;
+  solved: boolean;
+  wrong: boolean | null;
+  pick: (fits: boolean) => void;
+  className?: string;
+}) {
+  const options = [
+    { fits: true, label: "מתאים", icon: "👍" },
+    { fits: false, label: "לא מתאים", icon: "✋" },
+  ];
   return (
     <div role="radiogroup" aria-label="האם מתאים לשאול?" className={cn("grid grid-cols-2 gap-3 md:gap-4 lg:gap-[calc(var(--u)*0.833)]", className)}>
       {options.map((o) => {
@@ -406,6 +428,7 @@ function ComicActivity({
             type="button"
             role="radio"
             aria-checked={isRight}
+            data-dim={isWrong || (solved && !isRight)}
             onClick={() => pick(o.fits)}
             className={cn(
               "flex items-center justify-center gap-3 whitespace-nowrap rounded-[18px] bg-card px-3 py-4 text-[17px] font-bold shadow-[0_4px_14px_hsl(var(--mist)/0.4)] transition-[transform,box-shadow,opacity] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-[20px] lg:gap-[calc(var(--u)*0.521)] lg:rounded-[calc(var(--u)*1.042)] lg:px-[calc(var(--u)*0.521)] lg:py-[calc(var(--u)*1.042)] lg:text-[calc(var(--u)*1.146)]",
