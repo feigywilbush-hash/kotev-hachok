@@ -325,12 +325,12 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, wideScen
 
       {/* Game column (left on desktop): the scene, the picture cards beside it, and the buttons under them */}
       <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:justify-end">
-        {/* In the writing rounds the writing box goes under the scene on desktop too,
-            so the box is as wide as the scene and easy to write in */}
+        {/* In the writing rounds on desktop the writing box floats over the bottom of the scene,
+            so the scene can be big and the box is wide and easy to write in */}
         <div
           className={cn(
             "contents lg:flex lg:h-[calc(var(--u)*34)] lg:items-stretch lg:gap-[calc(var(--u)*1.98)]",
-            currentWrite && "lg:h-auto lg:flex-col lg:items-start lg:gap-[calc(var(--u)*1.2)]",
+            currentWrite && "lg:relative lg:h-auto lg:flex-col lg:items-start",
           )}
         >
           {/* Writing rounds: the box where the player writes the boy's sentence, in place of the picture cards */}
@@ -339,8 +339,8 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, wideScen
               key={`write-${writeIndex}`}
               className={cn(
                 "order-4 flex flex-col gap-3 rounded-[22px] bg-card p-4 shadow-[4px_8px_50px_rgba(186,160,160,0.08),0_4px_14px_hsl(var(--mist)/0.35)] motion-safe:animate-fade-up md:rounded-[28px] md:p-5 lg:order-none lg:w-[calc(var(--u)*11.2)] lg:shrink-0 lg:gap-[calc(var(--u)*0.8)] lg:rounded-[calc(var(--u)*1.5625)] lg:p-[calc(var(--u)*1.1)]",
-                // Under the scene: as wide as the scene, the field with its button beside it
-                "lg:order-2 lg:grid lg:h-[calc(var(--u)*5.4)] lg:w-full lg:grid-cols-[1fr_auto] lg:items-center lg:gap-[calc(var(--u)*0.6)] lg:p-[calc(var(--u)*0.8)]",
+                // Over the bottom of the scene, almost as wide as it, the field with its button beside it
+                "lg:absolute lg:inset-x-[calc(var(--u)*1.6)] lg:bottom-[calc(var(--u)*1.2)] lg:z-10 lg:grid lg:h-[calc(var(--u)*5.4)] lg:w-auto lg:bg-card/90 lg:backdrop-blur-sm lg:grid-cols-[1fr_auto] lg:items-center lg:gap-[calc(var(--u)*0.6)] lg:p-[calc(var(--u)*0.8)]",
                 shaking === "write" && "motion-safe:animate-shake",
               )}
             >
@@ -420,8 +420,8 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, wideScen
             ref={sceneRef}
             className={cn(
               "relative order-3 aspect-[682/545] w-full overflow-hidden rounded-[32px] motion-safe:animate-fade-in-scale md:rounded-[48px] lg:order-none lg:h-full lg:w-auto lg:shrink-0 lg:rounded-[calc(var(--u)*3.125)]",
-              currentWrite && wideScene && "lg:order-1 lg:aspect-[1040/544] lg:h-[calc(var(--u)*25)]",
-              currentWrite && !wideScene && "lg:order-1 lg:h-[calc(var(--u)*29)]",
+              currentWrite && wideScene && "lg:order-2 lg:aspect-[1040/544] lg:h-[calc(var(--u)*28)]",
+              currentWrite && !wideScene && "lg:order-2 lg:h-[calc(var(--u)*29)]",
               over && "ring-4 ring-brand-sun",
             )}
           >
