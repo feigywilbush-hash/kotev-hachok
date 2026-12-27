@@ -34,12 +34,15 @@ export function NextStepButton({
   onNext,
   disabled,
   className,
+  label = "התקדם לשלב הבא",
 }: {
   step?: number;
   totalSteps?: number;
   onNext?: () => void;
   disabled?: boolean;
   className?: string;
+  /** Button text; e.g. "לסרטון הבא" while a step still has another video to show. */
+  label?: string;
 }) {
   return (
     <button
@@ -57,7 +60,7 @@ export function NextStepButton({
         className,
       )}
     >
-      <span className="ps-3 text-[18px] md:ps-4 md:text-[24px] lg:ps-[calc(var(--u)*0.833)] lg:text-[calc(var(--u)*1.25)]">התקדם לשלב הבא</span>
+      <span className="ps-3 text-[18px] md:ps-4 md:text-[24px] lg:ps-[calc(var(--u)*0.833)] lg:text-[calc(var(--u)*1.25)]">{label}</span>
       <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card md:size-[53px] lg:size-[calc(var(--u)*2.76)]">
         <ArrowLeftIcon className="size-6 text-primary transition-transform duration-300 ease-out motion-safe:group-enabled:group-hover:-translate-x-1 lg:size-[calc(var(--u)*1.25)] lg:motion-safe:group-enabled:group-hover:-translate-x-[calc(var(--u)*0.26)]" />
       </span>
