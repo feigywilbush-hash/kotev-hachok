@@ -328,7 +328,7 @@ function ComicActivity({
     }
   };
   return (
-    <div className={cn("mx-auto flex w-full flex-col gap-3 motion-safe:animate-fade-up md:max-w-[640px] md:gap-4 lg:w-[calc(var(--u)*41.3)] lg:max-w-none lg:shrink-0 lg:gap-[calc(var(--u)*0.833)]", className)}>
+    <div className={cn("mx-auto flex w-full flex-col gap-3 motion-safe:animate-fade-up md:max-w-[640px] md:gap-4 lg:w-[calc(var(--u)*50)] lg:max-w-none lg:shrink-0 lg:gap-[calc(var(--u)*0.833)]", className)}>
       <figure className="relative w-full overflow-hidden rounded-[18px] bg-card p-2 shadow-[0_4px_14px_hsl(var(--mist)/0.4)] lg:rounded-[calc(var(--u)*1.042)] lg:p-[calc(var(--u)*0.417)]">
         <div className="relative">
           <img
