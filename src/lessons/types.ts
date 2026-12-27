@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import type { PyramidRound } from "@/components/kotev/steps/PyramidStep";
+import type { SortRound } from "@/components/kotev/steps/RuleSortGame";
 import type { QuizQuestion } from "@/components/kotev/steps/QuizStep";
 import type { TopicRound } from "@/components/kotev/steps/TopicBubbleStep";
 import type { SpaceRound } from "@/components/kotev/steps/SpaceChoiceStep";
@@ -38,7 +39,7 @@ export type LessonContent = {
   /** The "משחק ותרגול" quiz; left out when one of the games below replaces it. */
   quiz?: QuizQuestion[];
   /** When set, the "משחק ותרגול" step is the pyramid game instead of the quiz. */
-  pyramid?: { instruction: ReactNode; rounds: PyramidRound[] };
+  pyramid?: { instruction: ReactNode; rounds: PyramidRound[]; sort?: SortRound };
   /** When set, the "משחק ותרגול" step is the speech-bubble topic game (law 3). */
   topicGame?: { instruction: ReactNode; scene: Picture; bubble: string; rounds: TopicRound[] };
   /** When set, the "משחק ותרגול" step is the pick-the-right-picture personal-space game (law 4). */
