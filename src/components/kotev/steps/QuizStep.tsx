@@ -25,6 +25,7 @@ import { ChoiceActivity } from "./SocialVideosStep";
  */
 
 type Photo = { src: string; alt: string };
+type Box = { left: number; top: number; width: number; height: number };
 
 
 export type QuizQuestion =
@@ -53,7 +54,9 @@ export type QuizQuestion =
       /** What the boy says, set in the bubble in Polin. */
       speech: string;
       /** The empty bubble's inner box in the picture, in % of its width and height. */
-      bubble: { left: number; top: number; width: number; height: number };
+      bubble: Box;
+      /** A wider 16:9 version of the panel for desktop, where it spans the whole column like the videos, with its bubble's box. */
+      wide?: { image: string; bubble: Box };
       /** Whether the question in the bubble is fine to ask. */
       fits: boolean;
       /** Shown under the answers once it is solved. */
@@ -135,7 +138,7 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
   useEffect(() => {
     const phone = window.matchMedia("(max-width: 767px)").matches;
     for (const q of questions) {
-      const urls = q.kind === "comic" ? [q.image] : q.kind === "pictures" ? q.answers.map((a) => (phone && a.phoneImage) || a.image) : "image" in q && q.image ? [q.image.src] : [];
+      const urls = q.kind === "comic" ? [(!phone && q.wide?.image) || q.image] : q.kind === "pictures" ? q.answers.map((a) => (phone && a.phoneImage) || a.image) : "image" in q && q.image ? [q.image.src] : [];
       for (const src of urls) new Image().src = src;
     }
   }, [questions]);
@@ -166,6 +169,13 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
   );
 
   if (q.kind === "comic") {
+    const comicProps = {
+      q,
+      solved,
+      wrong: wrong.length ? wrong[0] === 1 : null,
+      onWrong: (fits: boolean) => setWrong([fits ? 1 : 0]),
+      onSolved: markSolved,
+    };
     return (
       <div className="flex flex-col gap-6 px-4 pb-10 pt-6 md:gap-8 md:px-8 md:pt-10 lg:flex-row lg:items-center lg:gap-[calc(var(--u)*3)] lg:py-[calc(var(--u)*1.5)] lg:pl-[2.9vw] lg:pr-[3.6vw]">
         <div className="contents lg:flex lg:w-[calc(var(--u)*22.813)] lg:shrink-0 lg:flex-col lg:self-stretch">
@@ -176,9 +186,30 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
           >
             {q.question}
           </p>
-          {endButtons("order-5 lg:mt-auto")}
+          <ComicActivity
+            key={`a${index}`}
+            part="answers"
+            {...comicProps}
+            className="order-5 mx-auto w-full md:max-w-[640px] lg:mx-0 lg:mt-[calc(var(--u)*1.667)] lg:max-w-none"
+          />
+          <p
+            role="status"
+            key={`e${index}`}
+            className={cn(
+              "order-5 min-h-[1.5em] text-center text-[16px] leading-normal md:text-[18px] lg:mt-[calc(var(--u)*1.25)] lg:text-right lg:text-[calc(var(--u)*1.146)]",
+              solved && "font-bold motion-safe:animate-fade-up",
+            )}
+          >
+            {solved ? q.explain : wrong.length ? "לא בדיוק, נסו שוב 🙂" : ""}
+          </p>
+          {endButtons("order-6 lg:mt-auto")}
         </div>
-        <ComicActivity key={`c${index}`} q={q} solved={solved} onSolved={markSolved} className="order-4" />
+        <ComicActivity
+          key={`c${index}`}
+          part="figure"
+          {...comicProps}
+          className="order-4 mx-auto motion-safe:animate-fade-up md:max-w-[640px] lg:min-w-0 lg:max-w-none lg:flex-1"
+        />
       </div>
     );
   }
@@ -300,19 +331,56 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
   );
 }
 
-/** A comic panel with the boy's question in its bubble, and two answers under it: fits / doesn't fit. */
+/** The comic picture with the boy's words set in its empty bubble (Polin, sized to the bubble). */
+function ComicPanel({ image, bubble, alt, speech, className }: { image: string; bubble: Box; alt: string; speech: string; className?: string }) {
+  return (
+    <div className={cn("relative", className)}>
+      <img src={image} alt={alt} draggable={false} className="block size-full rounded-[12px] object-cover lg:rounded-[calc(var(--u)*0.729)]" />
+      <figcaption
+        className="absolute flex items-center justify-center text-center font-bold leading-[1.2] text-foreground [container-type:size]"
+        style={{ left: `${bubble.left}%`, top: `${bubble.top}%`, width: `${bubble.width}%`, height: `${bubble.height}%` }}
+      >
+        <span className="text-[min(24cqh,10cqw)]">{speech}</span>
+      </figcaption>
+    </div>
+  );
+}
+
+/**
+ * A comic question in two parts: the panel (left on desktop, as wide as the videos) and the two answers,
+ * fits / doesn't fit (under the question on desktop, under the panel on phones).
+ */
 function ComicActivity({
   q,
+  part,
   solved,
+  wrong,
+  onWrong,
   onSolved,
   className,
 }: {
   q: Extract<QuizQuestion, { kind: "comic" }>;
+  part: "figure" | "answers";
   solved: boolean;
+  /** The answer picked wrongly (true = "fits"), if any. */
+  wrong: boolean | null;
+  onWrong: (fits: boolean) => void;
   onSolved: () => void;
   className?: string;
 }) {
-  const [wrong, setWrong] = useState<boolean | null>(null);
+  if (part === "figure")
+    return (
+      <figure
+        className={cn(
+          "relative w-full overflow-hidden rounded-[18px] bg-card p-2 shadow-[0_4px_14px_hsl(var(--mist)/0.4)] lg:rounded-[calc(var(--u)*1.042)] lg:p-[calc(var(--u)*0.417)]",
+          className,
+        )}
+      >
+        <ComicPanel image={q.image} bubble={q.bubble} alt={q.alt} speech={q.speech} className={cn("aspect-[3/2]", q.wide && "lg:hidden")} />
+        {q.wide && <ComicPanel image={q.wide.image} bubble={q.wide.bubble} alt={q.alt} speech={q.speech} className="hidden aspect-video lg:block" />}
+      </figure>
+    );
+
   const options = [
     { fits: true, label: "מתאים", icon: "👍" },
     { fits: false, label: "לא מתאים", icon: "✋" },
@@ -324,59 +392,38 @@ function ComicActivity({
       onSolved();
     } else {
       playFail();
-      setWrong(fits);
+      onWrong(fits);
     }
   };
   return (
-    <div className={cn("mx-auto flex w-full flex-col gap-3 motion-safe:animate-fade-up md:max-w-[640px] md:gap-4 lg:w-[calc(var(--u)*41.3)] lg:max-w-none lg:shrink-0 lg:gap-[calc(var(--u)*0.833)]", className)}>
-      <figure className="relative w-full overflow-hidden rounded-[18px] bg-card p-2 shadow-[0_4px_14px_hsl(var(--mist)/0.4)] lg:rounded-[calc(var(--u)*1.042)] lg:p-[calc(var(--u)*0.417)]">
-        <div className="relative">
-          <img
-            src={q.image}
-            alt={q.alt}
-            draggable={false}
-            className="block aspect-[3/2] w-full rounded-[12px] object-cover lg:rounded-[calc(var(--u)*0.729)]"
-          />
-          <figcaption
-            className="absolute flex items-center justify-center text-center font-bold leading-[1.2] text-foreground [container-type:size]"
-            style={{ left: `${q.bubble.left}%`, top: `${q.bubble.top}%`, width: `${q.bubble.width}%`, height: `${q.bubble.height}%` }}
+    <div role="radiogroup" aria-label="האם מתאים לשאול?" className={cn("grid grid-cols-2 gap-3 md:gap-4 lg:gap-[calc(var(--u)*0.833)]", className)}>
+      {options.map((o) => {
+        const isRight = solved && o.fits === q.fits;
+        const isWrong = wrong === o.fits && !solved;
+        return (
+          <button
+            key={String(o.fits)}
+            type="button"
+            role="radio"
+            aria-checked={isRight}
+            onClick={() => pick(o.fits)}
+            className={cn(
+              "flex items-center justify-center gap-3 whitespace-nowrap rounded-[18px] bg-card px-3 py-4 text-[17px] font-bold shadow-[0_4px_14px_hsl(var(--mist)/0.4)] transition-[transform,box-shadow,opacity] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-[20px] lg:gap-[calc(var(--u)*0.521)] lg:rounded-[calc(var(--u)*1.042)] lg:px-[calc(var(--u)*0.521)] lg:py-[calc(var(--u)*1.042)] lg:text-[calc(var(--u)*1.146)]",
+              !solved && !isWrong && "hover:-translate-y-0.5 hover:shadow-[0_6px_16px_hsl(var(--mist)/0.45)]",
+              isWrong && "opacity-55 motion-safe:animate-shake",
+              solved && !isRight && "opacity-55",
+              isRight && "shadow-[0_0_0_2px_hsl(var(--primary)/0.45)]",
+            )}
           >
-            <span className="text-[min(24cqh,10cqw)]">{q.speech}</span>
-          </figcaption>
-        </div>
-      </figure>
-      <div role="radiogroup" aria-label="האם מתאים לשאול?" className="grid grid-cols-2 gap-3 md:gap-4 lg:gap-[calc(var(--u)*0.833)]">
-        {options.map((o) => {
-          const isRight = solved && o.fits === q.fits;
-          const isWrong = wrong === o.fits && !solved;
-          return (
-            <button
-              key={String(o.fits)}
-              type="button"
-              role="radio"
-              aria-checked={isRight}
-              onClick={() => pick(o.fits)}
-              className={cn(
-                "flex items-center justify-center gap-3 rounded-[18px] bg-card px-3 py-4 text-[17px] font-bold shadow-[0_4px_14px_hsl(var(--mist)/0.4)] transition-[transform,box-shadow,opacity] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-[20px] lg:gap-[calc(var(--u)*0.729)] lg:rounded-[calc(var(--u)*1.042)] lg:py-[calc(var(--u)*1.042)] lg:text-[calc(var(--u)*1.146)]",
-                !solved && !isWrong && "hover:-translate-y-0.5 hover:shadow-[0_6px_16px_hsl(var(--mist)/0.45)]",
-                isWrong && "opacity-55 motion-safe:animate-shake",
-                solved && !isRight && "opacity-55",
-                isRight && "shadow-[0_0_0_2px_hsl(var(--primary)/0.45)]",
-              )}
-            >
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-answer lg:size-[calc(var(--u)*1.875)]">
-                {isRight && <Check aria-hidden="true" strokeWidth={3} className="size-4 text-primary lg:size-[calc(var(--u)*1.042)]" />}
-                {isWrong && <X aria-hidden="true" strokeWidth={3} className="size-4 text-alert lg:size-[calc(var(--u)*1.042)]" />}
-              </span>
-              <span>{o.label}</span>
-              <span aria-hidden="true">{o.icon}</span>
-            </button>
-          );
-        })}
-      </div>
-      <p role="status" className={cn("min-h-[1.5em] text-center text-[16px] leading-normal md:text-[18px] lg:text-[calc(var(--u)*1.042)]", solved && "motion-safe:animate-fade-up")}>
-        {solved ? q.explain : wrong !== null ? "לא בדיוק, נסה שוב 🙂" : ""}
-      </p>
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-answer lg:size-[calc(var(--u)*1.875)]">
+              {isRight && <Check aria-hidden="true" strokeWidth={3} className="size-4 text-primary lg:size-[calc(var(--u)*1.042)]" />}
+              {isWrong && <X aria-hidden="true" strokeWidth={3} className="size-4 text-alert lg:size-[calc(var(--u)*1.042)]" />}
+            </span>
+            <span>{o.label}</span>
+            <span aria-hidden="true">{o.icon}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }
