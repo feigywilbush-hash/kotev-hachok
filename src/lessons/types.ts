@@ -4,6 +4,7 @@ import type { PyramidRound } from "@/components/kotev/steps/PyramidStep";
 import type { QuizQuestion } from "@/components/kotev/steps/QuizStep";
 import type { TopicRound } from "@/components/kotev/steps/TopicBubbleStep";
 import type { SpaceRound } from "@/components/kotev/steps/SpaceChoiceStep";
+import type { DeskRound } from "@/components/kotev/steps/DeskShareGame";
 import type { SocialPart } from "@/components/kotev/steps/SocialVideosStep";
 
 /** `phoneSrc`: an optional landscape version shown on phones instead of cropping `src`. */
@@ -32,6 +33,6 @@ export type LessonContent = {
   /** When set, the "משחק ותרגול" step is the speech-bubble topic game (law 3). */
   topicGame?: { instruction: ReactNode; scene: Picture; bubble: string; rounds: TopicRound[] };
   /** When set, the "משחק ותרגול" step is the pick-the-right-picture personal-space game (law 4). */
-  spaceGame?: { instruction: ReactNode; rounds: SpaceRound[] };
+  spaceGame?: { instruction: ReactNode; rounds: SpaceRound[]; desk?: DeskRound };
   home: { text: ReactNode; sheet: Picture; downloadHref: string; downloadName: string };
 };
