@@ -172,7 +172,7 @@ export function SpaceChoiceStep({ lawNumber, title, instruction, rounds, desk, s
       {/* Game column (left on desktop): the two pictures, as tall as the step allows */}
       <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:justify-end">
         {isDesk ? (
-          <div key="desk" className="order-3 lg:w-full lg:max-w-[calc(var(--u)*50)]">
+          <div key="desk" className="order-3">
             <DeskShareGame
               round={desk}
               solved={solved}
