@@ -42,7 +42,7 @@ export type LessonContent = {
   /** When set, the "משחק ותרגול" step is the pyramid game instead of the quiz. */
   pyramid?: { instruction: ReactNode; rounds: PyramidRound[]; sort?: SortRound };
   /** When set, the "משחק ותרגול" step is the speech-bubble topic game (law 3). */
-  topicGame?: { instruction: ReactNode; scene: Picture; bubble: string; rounds: TopicRound[]; writeRounds?: WriteRound[] };
+  topicGame?: { instruction: ReactNode; scene: Picture; wideScene?: Picture; bubble: string; rounds: TopicRound[]; writeRounds?: WriteRound[] };
   /** When set, the "משחק ותרגול" step is the pick-the-right-picture personal-space game (law 4). */
   spaceGame?: { instruction: ReactNode; rounds: SpaceRound[]; desk?: DeskRound; touch?: TouchRound[] };
   home: { text: ReactNode; sheet: Picture; downloadHref: string; downloadName: string };

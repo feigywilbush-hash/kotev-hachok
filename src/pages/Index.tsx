@@ -262,6 +262,7 @@ const Index = () => {
           title={shared.title}
           instruction={lesson.topicGame.instruction}
           scene={lesson.topicGame.scene}
+          wideScene={lesson.topicGame.wideScene}
           bubble={lesson.topicGame.bubble}
           rounds={lesson.topicGame.rounds}
           writeRounds={lesson.topicGame.writeRounds}
