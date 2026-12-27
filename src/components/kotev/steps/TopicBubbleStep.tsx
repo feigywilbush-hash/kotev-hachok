@@ -19,7 +19,7 @@ import { LawTitle, NextStepButton, ReplayIconButton } from "./StepParts";
  *
  * After the picture rounds come the optional writing rounds: the friends' bubble shows a sentence on a
  * harder topic (a vacation, dreams, school), and in place of the picture cards the player writes what the
- * joining boy says. Each letter shows at once in the boy's bubble; "הצטרפתי לשיחה" checks there is a real
+ * joining boy says. Each letter shows at once in the boy's bubble; Enter, leaving the field or a short pause in typing checks there is a real
  * sentence and gives the praise and confetti.
  */
 
@@ -50,7 +50,7 @@ export type WriteRound = {
 
 /** Fewest words the boy's sentence needs before it counts. */
 const MIN_WORDS = 2;
-const WRITE_HINT = "כתבו משפט שלם שקשור למה שהחברים מדברים עליו, ואז לחצו על \"הצטרפתי לשיחה\".";
+const WRITE_HINT = "כתבו משפט שלם שקשור למה שהחברים מדברים עליו.";
 
 /**
  * Text that shrinks until it fits its box (the speech bubbles are small, and a typed sentence can be long).
@@ -202,6 +202,15 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, wideScen
     onSolve?.(round);
   };
 
+  // No button: the sentence counts on Enter, when the field loses focus, or once the player stops typing for a moment
+  const typed = writing ? texts[writeIndex] : "";
+  useEffect(() => {
+    if (!writing || solved) return;
+    if (typed.trim().split(/\s+/).filter(Boolean).length < MIN_WORDS) return;
+    const t = window.setTimeout(() => actions.current.joinConversation(), 2500);
+    return () => window.clearTimeout(t);
+  }, [typed, writing, solved]);
+
   const goRound = (to: number) => {
     // A writing round already joined opens as solved, with its sentence in the bubble
     const wi = to - rounds.length;
@@ -225,8 +234,8 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, wideScen
   }, [shaking]);
 
   // The drag listeners live across renders, so they reach the latest state through this ref.
-  const actions = useRef({ choose, onScene });
-  actions.current = { choose, onScene };
+  const actions = useRef({ choose, onScene, joinConversation });
+  actions.current = { choose, onScene, joinConversation };
 
   const dragging = drag !== null;
   useEffect(() => {
@@ -338,9 +347,9 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, wideScen
             <div
               key={`write-${writeIndex}`}
               className={cn(
-                "order-4 flex flex-col gap-3 rounded-[22px] bg-card p-4 shadow-[4px_8px_50px_rgba(186,160,160,0.08),0_4px_14px_hsl(var(--mist)/0.35)] motion-safe:animate-fade-up md:rounded-[28px] md:p-5 lg:order-none lg:w-[calc(var(--u)*11.2)] lg:shrink-0 lg:gap-[calc(var(--u)*0.8)] lg:rounded-[calc(var(--u)*1.5625)] lg:p-[calc(var(--u)*1.1)]",
-                // Over the bottom of the scene, almost as wide as it, the field with its button beside it
-                "lg:absolute lg:inset-x-[calc(var(--u)*1.6)] lg:bottom-[calc(var(--u)*1.2)] lg:z-10 lg:grid lg:h-[calc(var(--u)*5.4)] lg:w-auto lg:bg-card/90 lg:backdrop-blur-sm lg:grid-cols-[1fr_auto] lg:items-center lg:gap-[calc(var(--u)*0.6)] lg:p-[calc(var(--u)*0.8)]",
+                "order-4 flex motion-safe:animate-fade-up",
+                // Just the field, over the bottom of the scene and almost as wide as it
+                "lg:absolute lg:inset-x-[calc(var(--u)*1.6)] lg:bottom-[calc(var(--u)*1.4)] lg:z-10 lg:h-[calc(var(--u)*3.6)]",
                 shaking === "write" && "motion-safe:animate-shake",
               )}
             >
@@ -350,12 +359,14 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, wideScen
                 dir="rtl"
                 value={texts[writeIndex]}
                 maxLength={90}
-                readOnly={solved}
                 placeholder="כתבו כאן את מה שהילד אומר..."
                 onChange={(e) => {
                   const v = e.target.value;
                   setTexts((t) => t.map((x, i) => (i === writeIndex ? v : x)));
                   if (hint) setHint(null);
+                }}
+                onBlur={() => {
+                  if (!solved && texts[writeIndex].trim()) joinConversation();
                 }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
@@ -363,16 +374,8 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, wideScen
                     joinConversation();
                   }
                 }}
-                className="min-h-[110px] w-full flex-1 resize-none rounded-[16px] border-2 border-mist/60 bg-background p-3 text-right text-[17px] leading-snug outline-none transition-colors placeholder:text-muted-foreground focus:border-primary md:text-[20px] lg:min-h-0 lg:rounded-[calc(var(--u)*0.8)] lg:p-[calc(var(--u)*0.7)] lg:text-[calc(var(--u)*1.042)] lg:h-full"
+                className="min-h-[96px] w-full flex-1 resize-none rounded-[16px] border-2 border-mist/60 bg-card p-3 shadow-[0_6px_24px_rgba(0,0,0,0.18)] text-right text-[17px] leading-snug outline-none transition-colors placeholder:text-muted-foreground focus:border-primary md:text-[20px] lg:min-h-0 lg:rounded-[calc(var(--u)*0.8)] lg:p-[calc(var(--u)*0.7)] lg:text-[calc(var(--u)*1.042)] lg:h-full"
               />
-              <button
-                type="button"
-                onClick={joinConversation}
-                disabled={solved}
-                className="whitespace-nowrap rounded-full bg-primary px-5 py-3 text-[17px] font-bold text-primary-foreground transition-[filter,transform,opacity] duration-200 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] disabled:cursor-default disabled:opacity-50 md:text-[20px] lg:px-[calc(var(--u)*0.6)] lg:py-[calc(var(--u)*0.7)] lg:text-[calc(var(--u)*0.94)]"
-              >
-                {solved ? "הצטרפת לשיחה ✓" : "הצטרפתי לשיחה"}
-              </button>
             </div>
           )}
 
@@ -420,16 +423,18 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, wideScen
             ref={sceneRef}
             className={cn(
               "relative order-3 aspect-[682/545] w-full overflow-hidden rounded-[32px] motion-safe:animate-fade-in-scale md:rounded-[48px] lg:order-none lg:h-full lg:w-auto lg:shrink-0 lg:rounded-[calc(var(--u)*3.125)]",
-              currentWrite && wideScene && "lg:order-2 lg:aspect-[1040/544] lg:h-[calc(var(--u)*28)]",
+              currentWrite && wideScene && "lg:order-2 lg:aspect-[557/340] lg:h-[calc(var(--u)*34)]",
               currentWrite && !wideScene && "lg:order-2 lg:h-[calc(var(--u)*29)]",
               over && "ring-4 ring-brand-sun",
             )}
           >
-            {/* Writing rounds on desktop: the scene widened to the sides; the original picture and everything
-                placed on it sit in its middle, where the original was (180px into the 1040px-wide picture) */}
-            {wideWrite && wideScene && <img src={wideScene.src} alt="" draggable={false} className="absolute inset-0 hidden size-full object-cover lg:block" />}
-            <div className={cn("absolute inset-0", wideWrite && "lg:left-[17.31%] lg:right-auto lg:top-[0.18%] lg:w-[65.58%] lg:h-[100.18%]")}>
-            <img src={scene.src} alt={scene.alt} draggable={false} className="absolute inset-0 size-full object-cover" />
+            {/* Writing rounds on desktop: the scene widened to the sides, as high and wide as the picture rounds' game
+                (scene and cards, 55.7×34u), so a little of the widened sides is cropped. The original picture and
+                everything placed on it sit where the original is in it (180px into the 1040×544 picture). */}
+            {wideWrite && wideScene && <img src={wideScene.src} alt={scene.alt} draggable={false} className="absolute inset-0 hidden size-full object-cover lg:block" />}
+            <div className={cn("absolute inset-0", wideWrite && "lg:left-[11.85%] lg:right-auto lg:top-[0.18%] lg:w-[76.53%] lg:h-[100.18%]")}>
+            {/* Hidden under the widened scene, which holds the same picture: drawing both shows faint seams */}
+            <img src={scene.src} alt={scene.alt} draggable={false} className={cn("absolute inset-0 size-full object-cover", wideWrite && "lg:hidden")} />
             {currentWrite ? (
               <FitText key={`topic-${round}`} text={currentWrite.topic} style={pct(TOPIC_TEXT_BOX)} className="motion-safe:animate-fade-in-scale" />
             ) : (
