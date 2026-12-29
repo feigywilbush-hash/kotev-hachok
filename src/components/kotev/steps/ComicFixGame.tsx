@@ -125,8 +125,8 @@ export function ComicFixGame({ lawNumber, title, instruction, comic, text, onTex
         </div>
       </div>
 
-      {/* The comic panel, and the writing field under it; on desktop no wider than 48u (27u high), so both fit the screen without scrolling */}
-      <div className="contents lg:mr-auto lg:flex lg:w-full lg:min-w-0 lg:max-w-[calc(var(--u)*48)] lg:flex-1 lg:flex-col lg:justify-center lg:gap-[calc(var(--u)*1.1)]">
+      {/* The comic panel (on desktop up to 60u wide), with the writing field over its bottom on desktop, as in law 3's writing rounds */}
+      <div className="contents lg:relative lg:mr-auto lg:block lg:w-full lg:min-w-0 lg:max-w-[calc(var(--u)*60)] lg:flex-1">
         <div
           key={comic.id}
           className="relative order-3 aspect-video w-full overflow-hidden rounded-[28px] motion-safe:animate-fade-in-scale md:rounded-[40px] lg:rounded-[calc(var(--u)*2.6)]"
@@ -151,7 +151,7 @@ export function ComicFixGame({ lawNumber, title, instruction, comic, text, onTex
           key={`write-${comic.id}`}
           className={cn(
             "order-4 flex motion-safe:animate-fade-up",
-            "lg:h-[calc(var(--u)*3.6)]",
+            "lg:absolute lg:inset-x-[calc(var(--u)*1.6)] lg:bottom-[calc(var(--u)*1.4)] lg:z-10 lg:h-[calc(var(--u)*3.6)]",
             shaking && "motion-safe:animate-shake",
           )}
         >
