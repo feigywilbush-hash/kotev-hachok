@@ -10,8 +10,9 @@ import { FitText } from "./TopicBubbleStep";
 /*
  * Comic questions of the hierarchy law's "משחק ותרגול" step, between the pyramid rounds and the sort
  * question. Each one is a funny comic panel where someone acts above his place in the pyramid (a student
- * sends the teacher to the principal, a passenger picks the bus's route...). His speech bubble shows the
- * odd sentence; an empty thought bubble waits for the player, who writes in the field under the panel what should really happen. Each letter shows at once in the thought bubble; Enter, leaving the
+ * sends the teacher to the principal, a passenger picks the bus's route...). His speech bubble (drawn in the
+ * picture) shows the odd sentence; the player writes in the field under the panel what should be said
+ * instead, and each letter shows at once in the bubble in its place; Enter, leaving the
  * field or a short pause in typing checks there is a real sentence, then the praise, an example answer and
  * confetti. Desktop: title, text and buttons on the right, the panel on the left, as in law 3's writing rounds.
  * Sizes: px on mobile/tablet; on desktop multiples of --u (u = px / 19.2 from the 1920px frame).
@@ -22,93 +23,21 @@ type Box = { left: number; top: number; width: number; height: number };
 
 export type ComicRound = {
   id: string;
-  /** The 16:9 panel, drawn without bubbles. */
+  /** The 16:9 panel, with an empty speech bubble drawn from the speaker's mouth. */
   image: { src: string; alt: string };
-  /** The odd sentence, in the speech bubble. */
+  /** The odd sentence, written in the bubble until the player writes a better one. */
   speech: string;
-  /** The speech bubble on the panel, in % of its width and height. */
+  /** The text box inside the drawn bubble's oval, in % of the panel's width and height. */
   speechBox: Box;
-  /** Where the speech bubble's tail points: its tip, in % of the panel. */
-  speechTail: { x: number; y: number };
-  /** The thought bubble on the panel, in % of its width and height. */
-  thoughtBox: Box;
   /** One sensible answer, shown after the player writes theirs. */
   example: string;
   praise: string;
 };
 
 const MIN_WORDS = 2;
-const HINT = "כתבו משפט שלם: מה היה צריך לקרות כאן?";
+const HINT = "כתבו משפט שלם: מה הוא היה צריך להגיד?";
 
 const pct = (b: Box) => ({ left: `${b.left}%`, top: `${b.top}%`, width: `${b.width}%`, height: `${b.height}%` });
-
-/** A comic speech bubble: a white rounded box with a dark outline and a tail to the speaker. */
-function SpeechBubble({ box, tail, text }: { box: Box; tail: { x: number; y: number }; text: string }) {
-  // The tail is drawn in the panel's own coordinates (a 160×90 viewBox for 16:9), from the bubble's bottom edge to the speaker.
-  const sx = 1.6;
-  const sy = 0.9;
-  const baseY = (box.top + box.height) * sy - 1.2;
-  const cx = (box.left + box.width / 2) * sx;
-  const half = Math.min(box.width * sx * 0.12, 5);
-  const bx = Math.min(Math.max(tail.x * sx, (box.left + box.width * 0.2) * sx), (box.left + box.width * 0.8) * sx);
-  const mid = (bx + cx) / 2;
-  const points = `${mid - half},${baseY} ${mid + half},${baseY} ${tail.x * sx},${tail.y * sy}`;
-  return (
-    <>
-      <svg viewBox="0 0 160 90" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full" aria-hidden="true">
-        <polygon points={points} fill="#fff" stroke="#24323d" strokeWidth={0.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <div
-        className="absolute rounded-[18px] border-[2.5px] border-[#24323d] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.18)] lg:rounded-[calc(var(--u)*1.2)] lg:border-[calc(var(--u)*0.16)]"
-        style={pct(box)}
-      />
-      <FitText text={text} max={0.3} style={pct({ left: box.left + box.width * 0.07, top: box.top + box.height * 0.1, width: box.width * 0.86, height: box.height * 0.8 })} />
-    </>
-  );
-}
-
-/** A comic thought bubble: a white cloud, with small circles trailing down to the writing field. */
-function ThoughtBubble({ box, text, solved }: { box: Box; text: string; solved: boolean }) {
-  // Small circles going down from the cloud's bottom corner, toward the field
-  const x = box.left + box.width * 0.22;
-  const y = box.top + box.height;
-  const dots = [
-    { left: x - 0.6, top: y + 1.6, size: 2.6 },
-    { left: x - 2.4, top: y + 6.2, size: 1.7 },
-  ];
-  return (
-    <>
-      {dots.map((d, i) => (
-        <span
-          key={i}
-          aria-hidden="true"
-          className="absolute rounded-full border-2 border-[#24323d] bg-white lg:border-[calc(var(--u)*0.13)]"
-          style={{ left: `${d.left}%`, top: `${d.top}%`, width: `${d.size}%`, aspectRatio: "1" }}
-        />
-      ))}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "absolute rounded-[50%] border-[2.5px] border-dashed border-[#24323d] bg-white/95 shadow-[0_4px_14px_rgba(0,0,0,0.18)] transition-colors lg:border-[calc(var(--u)*0.16)]",
-          (text || solved) && "border-solid",
-          solved && "border-primary",
-        )}
-        style={pct(box)}
-      />
-      {text ? (
-        <FitText text={text} max={0.26} style={pct({ left: box.left + box.width * 0.16, top: box.top + box.height * 0.17, width: box.width * 0.68, height: box.height * 0.66 })} />
-      ) : (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute flex items-center justify-center text-[28px] font-bold text-mist md:text-[40px] lg:text-[calc(var(--u)*2.6)]"
-          style={pct(box)}
-        >
-          💭 ?
-        </span>
-      )}
-    </>
-  );
-}
 
 type ComicFixGameProps = {
   lawNumber: number;
@@ -127,7 +56,7 @@ type ComicFixGameProps = {
 export function ComicFixGame({ lawNumber, title, instruction, comic, text, onText, solved, onSolve, onBack, onForward }: ComicFixGameProps) {
   const [hint, setHint] = useState<string | null>(null);
   const [shaking, setShaking] = useState(false);
-  const thoughtRef = useRef<HTMLDivElement>(null);
+  const bubbleRef = useRef<HTMLDivElement>(null);
 
   const check = () => {
     if (solved) return;
@@ -140,7 +69,7 @@ export function ComicFixGame({ lawNumber, title, instruction, comic, text, onTex
     }
     setHint(null);
     playSuccess();
-    const r = thoughtRef.current?.getBoundingClientRect();
+    const r = bubbleRef.current?.getBoundingClientRect();
     if (r) burstConfetti({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
     onSolve();
   };
@@ -203,9 +132,15 @@ export function ComicFixGame({ lawNumber, title, instruction, comic, text, onTex
           className="relative order-3 aspect-video w-full overflow-hidden rounded-[28px] motion-safe:animate-fade-in-scale md:rounded-[40px] lg:rounded-[calc(var(--u)*2.6)]"
         >
           <img src={comic.image.src} alt={comic.image.alt} draggable={false} className="absolute inset-0 size-full object-cover" />
-          <SpeechBubble box={comic.speechBox} tail={comic.speechTail} text={comic.speech} />
-          <div ref={thoughtRef} className="pointer-events-none absolute" style={pct(comic.thoughtBox)} />
-          <ThoughtBubble box={comic.thoughtBox} text={text.trim()} solved={solved} />
+          <div ref={bubbleRef} className="pointer-events-none absolute" style={pct(comic.speechBox)} />
+          {/* The odd sentence, until the player starts writing: then the player's sentence in its place */}
+          <FitText
+            key={text.trim() ? "mine" : "odd"}
+            text={text.trim() || comic.speech}
+            max={0.3}
+            style={pct(comic.speechBox)}
+            className={cn("motion-safe:animate-fade-in-scale", solved && "[&_p]:text-primary")}
+          />
         </div>
         {/* On phones the panel is small, so the odd sentence is also written out under it, big enough to read */}
         <p key={`speech-${comic.id}`} dir="rtl" className="order-4 -mb-3 rounded-[16px] border-2 border-[#24323d] bg-white px-4 py-2 text-right text-[17px] font-bold leading-snug motion-safe:animate-fade-up md:hidden">
@@ -221,11 +156,11 @@ export function ComicFixGame({ lawNumber, title, instruction, comic, text, onTex
           )}
         >
           <textarea
-            aria-label="מה היה צריך לקרות כאן?"
+            aria-label="מה הוא היה צריך להגיד?"
             dir="rtl"
             value={text}
             maxLength={90}
-            placeholder="כתבו כאן מה היה צריך לקרות..."
+            placeholder="כתבו כאן מה הוא היה צריך להגיד..."
             onChange={(e) => {
               onText(e.target.value);
               if (hint) setHint(null);
