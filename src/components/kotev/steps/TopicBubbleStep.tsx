@@ -44,13 +44,13 @@ export type WriteRound = {
   topic: string;
   /** Replaces the step's instruction on this round. */
   instruction: ReactNode;
-  /** Shown once the player has joined with a sentence; can suggest one more idea. */
+  /** Shown once the player has joined with a sentence; short, to fit one line on desktop. */
   praise: string;
 };
 
 /** Fewest words the boy's sentence needs before it counts. */
 const MIN_WORDS = 2;
-const WRITE_HINT = "כתבו משפט שלם שקשור למה שהחברים מדברים עליו.";
+const WRITE_HINT = "כתבו משפט שקשור לשיחה שלהם.";
 
 /**
  * Text that shrinks until it fits its box (the speech bubbles are small, and a typed sentence can be long).
@@ -312,7 +312,7 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, wideScen
         </div>
         {/* As in law 2's pyramid: from the second round a round "previous" arrow (on the last round a round "play again" icon), then "next question"
             (the last round has the wide "next step" button instead). Neither waits for an answer. */}
-        <div className="order-5 flex items-center gap-3 self-stretch md:gap-[14px] lg:mt-auto lg:gap-[calc(var(--u)*0.729)]">
+        <div className="order-5 flex items-center gap-3 self-stretch md:gap-[14px] lg:mt-auto lg:gap-[calc(var(--u)*0.729)] lg:pt-[calc(var(--u)*1.25)]">
           {last ? (
             <ReplayIconButton onClick={() => goRound(0)} />
           ) : (
@@ -339,7 +339,7 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, wideScen
         <div
           className={cn(
             "contents lg:flex lg:h-[calc(var(--u)*34)] lg:items-stretch lg:gap-[calc(var(--u)*1.98)]",
-            currentWrite && "lg:relative lg:h-auto lg:flex-col lg:items-start",
+            currentWrite && "lg:relative lg:h-auto lg:w-full lg:max-w-[calc(var(--u)*55.7)] lg:flex-col lg:items-start",
           )}
         >
           {/* Writing rounds: the box where the player writes the boy's sentence, in place of the picture cards */}
@@ -423,7 +423,7 @@ export function TopicBubbleStep({ lawNumber, title, instruction, scene, wideScen
             ref={sceneRef}
             className={cn(
               "relative order-3 aspect-[682/545] w-full overflow-hidden rounded-[32px] motion-safe:animate-fade-in-scale md:rounded-[48px] lg:order-none lg:h-full lg:w-auto lg:shrink-0 lg:rounded-[calc(var(--u)*3.125)]",
-              currentWrite && wideScene && "lg:order-2 lg:aspect-[557/340] lg:h-[calc(var(--u)*34)]",
+              currentWrite && wideScene && "lg:order-2 lg:aspect-[557/340] lg:h-auto lg:w-full",
               currentWrite && !wideScene && "lg:order-2 lg:h-[calc(var(--u)*29)]",
               over && "ring-4 ring-brand-sun",
             )}
