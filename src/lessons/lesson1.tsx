@@ -83,7 +83,7 @@ export const lesson1: LessonContent = {
     },
     {
       kind: "comic",
-      question: "תסתכלו על הקומיקס ותחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
+      question: "הסתכלו על הקומיקס והחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
       image: "./assets/comic-recess.webp",
       wide: { image: "./assets/comic-recess-wide.webp", bubble: { left: 13.6, top: 9.0, width: 26.3, height: 18.8 } },
       alt: "שני ילדים בחצר בית הספר, אחד מחזיק כדור והשני שואל אותו שאלה",
@@ -94,7 +94,7 @@ export const lesson1: LessonContent = {
     },
     {
       kind: "comic",
-      question: "תסתכלו על הקומיקס ותחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
+      question: "הסתכלו על הקומיקס והחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
       image: "./assets/comic-classroom.webp",
       wide: { image: "./assets/comic-classroom-wide.webp", bubble: { left: 14.2, top: 6.6, width: 28.4, height: 18.4 } },
       alt: "שני ילדים בכיתה, אחד שואל והשני נראה לא בנוח",
@@ -105,7 +105,7 @@ export const lesson1: LessonContent = {
     },
     {
       kind: "comic",
-      question: "תסתכלו על הקומיקס ותחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
+      question: "הסתכלו על הקומיקס והחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
       image: "./assets/comic-library.webp",
       wide: { image: "./assets/comic-library-wide.webp", bubble: { left: 11.7, top: 7.1, width: 28.7, height: 20.0 } },
       alt: "שני ילדים בספרייה, אחד קורא ספר והשני מתעניין",
@@ -116,7 +116,7 @@ export const lesson1: LessonContent = {
     },
     {
       kind: "comic",
-      question: "תסתכלו על הקומיקס ותחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
+      question: "הסתכלו על הקומיקס והחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
       image: "./assets/comic-shoes.webp",
       wide: { image: "./assets/comic-shoes-wide.webp", bubble: { left: 11.1, top: 6.9, width: 27.4, height: 19.2 } },
       alt: "ילד שואל חבר על הנעליים החדשות שלו",
@@ -127,7 +127,7 @@ export const lesson1: LessonContent = {
     },
     {
       kind: "comic",
-      question: "תסתכלו על הקומיקס ותחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
+      question: "הסתכלו על הקומיקס והחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
       image: "./assets/comic-note.webp",
       wide: { image: "./assets/comic-note-wide.webp", bubble: { left: 12.2, top: 6.4, width: 27.0, height: 18.8 } },
       alt: "ילד שואל חבר שמחזיק מכתב מהמורה",
