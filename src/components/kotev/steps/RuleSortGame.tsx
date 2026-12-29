@@ -14,7 +14,7 @@ import { LawTitle, NextStepButton, softCard, softShadow } from "./StepParts";
  * the tray and opens a popup with that sentence's hint. When every sentence is in place: confetti
  * and a success sound. Desktop: title, text and sentences on the right; the boxes, with the buttons under them, on the left.
  * Sizes: px on mobile/tablet; on desktop multiples of --u (u = px / 19.2 from the 1920px frame).
- * Mobile stacks: title → instruction → sentences → boxes → buttons.
+ * Mobile stacks: title → instruction → boxes → sentences → buttons.
  */
 
 export type SortBin = { id: string; label: string };
@@ -172,7 +172,7 @@ export function RuleSortGame({ lawNumber, title, round, onBack, step, totalSteps
         {/* The sentences still waiting to be sorted */}
         <div
           className={cn(
-            "relative order-3 grid grid-cols-1 gap-3 motion-safe:animate-fade-up min-[480px]:grid-cols-2 md:gap-4 lg:mt-[calc(var(--u)*1.8)] lg:gap-[calc(var(--u)*0.94)]",
+            "relative order-4 grid grid-cols-1 gap-3 motion-safe:animate-fade-up min-[480px]:grid-cols-2 md:gap-4 lg:mt-[calc(var(--u)*1.8)] lg:gap-[calc(var(--u)*0.94)]",
             drag && "z-40",
           )}
         >
@@ -251,7 +251,7 @@ export function RuleSortGame({ lawNumber, title, round, onBack, step, totalSteps
       <div className="contents lg:order-2 lg:flex lg:w-[calc(var(--u)*40)] lg:shrink-0 lg:flex-col lg:self-end">
       <div
         ref={boxesRef}
-        className="order-4 grid grid-cols-2 gap-3 motion-safe:animate-fade-in-scale motion-safe:[animation-delay:80ms] md:gap-5 lg:h-[calc(var(--u)*28)] lg:gap-[calc(var(--u)*1.25)]"
+        className="order-3 grid grid-cols-2 gap-3 motion-safe:animate-fade-in-scale motion-safe:[animation-delay:80ms] md:gap-5 lg:h-[calc(var(--u)*28)] lg:gap-[calc(var(--u)*1.25)]"
       >
         {round.bins.map((b, i) => {
           const tone = BIN_TONES[i];
@@ -263,7 +263,7 @@ export function RuleSortGame({ lawNumber, title, round, onBack, step, totalSteps
                 binRefs.current[b.id] = el;
               }}
               className={cn(
-                "relative flex min-h-[180px] flex-col rounded-[20px] border-2 border-dashed p-3 transition-[box-shadow,transform] duration-200 md:min-h-[280px] md:rounded-[28px] md:p-5 lg:min-h-0 lg:rounded-[calc(var(--u)*1.88)] lg:border-[calc(var(--u)*0.16)] lg:p-[calc(var(--u)*1.25)]",
+                "relative flex min-h-[160px] flex-col rounded-[20px] border-2 border-dashed p-3 transition-[box-shadow,transform] duration-200 md:min-h-[280px] md:rounded-[28px] md:p-5 lg:min-h-0 lg:rounded-[calc(var(--u)*1.88)] lg:border-[calc(var(--u)*0.16)] lg:p-[calc(var(--u)*1.25)]",
                 tone.box,
                 (hover === b.id || selected) && cn("ring-4", tone.ring),
                 hover === b.id && "scale-[1.02]",
