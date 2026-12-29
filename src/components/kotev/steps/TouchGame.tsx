@@ -133,7 +133,7 @@ export function TouchGame({ round, solved, onHint, onSolve }: TouchGameProps) {
           )}
         >
           <div className="flex flex-col gap-2.5 lg:gap-[calc(var(--u)*0.6)]">
-            <p className="text-[16px] font-bold md:text-[19px] lg:text-[calc(var(--u)*1.15)]"><span className="ml-2 inline-flex size-6 items-center justify-center rounded-full bg-primary align-middle text-[14px] text-primary-foreground lg:ml-[calc(var(--u)*0.5)] lg:size-[calc(var(--u)*1.4)] lg:text-[calc(var(--u)*0.8)]">1</span>המגע הזה הוא:</p>
+            <p className="text-[16px] font-bold md:text-[19px] lg:text-[calc(var(--u)*1.15)]">המגע הזה הוא:</p>
             <div className="grid grid-cols-2 gap-2.5 lg:gap-[calc(var(--u)*0.6)]">
               {[true, false].map((value) => {
                 const chosen = pleasantRight && pleasant === value;
@@ -159,7 +159,7 @@ export function TouchGame({ round, solved, onHint, onSolve }: TouchGameProps) {
           </div>
 
           <div className={cn("flex flex-1 flex-col gap-2.5 transition-opacity duration-300 lg:gap-[calc(var(--u)*0.55)]", !pleasantRight && "pointer-events-none opacity-35")} aria-disabled={!pleasantRight}>
-            <p className="text-[16px] font-bold md:text-[19px] lg:text-[calc(var(--u)*1.15)]"><span className="ml-2 inline-flex size-6 items-center justify-center rounded-full bg-primary align-middle text-[14px] text-primary-foreground lg:ml-[calc(var(--u)*0.5)] lg:size-[calc(var(--u)*1.4)] lg:text-[calc(var(--u)*0.8)]">2</span>עם מי זה מתאים? סמן ליד כל אחד</p>
+            <p className="text-[16px] font-bold md:text-[19px] lg:text-[calc(var(--u)*1.15)]">עם מי זה מתאים? סמן ליד כל אחד</p>
             <ul className="flex flex-1 flex-col justify-between gap-2 lg:gap-[calc(var(--u)*0.45)]">
               {round.people.map((p, i) => {
                 const m = marks[i];
