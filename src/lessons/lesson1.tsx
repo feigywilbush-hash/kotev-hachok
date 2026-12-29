@@ -40,12 +40,13 @@ export const lesson1: LessonContent = {
         title: "אין כניסה: שלושה מצבים בלי מילים",
         src: "./assets/no-entry-silent.mp4",
         poster: "./assets/no-entry-silent-poster.jpg",
-        // Only while the boy crosses the line: opens the principal's door and walks in · holds the friend's things ·
-        // taps and nags. The principal's and the friend's reactions don't count.
+        // While the boy crosses the line, from his first move (hand already on the handle at 0 s) until
+        // ~1.5 s after, so a child who reacts a little late still counts. The principal's and the
+        // friend's reactions in between don't count.
         noEntryMoments: [
-          { start: 2.8, end: 7.6 },
-          { start: 12.5, end: 16.4 },
-          { start: 21.0, end: 28.9 },
+          { start: 0.3, end: 9.0 },
+          { start: 12.2, end: 17.8 },
+          { start: 20.6, end: 29.6 },
         ],
       },
     ],

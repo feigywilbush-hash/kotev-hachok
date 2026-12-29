@@ -51,7 +51,7 @@ export function NoEntryVideo({
 
   useEffect(() => {
     if (!resting) return;
-    const t = window.setTimeout(() => setResting(false), 2500);
+    const t = window.setTimeout(() => setResting(false), 1500);
     return () => window.clearTimeout(t);
   }, [resting]);
 
@@ -111,7 +111,7 @@ export function NoEntryVideo({
               onClick={press}
               aria-disabled={resting || undefined}
               aria-label={`אין כניסה! לחצו כשמישהו לא שומר על הפרטיות. תפסת ${count} מתוך ${moments.length}`}
-              className="group absolute left-2 top-2 z-10 flex size-14 items-center justify-center rounded-full bg-card p-1 shadow-lg transition-[opacity,filter] duration-300 active:scale-90 md:left-3 md:top-3 md:size-24 lg:left-[calc(var(--u)*0.833)] lg:top-[calc(var(--u)*0.833)] lg:size-[calc(var(--u)*6)] motion-safe:animate-breathe aria-disabled:animate-none aria-disabled:opacity-50 aria-disabled:grayscale"
+              className="group absolute left-4 top-5 z-10 flex size-14 items-center justify-center rounded-full bg-card p-1 shadow-lg transition-[opacity,filter] duration-300 active:scale-90 md:left-7 md:top-9 md:size-24 lg:left-[calc(var(--u)*1.875)] lg:top-[calc(var(--u)*2.5)] lg:size-[calc(var(--u)*6)] motion-safe:animate-breathe aria-disabled:animate-none aria-disabled:opacity-50 aria-disabled:grayscale"
             >
               {!resting && (
                 <span
