@@ -3,7 +3,7 @@ import type { LessonContent } from "./types";
 /** Law 4: for now a copy of law 2, to be adjusted. */
 export const lesson4: LessonContent = {
   number: 4,
-  title: "שמירת מרחב",
+  title: "מרחב אישי",
   cardImage: { src: "./assets/lesson-4.webp", alt: "ילד עם תיק על הגב עומד ליד הכביש ופורש את ידיו לצדדים מתחת לחץ אדום כפול" },
   intro: {
     image: { src: "./assets/intro-lesson-4.webp", alt: "ילד עם תיק על הגב עומד על הכביש ופורש את ידיו לצדדים, ומעליו חץ אדום כפול שמראה את המרחב סביבו" },

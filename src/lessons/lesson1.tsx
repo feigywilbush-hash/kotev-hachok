@@ -3,7 +3,7 @@ import type { LessonContent } from "./types";
 /** Law 1: no entry. */
 export const lesson1: LessonContent = {
   number: 1,
-  title: "אין כניסה!",
+  title: "שמירת פרטיות",
   cardImage: { src: "./assets/lesson-1.webp", alt: "ילד עם תיק על הגב מביט בשלט אין כניסה" },
   intro: {
     image: { src: "./assets/intro-no-entry.webp", phoneSrc: "./assets/intro-no-entry-phone.webp", alt: "ילד עומד ליד שלט אין כניסה ומביט בו" },
