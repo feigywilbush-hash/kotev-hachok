@@ -3,7 +3,7 @@ import type { LessonContent } from "./types";
 /** Law 2: for now a copy of law 1, to be adjusted. */
 export const lesson2: LessonContent = {
   number: 2,
-  title: "היררכיות",
+  title: "קבלת סמכות",
   cardImage: { src: "./assets/lesson-2.webp", alt: "שוטר מסביר משהו לילד עם תיק על הגב ליד הכביש" },
   intro: {
     image: { src: "./assets/intro-lesson-2.webp", alt: "שוטר מסביר משהו לילד שמקשיב לו ליד הכביש" },

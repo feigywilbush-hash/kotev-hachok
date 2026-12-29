@@ -34,62 +34,54 @@ const LESSON_COUNT = 20;
 const BUILT_LESSONS: LessonContent[] = [lesson1, lesson2, lesson3, lesson4];
 
 /** Laws that have a name and a picture but aren't built yet: their card shows them and doesn't open. */
-const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title" | "image">> = {
+const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title"> & Partial<Pick<Lesson, "image">>> = {
   5: {
     title: "ניהול שיחה",
     image: { src: "./assets/lesson-5.webp", alt: "שני ילדים עם כובעים יושבים על ספסל בפארק, אחד מדבר והשני מקשיב ומחכה לתורו" },
   },
   6: {
-    title: "קבלת ביקורת",
-    image: { src: "./assets/lesson-6.webp", alt: "ילד בכיתה מקשיב ברוגע להערה של המורה על הציור שלו" },
-  },
-  7: {
     title: "בקשת סליחה",
     image: { src: "./assets/lesson-7.webp", alt: "ילד מבקש סליחה מחבר שלו על הגלידה שנפלה, והחבר מושיט לו יד ומחייך" },
   },
+  7: {
+    title: "התחשבות באחר",
+  },
   8: {
-    title: "בדיחות בכביש",
-    image: { src: "./assets/lesson-8.webp", alt: "שלושה ילדים עם כובעים יושבים בתחנת אוטובוס וצוחקים מבדיחה, רחוק משפת הכביש" },
+    title: "התמודדות עם הפסד",
   },
   9: {
-    title: "קשר עין",
-    image: { src: "./assets/lesson-9.webp", alt: "ילד מדבר עם אבא שלו בסלון, ושניהם מסתכלים זה לזה בעיניים" },
+    title: "עירנות לרגשות",
   },
   10: {
-    title: "נקיון אישי",
-    image: { src: "./assets/lesson-10.webp", alt: "ילד שוטף ידיים עם סבון בברזייה ברחוב, וחבר שלו מחכה לו עם מגבת" },
+    title: "נימוסי שולחן",
   },
   11: {
-    title: "עצור",
-    image: { src: "./assets/lesson-11.webp", alt: "ילד ואחיו הגדול עוצרים ליד תמרור עצור ומחכים לפני שחוצים את הכביש" },
+    title: "שמירת נקיון",
+    image: { src: "./assets/lesson-10.webp", alt: "ילד שוטף ידיים עם סבון בברזייה ברחוב, וחבר שלו מחכה לו עם מגבת" },
   },
   12: {
-    title: "הבט סביב",
-    image: { src: "./assets/lesson-12.webp", alt: "ילד ואבא שלו עוצרים בחניון ליד הסופר ומסתכלים לשני הצדדים לפני שהם עוברים" },
-  },
-  13: {
-    title: "מהירות מותרת",
-    image: { src: "./assets/lesson-13.webp", alt: "ילד עם קסדה רוכב לאט על אופניים בשביל ליד הנהר, ושוטר על אופניים מעודד אותו" },
-  },
-  14: {
-    title: "זכות קדימה",
-    image: { src: "./assets/lesson-14.webp", alt: "ילד מחזיק את הדלת של המכולת ונותן לסבא עם מקל לעבור ראשון" },
-  },
-  15: {
-    title: "עצמת קול",
+    title: "עוצמת קול",
     image: { src: "./assets/lesson-15.webp", alt: "שני ילדים באוטובוס מדברים בלחש כדי לא להפריע לנוסעים" },
   },
-  16: {
+  13: {
+    title: "למה מתכוונים?",
+  },
+  14: {
+    title: "הבנת הומור",
+  },
+  15: {
     title: "אמירת תודה",
     image: { src: "./assets/lesson-16.webp", alt: "ילד מקבל מאבא שלו כריך במטבח ואומר לו תודה בחיוך" },
   },
+  16: {
+    title: "יוזמה",
+  },
   17: {
-    title: "אהיה חכם",
-    image: { src: "./assets/lesson-17.webp", alt: "כדור התגלגל לכביש, וילד עוצר על המדרכה וחושב, ואבא שלו בא לעזור" },
+    title: "פתרון בעיות",
   },
   18: {
-    title: "סע רגוע!",
-    image: { src: "./assets/lesson-18.webp", alt: "שני ילדים עם כובעים יושבים רגועים וחגורים במושב האחורי של המכונית" },
+    title: "מתן זכות קדימה",
+    image: { src: "./assets/lesson-14.webp", alt: "ילד מחזיק את הדלת של המכולת ונותן לסבא עם מקל לעבור ראשון" },
   },
   19: {
     title: "בזמן הארוחה",
