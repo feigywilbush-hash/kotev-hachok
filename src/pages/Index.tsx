@@ -54,6 +54,7 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title"> & Partial<Pick<Less
   },
   10: {
     title: "נימוסי שולחן",
+    image: { src: "./assets/lesson-19.webp", alt: "שני ילדים יושבים יפה ליד שולחן האוכל בבית ואוכלים במזלג, וסבא מחייך אליהם" },
   },
   11: {
     title: "שמירת נקיון",
@@ -84,12 +85,10 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title"> & Partial<Pick<Less
     image: { src: "./assets/lesson-14.webp", alt: "ילד מחזיק את הדלת של המכולת ונותן לסבא עם מקל לעבור ראשון" },
   },
   19: {
-    title: "בזמן הארוחה",
-    image: { src: "./assets/lesson-19.webp", alt: "שני ילדים יושבים יפה ליד שולחן האוכל בבית ואוכלים במזלג, וסבא מחייך אליהם" },
+    title: "גמישות",
   },
   20: {
-    title: "זיהוי קשב",
-    image: { src: "./assets/lesson-20.webp", alt: "שני ילדים עם כובעים יושבים על הטיילת ליד הים, ואחד שם לב שהחבר שלו מפהק ומסתכל על עפיפון" },
+    title: "נתינה ופרגון",
   },
 };
 
