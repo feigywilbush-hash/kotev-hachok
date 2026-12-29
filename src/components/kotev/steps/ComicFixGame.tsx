@@ -10,8 +10,8 @@ import { FitText } from "./TopicBubbleStep";
 /*
  * Comic questions of the hierarchy law's "משחק ותרגול" step, between the pyramid rounds and the sort
  * question. Each one is a funny comic panel where someone acts above his place in the pyramid (a student
- * sends the teacher to the principal, a passenger picks the bus's route...). His speech bubble (drawn in the
- * picture) shows the odd sentence; the player writes in the field under the panel what should be said
+ * sends the teacher to the principal, a passenger picks the bus's route...). His speech bubble (a vector shape
+ * over the picture) shows the odd sentence; the player writes in the field under the panel what should be said
  * instead, and each letter shows at once in the bubble in its place; Enter, leaving the
  * field or a short pause in typing checks there is a real sentence, then the praise, an example answer and
  * confetti. Desktop: title, text and buttons on the right, the panel on the left, as in law 3's writing rounds.
@@ -20,15 +20,35 @@ import { FitText } from "./TopicBubbleStep";
  */
 
 type Box = { left: number; top: number; width: number; height: number };
+type Bubble = { cx: number; cy: number; rx: number; ry: number; tipX: number; tipY: number };
+
+const PW = 1344;
+const PH = 768;
+
+/** One closed outline: the oval, opened where the tail leaves it, and the tail to its tip; so the stroke is even all round. */
+function bubblePath({ cx, cy, rx, ry, tipX, tipY }: Bubble) {
+  const a = Math.atan2((tipY - cy) / ry, (tipX - cx) / rx);
+  const spread = 0.2;
+  const at = (t: number) => `${(cx + rx * Math.cos(t)).toFixed(1)} ${(cy + ry * Math.sin(t)).toFixed(1)}`;
+  return `M ${at(a + spread)} A ${rx} ${ry} 0 1 1 ${at(a - spread)} L ${tipX} ${tipY} Z`;
+}
+
+/** Where the text sits: a box inside the oval, in % of the panel. */
+const textBox = ({ cx, cy, rx, ry }: Bubble): Box => ({
+  left: ((cx - rx * 0.7) / PW) * 100,
+  top: ((cy - ry * 0.58) / PH) * 100,
+  width: ((rx * 1.4) / PW) * 100,
+  height: ((ry * 1.16) / PH) * 100,
+});
 
 export type ComicRound = {
   id: string;
-  /** The 16:9 panel, with an empty speech bubble drawn from the speaker's mouth. */
+  /** The 16:9 panel (1344×768). Any bubble drawn in it is covered by the vector bubble below. */
   image: { src: string; alt: string };
   /** The odd sentence, written in the bubble until the player writes a better one. */
   speech: string;
-  /** The text box inside the drawn bubble's oval, in % of the panel's width and height. */
-  speechBox: Box;
+  /** The speech bubble, in the picture's 1344×768 pixels: its oval and the tip of its tail, at the speaker's mouth. */
+  bubble: Bubble;
   /** One sensible answer, shown after the player writes theirs. */
   example: string;
   praise: string;
@@ -132,13 +152,16 @@ export function ComicFixGame({ lawNumber, title, instruction, comic, text, onTex
           className="relative order-3 aspect-video w-full overflow-hidden rounded-[28px] motion-safe:animate-fade-in-scale md:rounded-[40px] lg:rounded-[calc(var(--u)*2.6)]"
         >
           <img src={comic.image.src} alt={comic.image.alt} draggable={false} className="absolute inset-0 size-full object-cover" />
-          <div ref={bubbleRef} className="pointer-events-none absolute" style={pct(comic.speechBox)} />
+          <svg viewBox={`0 0 ${PW} ${PH}`} className="pointer-events-none absolute inset-0 size-full" aria-hidden="true">
+            <path d={bubblePath(comic.bubble)} fill="#fff" stroke="#3a2c2c" strokeWidth={3.6} strokeLinejoin="miter" strokeMiterlimit={12} />
+          </svg>
+          <div ref={bubbleRef} className="pointer-events-none absolute" style={pct(textBox(comic.bubble))} />
           {/* The odd sentence, until the player starts writing: then the player's sentence in its place */}
           <FitText
             key={text.trim() ? "mine" : "odd"}
             text={text.trim() || comic.speech}
             max={0.3}
-            style={pct(comic.speechBox)}
+            style={pct(textBox(comic.bubble))}
             className={cn("motion-safe:animate-fade-in-scale", solved && "[&_p]:text-primary")}
           />
         </div>
