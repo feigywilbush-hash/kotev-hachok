@@ -121,7 +121,7 @@ export function StageStep({
               {feedback}
             </p>
           )}
-          <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} label={nextLabel} className="order-5 lg:mt-auto" />
+          <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} label={nextLabel} inStep={!!nextLabel} className="order-5 lg:mt-auto" />
         </div>
         {/* The video keeps 16:9 and fills the rest of the row, never taller than the step allows. */}
         <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:justify-end">
@@ -178,7 +178,7 @@ export function StageStep({
             </button>
           )}
         </div>
-        <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} label={nextLabel} className="order-4 lg:mt-[calc(var(--u)*1.042)]" />
+        <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} label={nextLabel} inStep={!!nextLabel} className="order-4 lg:mt-[calc(var(--u)*1.042)]" />
       </div>
     </div>
   );

@@ -35,6 +35,7 @@ export function NextStepButton({
   disabled,
   className,
   label = "התקדם לשלב הבא",
+  inStep = false,
 }: {
   step?: number;
   totalSteps?: number;
@@ -43,20 +44,25 @@ export function NextStepButton({
   className?: string;
   /** Button text; e.g. "לסרטון הבא" while a step still has another video to show. */
   label?: string;
+  /** Moves to another part inside the same step (e.g. "לסרטון הבא"): green like the quiz's next button, and no step celebration. */
+  inStep?: boolean;
 }) {
   return (
     <button
       type="button"
       onClick={(e) => {
         // A little celebration on every move to the next step: confetti from the button and a success tune.
-        const r = e.currentTarget.getBoundingClientRect();
-        burstConfetti({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
-        playWin();
+        if (!inStep) {
+          const r = e.currentTarget.getBoundingClientRect();
+          burstConfetti({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+          playWin();
+        }
         onNext?.();
       }}
       disabled={disabled}
       className={cn(
-        "group flex w-full items-center justify-between rounded-full bg-brand-sun p-3 text-right transition-[filter,transform] duration-200 hover:brightness-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:brightness-100 disabled:active:scale-100 motion-safe:animate-fade-up motion-safe:[animation-delay:240ms] md:p-4 lg:p-[calc(var(--u)*0.833)]",
+        "group flex w-full items-center justify-between rounded-full p-3 text-right transition-[filter,transform] duration-200 hover:brightness-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:brightness-100 disabled:active:scale-100 motion-safe:animate-fade-up motion-safe:[animation-delay:240ms] md:p-4 lg:p-[calc(var(--u)*0.833)]",
+        inStep ? "bg-lime" : "bg-brand-sun",
         className,
       )}
     >
