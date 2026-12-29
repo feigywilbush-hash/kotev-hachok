@@ -125,6 +125,11 @@ export function SpaceChoiceStep({ lawNumber, title, instruction, rounds, desk, t
           <p className="text-[17px] leading-normal motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] md:text-[20px] lg:text-[calc(var(--u)*1.042)]">
             {touchRound ? touchRound.instruction : isDesk ? desk.instruction : instruction}
           </p>
+          {touchRound && (
+            <p className="text-[17px] font-bold leading-normal motion-safe:animate-fade-up motion-safe:[animation-delay:160ms] md:text-[20px] lg:text-[calc(var(--u)*1.042)]">
+              <span className="text-primary">חשוב!</span> גם אם נעים לי, אני צריך לבדוק שנעים לאחר <span aria-hidden="true">❤️</span>
+            </p>
+          )}
           <p
             role="status"
             key={`${round}-${solved}-${hint}`}
