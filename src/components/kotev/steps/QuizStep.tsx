@@ -435,13 +435,9 @@ function ComicAnswers({
               !solved && !isWrong && "hover:-translate-y-0.5 hover:shadow-[0_6px_16px_hsl(var(--mist)/0.45)]",
               isWrong && "opacity-55 motion-safe:animate-shake",
               solved && !isRight && "opacity-55",
-              isRight && "shadow-[0_0_0_2px_hsl(var(--primary)/0.45)]",
+              isRight && "!shadow-[0_0_0_3px_hsl(var(--primary))]",
             )}
           >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-answer lg:size-[calc(var(--u)*1.875)]">
-              {isRight && <Check aria-hidden="true" strokeWidth={3} className="size-4 text-primary lg:size-[calc(var(--u)*1.042)]" />}
-              {isWrong && <X aria-hidden="true" strokeWidth={3} className="size-4 text-alert lg:size-[calc(var(--u)*1.042)]" />}
-            </span>
             <span aria-hidden="true">{o.icon}</span>
             <span>{o.label}</span>
           </button>
