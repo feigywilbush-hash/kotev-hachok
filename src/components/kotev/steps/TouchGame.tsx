@@ -14,7 +14,8 @@ import { softCard, softShadow } from "./StepParts";
  * someone it does not fit opens a red "מוגנות" (child-safety) warning; marking "does not fit" on someone
  * it fits shows a gentle hint. When every person is marked right: confetti and success.
  * Under the question a box reminds: even when it is pleasant for me, I check that it is pleasant for the other.
- * Desktop: the panel is on the right of the picture; mobile: under it.
+ * Desktop: the panel is on the right of the picture, and the two together are exactly as wide as the
+ * reminder box under them (53u, u = 1vw); mobile: the panel under the picture.
  * Sizes: px on mobile/tablet; on desktop multiples of --u (u = px / 19.2 from the 1920px frame).
  */
 
@@ -113,10 +114,10 @@ export function TouchGame({ round, solved, onHint, onSolve }: TouchGameProps) {
   };
 
   return (
-    <div className="flex flex-col gap-4 md:gap-6 lg:gap-[calc(var(--u)*1.1)]">
+    <div className="flex flex-col gap-4 md:gap-6 lg:w-[calc(var(--u)*53)] lg:gap-[calc(var(--u)*1.1)]">
       <div className="flex flex-col gap-4 md:gap-6 lg:flex-row-reverse lg:items-stretch lg:gap-[calc(var(--u)*1.2)]">
         {/* The touch's picture */}
-        <div className="relative aspect-square w-full overflow-hidden rounded-[28px] motion-safe:animate-fade-in-scale md:rounded-[40px] lg:h-[calc(var(--u)*31)] lg:w-auto lg:rounded-[calc(var(--u)*2.7)]">
+        <div className="relative aspect-square w-full overflow-hidden rounded-[28px] motion-safe:animate-fade-in-scale md:rounded-[40px] lg:h-[calc(var(--u)*26)] lg:w-auto lg:shrink-0 lg:rounded-[calc(var(--u)*2.7)]">
           <img src={round.image.src} alt={round.image.alt} draggable={false} className="absolute inset-0 size-full select-none object-cover" />
           <span className="absolute right-3 top-3 rounded-full bg-card/95 px-4 py-1.5 text-[17px] font-bold shadow-[0_4px_12px_hsl(var(--mist)/0.8)] md:right-5 md:top-5 md:text-[22px] lg:right-[calc(var(--u)*1.2)] lg:top-[calc(var(--u)*1.2)] lg:px-[calc(var(--u)*1.1)] lg:py-[calc(var(--u)*0.35)] lg:text-[calc(var(--u)*1.25)]">
             {round.name}
@@ -127,7 +128,7 @@ export function TouchGame({ round, solved, onHint, onSolve }: TouchGameProps) {
         <div
           ref={panelRef}
           className={cn(
-            "relative flex flex-col gap-4 rounded-[24px] bg-card p-4 text-right md:rounded-[32px] md:p-6 lg:w-[calc(var(--u)*30)] lg:gap-[calc(var(--u)*1.1)] lg:rounded-[calc(var(--u)*1.6)] lg:p-[calc(var(--u)*1.3)]",
+            "relative flex flex-col gap-4 rounded-[24px] bg-card p-4 text-right md:rounded-[32px] md:p-6 lg:min-w-0 lg:flex-1 lg:gap-[calc(var(--u)*1.1)] lg:rounded-[calc(var(--u)*1.6)] lg:p-[calc(var(--u)*1.3)]",
             softCard,
             softShadow,
           )}
