@@ -30,7 +30,7 @@ type NavItem = {
 };
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "דף הבית", href: "/", icon: HomeIcon },
+  { label: "דף הבית", href: "#home", icon: HomeIcon },
   { label: "שיעורים", href: "#lessons", icon: LessonsIcon },
   { label: "פורום לילדים", href: "#forum", icon: ForumIcon, fullSize: true },
   { label: "קבצים להדפסה", href: "/printables", icon: PrintIcon },
@@ -201,7 +201,7 @@ export function AppSidebar({ user, activeHref, onLogout, showTabs = true }: AppS
         <SidebarShape />
         <div className="relative flex h-full flex-col items-center">
           <div className="grow-[50]" />
-          <a href="/" aria-label="כותב החוק - דף הבית" className="shrink-0">
+          <a href="#home" aria-label="כותב החוק - דף הבית" className="shrink-0">
             <KotevLogo className="h-auto w-[calc(var(--rail)*0.37970)]" />
           </a>
           <div className="grow-[75]" />
@@ -212,7 +212,7 @@ export function AppSidebar({ user, activeHref, onLogout, showTabs = true }: AppS
 
       <header className="sticky top-0 z-40 hidden h-24 items-center justify-between bg-sidebar px-8 text-sidebar-foreground md:flex lg:hidden">
         {/* The logo mark on the right; the points and, at the far left, the menu button */}
-        <a href="/" aria-label="כותב החוק - דף הבית">
+        <a href="#home" aria-label="כותב החוק - דף הבית">
           <LogoMark className="h-[38px] w-auto md:h-[46px]" />
         </a>
         <div className="flex items-center gap-3 md:gap-4">
@@ -244,7 +244,7 @@ export function AppSidebar({ user, activeHref, onLogout, showTabs = true }: AppS
 
 /** The four main pages, in the phone tab bar. */
 const TAB_ITEMS: NavItem[] = [
-  { label: "בית", href: "./", icon: HomeIcon },
+  { label: "בית", href: "#home", icon: HomeIcon },
   { label: "שיעורים", href: "#lessons", icon: LessonsIcon },
   { label: "פורום", href: "#forum", icon: ForumIcon, fullSize: true },
   { label: "חשבון", href: "#account", icon: AccountIcon, fullSize: true },
