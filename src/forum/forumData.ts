@@ -69,7 +69,7 @@ function sampleThreads(now: number): Thread[] {
       topic: "join",
       title: "איך מצטרפים למשחק כדורגל באמצע ההפסקה?",
       text: "כל ההפסקה אני עומד ליד המגרש ורוצה לשחק, אבל אני מתבייש לשאול. מה אומרים?",
-      author: { name: "איתי", grade: "כיתה ב'" },
+      author: { name: "רפאל", grade: "כיתה ב'" },
       at: now - 1 * DAY,
       replies: [
         {
@@ -100,7 +100,7 @@ function sampleThreads(now: number): Thread[] {
       topic: "privacy",
       title: "אח שלי הקטן נכנס לחדר שלי בלי לדפוק",
       text: "הוא בן 4 ולוקח לי דברים מהשולחן. אני לא רוצה לצעוק עליו, אבל זה החדר שלי.",
-      author: { name: "עידו", grade: "כיתה ד'" },
+      author: { name: "ליבי", grade: "כיתה ד'" },
       at: now - 3 * DAY,
       replies: [
         {
@@ -113,7 +113,7 @@ function sampleThreads(now: number): Thread[] {
         {
           id: "r2",
           author: { name: "רועי", grade: "כיתה ג'" },
-          text: "תלמד אותו לדפוק בדלת כמו משחק. ככה הוא יתלהב לדפוק 😄",
+          text: "תלמדי אותו לדפוק בדלת כמו משחק. ככה הוא יתלהב לדפוק 😄",
           at: now - 2 * DAY + 3 * HOUR,
           helpful: 5,
         },
@@ -124,7 +124,7 @@ function sampleThreads(now: number): Thread[] {
       topic: "hierarchy",
       title: "למה צריך להקשיב למציל אם אבא כבר הרשה?",
       text: "אבא אמר שמותר לי לקפוץ למים, אבל המציל שרק לי ואמר שאסור. אז למי צריך להקשיב?",
-      author: { name: "עומר", grade: "כיתה ה'" },
+      author: { name: "ליאור", grade: "כיתה ה'" },
       at: now - 5 * DAY,
       replies: [
         {
@@ -141,7 +141,7 @@ function sampleThreads(now: number): Thread[] {
       topic: "friends",
       title: "איך מבקשים סליחה מחבר אחרי ריב?",
       text: "רבתי עם החבר הכי טוב שלי על משחק ועכשיו הוא לא מדבר איתי. אני רוצה להשלים אבל לא יודע איך להתחיל.",
-      author: { name: "אלון", grade: "כיתה ג'" },
+      author: { name: "איתי", grade: "כיתה ג'" },
       at: now - 35 * MIN,
       replies: [],
     },
