@@ -7,7 +7,9 @@ import { NoEntryDriveGame } from "@/components/kotev/games/NoEntryDriveGame";
 import { KotevLayout } from "@/components/kotev/KotevLayout";
 import { ForumBanner, ForumPage } from "@/components/kotev/pages/ForumPage";
 import { FORUM_HASH, isForumHash } from "@/forum/forumData";
+import { HomeBanner, HomePage, type HomeLesson } from "@/components/kotev/pages/HomePage";
 import { LessonsBanner, LessonsPage, type Lesson } from "@/components/kotev/pages/LessonsPage";
+import { loadEarned, loadProgress, saveEarned, saveVisit } from "@/lib/progress";
 import { HomePracticeStep } from "@/components/kotev/steps/HomePracticeStep";
 import { IntroStep } from "@/components/kotev/steps/IntroStep";
 import { NoEntryVideo } from "@/components/kotev/steps/NoEntryVideo";
@@ -110,6 +112,16 @@ const LESSONS: Lesson[] = Array.from({ length: LESSON_COUNT }, (_, i) => {
     : { number: i + 1, ...(UPCOMING_LESSONS[i + 1] ?? { title: "בקרוב..." }) };
 });
 
+/** The home page lists the same laws, with each built law's sheet to print. */
+const HOME_LESSONS: HomeLesson[] = LESSONS.map((l, i) => {
+  const built = BUILT_LESSONS[i];
+  return built ? { ...l, sheet: { href: built.home.downloadHref, name: built.home.downloadName } } : l;
+});
+
+const HOME_HASH = "#home";
+/** The site opens on the home page (no address, or #home). */
+const isHomePage = () => window.location.hash === "" || window.location.hash === "#" || window.location.hash === HOME_HASH;
+
 const LESSONS_HASH = "#lessons";
 const isLessonsPage = () => window.location.hash === LESSONS_HASH;
 const isForumPage = () => isForumHash(window.location.hash);
@@ -136,15 +148,18 @@ const Index = () => {
   const lesson = BUILT_LESSONS[place.lesson];
   const [showLessons, setShowLessons] = useState(isLessonsPage);
   const [showForum, setShowForum] = useState(isForumPage);
+  const [showHome, setShowHome] = useState(isHomePage);
 
-  // Snail points: start at 0, one for each step finished and each success inside a step.
+  // Snail points: one for each step finished and each success inside a step (and each day of the home challenge).
   // Each success counts once (keyed), so replaying the game or revisiting a step doesn't add more.
-  const [points, setPoints] = useState(0);
-  const earned = useRef(new Set<string>());
+  // The keys are kept in the browser, so the snails are still there next time.
+  const earned = useRef(new Set<string>(loadEarned()));
+  const [points, setPoints] = useState(() => earned.current.size);
   const earn = (key: string) => {
     if (earned.current.has(key)) return;
     earned.current.add(key);
-    setPoints((p) => p + 1);
+    saveEarned([...earned.current]);
+    setPoints(earned.current.size);
   };
 
   const goTo = (index: number) => {
@@ -158,12 +173,19 @@ const Index = () => {
     const onHash = () => {
       setShowLessons(isLessonsPage());
       setShowForum(isForumPage());
+      setShowHome(isHomePage());
       setPlace(placeFromHash());
       window.scrollTo({ top: 0 });
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
+
+  // Remember the step the child is on, for "ממשיכים מאיפה שעצרת" on the home page.
+  const inLesson = !showHome && !showLessons && !showForum;
+  useEffect(() => {
+    if (inLesson) saveVisit(lesson.number, step);
+  }, [inLesson, lesson.number, step]);
 
   // Points are keyed by law too, so finishing the same step in another law still counts.
   const earnHere = (key: string) => earn(`${lesson.number}-${key}`);
@@ -174,6 +196,21 @@ const Index = () => {
       goTo(step + 1);
     },
   };
+
+  if (showHome) {
+    return (
+      <KotevLayout user={{ name: "דניאל", points }} banner={<HomeBanner userName="דניאל" />} activeHref={HOME_HASH}>
+        <HomePage
+          points={points}
+          lessons={HOME_LESSONS}
+          steps={LESSON_STEPS}
+          progress={loadProgress()}
+          stepHref={stepHash}
+          onEarn={earn}
+        />
+      </KotevLayout>
+    );
+  }
 
   if (showForum) {
     return (
