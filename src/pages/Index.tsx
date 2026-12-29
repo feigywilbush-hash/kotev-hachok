@@ -38,7 +38,7 @@ const BUILT_LESSONS: LessonContent[] = [lesson1, lesson2, lesson3, lesson4];
 const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title"> & Partial<Pick<Lesson, "image">>> = {
   5: {
     title: "ניהול שיחה",
-    image: { src: "./assets/lesson-5d.webp", alt: "שני ילדים יושבים על ספסל בפארק, אחד מדבר והשני, עם כובע כחול-לבן וחולצה צהובה, מקשיב ומחכה לתורו" },
+    image: { src: "./assets/lesson-5e.webp", alt: "שני ילדים יושבים על ספסל בפארק, אחד מדבר והשני, עם כובע כחול-לבן וחולצה צהובה, מקשיב ומחכה לתורו" },
   },
   6: {
     title: "בקשת סליחה",
@@ -46,7 +46,7 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title"> & Partial<Pick<Less
   },
   7: {
     title: "התחשבות באחר",
-    image: { src: "./assets/lesson-7e.webp", alt: "ילד עם כובע כחול-לבן בונה בשקט מגדל קוביות ושם אצבע על הפה, כי אחיו התינוק ישן בעריסה, ואבא שלו מחייך מהדלת" },
+    image: { src: "./assets/lesson-7f.webp", alt: "ילד עם כובע כחול-לבן בונה בשקט מגדל קוביות ושם אצבע על הפה, כי אחיו התינוק ישן בעריסה, ואבא שלו מחייך מהדלת" },
   },
   8: {
     title: "התמודדות עם הפסד",
@@ -58,15 +58,15 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title"> & Partial<Pick<Less
   },
   10: {
     title: "נימוסי שולחן",
-    image: { src: "./assets/lesson-10e.webp", alt: "ילד עם כובע כחול-לבן וילדה עם שתי קוקיות יושבים ליד שולחן האוכל ואוכלים יפה במזלג" },
+    image: { src: "./assets/lesson-10f.webp", alt: "ילד עם כובע כחול-לבן וילדה עם שתי קוקיות יושבים ליד שולחן האוכל ואוכלים יפה במזלג" },
   },
   11: {
     title: "שמירת נקיון",
-    image: { src: "./assets/lesson-11d.webp", alt: "ילד עם כובע כחול-לבן וחולצה כתומה שוטף ידיים עם סבון בברזייה ברחוב, וחבר שלו מחכה עם מגבת" },
+    image: { src: "./assets/lesson-11e.webp", alt: "ילד עם כובע כחול-לבן וחולצה כתומה שוטף ידיים עם סבון בברזייה ברחוב, וחבר שלו מחכה עם מגבת" },
   },
   12: {
     title: "עוצמת קול",
-    image: { src: "./assets/lesson-12c.webp", alt: "שני ילדים באוטובוס, והילד עם הכובע הכחול-לבן לוחש לחבר שלו כדי לא להפריע לנוסעים" },
+    image: { src: "./assets/lesson-12e.webp", alt: "שני ילדים באוטובוס, והילד עם הכובע הכחול-לבן לוחש לחבר שלו כדי לא להפריע לנוסעים" },
   },
   13: {
     title: "למה מתכוונים?",
@@ -78,7 +78,7 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title"> & Partial<Pick<Less
   },
   15: {
     title: "אמירת תודה",
-    image: { src: "./assets/lesson-15e.webp", alt: "ילד עם כובע כחול-לבן מקבל מאבא שלו כריך במטבח ואומר לו תודה בחיוך" },
+    image: { src: "./assets/lesson-15f.webp", alt: "אמא מגישה לילד עם הכובע הכחול-לבן כריך במטבח, והוא אומר לה תודה בחיוך ויד על הלב" },
   },
   16: {
     title: "יוזמה",
