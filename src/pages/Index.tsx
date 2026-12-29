@@ -45,16 +45,19 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title"> & Partial<Pick<Less
   },
   7: {
     title: "התחשבות באחר",
+    image: { src: "./assets/lesson-7b.webp", alt: "ילד בונה בשקט מגדל קוביות ושם אצבע על הפה, כי אחיו התינוק ישן בעריסה, ואבא שלו מחייך אליו מהדלת" },
   },
   8: {
     title: "התמודדות עם הפסד",
+    image: { src: "./assets/lesson-8b.webp", alt: "שני ילדים בפארק לחוצים ידיים אחרי משחק קופסה, והילד שהפסיד מחייך ומברך את המנצח" },
   },
   9: {
     title: "עירנות לרגשות",
+    image: { src: "./assets/lesson-9b.webp", alt: "ילד יושב עצוב על מדרגות בית הספר, וחבר שלו שם לב, מתיישב לידו ומניח יד על הכתף" },
   },
   10: {
     title: "נימוסי שולחן",
-    image: { src: "./assets/lesson-19.webp", alt: "שני ילדים יושבים יפה ליד שולחן האוכל בבית ואוכלים במזלג, וסבא מחייך אליהם" },
+    image: { src: "./assets/lesson-10b.webp", alt: "ילד וילדה עם שתי קוקיות אוכלים יפה במזלג ליד שולחן האוכל, וסבא עם כובע שמש מחייך אליהם" },
   },
   11: {
     title: "שמירת נקיון",
@@ -66,9 +69,11 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title"> & Partial<Pick<Less
   },
   13: {
     title: "למה מתכוונים?",
+    image: { src: "./assets/lesson-13b.webp", alt: "מורה מסביר משהו בכיתה, ולילד מעל הראש בועת מחשבה שבה סימן שאלה הופך לנורה דולקת" },
   },
   14: {
     title: "הבנת הומור",
+    image: { src: "./assets/lesson-14b.webp", alt: "שלושה ילדים עם כובעים יושבים על ספסל בחצר בית הספר, אחד מספר בדיחה ושניים צוחקים" },
   },
   15: {
     title: "אמירת תודה",
@@ -76,9 +81,11 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title"> & Partial<Pick<Less
   },
   16: {
     title: "יוזמה",
+    image: { src: "./assets/lesson-16b.webp", alt: "ילד מרים בקבוק מהדשא בפארק וזורק אותו לפח, וחבר שלו מתחיל לאסוף גם הוא" },
   },
   17: {
     title: "פתרון בעיות",
+    image: { src: "./assets/lesson-17b.webp", alt: "שני ילדים כורעים בדשא ליד מגדל קוביות שנפל ומתכננים יחד איך לבנות אותו חזק יותר" },
   },
   18: {
     title: "מתן זכות קדימה",
@@ -86,9 +93,11 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title"> & Partial<Pick<Less
   },
   19: {
     title: "גמישות",
+    image: { src: "./assets/lesson-19b.webp", alt: "התחיל לרדת גשם, ושני ילדים משחקים בשמחה במשחק קופסה ליד החלון, והכדור מונח לידם" },
   },
   20: {
     title: "נתינה ופרגון",
+    image: { src: "./assets/lesson-20b.webp", alt: "ילד מראה בגאווה ציור שצייר, וחבר שלו מפרגן לו באגודל ומחייך ומציע לו טושים" },
   },
 };
 
