@@ -167,7 +167,7 @@ export const lesson4: LessonContent = {
       {
         name: "חיבוק",
         instruction: "חיבוק הוא מגע קרוב מאוד. האם הוא נעים? ועם מי הוא מתאים?",
-        image: { src: "./assets/touch-hug.webp", alt: "אבא כורע ומחבק באהבה את הבן שלו בסלון, ושניהם מחייכים" },
+        image: { src: "./assets/touch-hug-v2.webp", alt: "אבא עם כובע שמש כורע ומחבק באהבה את הבן שלו בסלון, ושניהם מחייכים" },
         pleasant: true,
         pleasantHint: "חיבוק מאבא או מאמא הוא מגע חם ונעים. נסה שוב!",
         people: [
@@ -212,7 +212,7 @@ export const lesson4: LessonContent = {
       {
         name: "החזקת יד",
         instruction: "כשמחזיקים יד, הולכים יחד בבטחה. האם זה נעים? ועם מי זה מתאים?",
-        image: { src: "./assets/touch-hand.webp", alt: "אבא מחזיק את היד של הבן שלו והם הולכים על המדרכה ליד מעבר חציה" },
+        image: { src: "./assets/touch-hand-v2.webp", alt: "אבא עם כובע שמש מחזיק את היד של הבן שלו והם הולכים על המדרכה ליד מעבר חציה" },
         pleasant: true,
         pleasantHint: "כשאבא מחזיק לי את היד, אני מרגיש בטוח. זה נעים! נסה שוב.",
         people: [
