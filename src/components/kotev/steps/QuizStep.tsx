@@ -196,7 +196,7 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
             role="status"
             key={`e${index}`}
             className={cn(
-              "order-5 min-h-[1.5em] text-center text-[16px] leading-normal md:text-[18px] lg:mt-[calc(var(--u)*1.667)] lg:text-right lg:text-[calc(var(--u)*1.146)]",
+              "order-5 min-h-[1.5em] text-center text-[16px] text-primary leading-normal md:text-[18px] lg:mt-[calc(var(--u)*1.667)] lg:text-right lg:text-[calc(var(--u)*1.146)]",
               solved && "font-bold motion-safe:animate-fade-up",
             )}
           >
@@ -391,7 +391,7 @@ function ComicActivity({
         {/* Desktop: the two answers sit on the picture, near its bottom. */}
         <ComicAnswers
           {...{ q, solved, wrong, pick }}
-          className="absolute bottom-[calc(var(--u)*1.25)] left-1/2 hidden w-[calc(var(--u)*22)] -translate-x-1/2 lg:grid [&>button]:!opacity-100 [&>button]:shadow-[0_6px_20px_rgb(0_0_0/0.25)] [&>button[data-dim=true]>span]:opacity-50"
+          className="absolute bottom-[calc(var(--u)*1.25)] left-1/2 hidden w-[calc(var(--u)*28)] -translate-x-1/2 lg:grid [&>button]:!opacity-100 [&>button]:shadow-[0_6px_20px_rgb(0_0_0/0.25)] [&>button[data-dim=true]>span]:opacity-50"
         />
       </figure>
     );
@@ -431,7 +431,7 @@ function ComicAnswers({
             data-dim={isWrong || (solved && !isRight)}
             onClick={() => pick(o.fits)}
             className={cn(
-              "flex items-center justify-center gap-3 whitespace-nowrap rounded-[18px] bg-card px-3 py-4 text-[17px] font-bold shadow-[0_4px_14px_hsl(var(--mist)/0.4)] transition-[transform,box-shadow,opacity] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-[20px] lg:gap-[calc(var(--u)*0.521)] lg:rounded-[calc(var(--u)*1.042)] lg:px-[calc(var(--u)*0.521)] lg:py-[calc(var(--u)*1.042)] lg:text-[calc(var(--u)*1.146)]",
+              "flex items-center justify-center gap-3 whitespace-nowrap rounded-[18px] bg-card px-3 py-4 text-[17px] font-bold shadow-[0_4px_14px_hsl(var(--mist)/0.4)] transition-[transform,box-shadow,opacity] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-[20px] lg:gap-[calc(var(--u)*0.521)] lg:rounded-[calc(var(--u)*1.042)] lg:px-[calc(var(--u)*1.25)] lg:py-[calc(var(--u)*1.042)] lg:text-[calc(var(--u)*1.146)]",
               !solved && !isWrong && "hover:-translate-y-0.5 hover:shadow-[0_6px_16px_hsl(var(--mist)/0.45)]",
               isWrong && "opacity-55 motion-safe:animate-shake",
               solved && !isRight && "opacity-55",
