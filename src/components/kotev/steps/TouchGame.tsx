@@ -15,8 +15,8 @@ import { softCard, softShadow } from "./StepParts";
  * it fits shows a gentle hint. When every person is marked right: confetti and success.
  * Under the question a box reminds: even when it is pleasant for me, I check that it is pleasant for the other.
  * Desktop: the panel is on the right of the picture, and the two together are exactly as wide as the
- * reminder box under them: both fill the game column, which takes all the width the text column leaves
- * (the picture is 46% of it, the panel the rest); mobile: the panel under the picture.
+ * reminder box under them: 53vw (never wider than the game column); the picture is 46% of it, the
+ * panel the rest. Mobile: the panel under the picture.
  * Sizes: px on mobile/tablet; on desktop multiples of --u (u = px / 19.2 from the 1920px frame).
  */
 
@@ -115,7 +115,7 @@ export function TouchGame({ round, solved, onHint, onSolve }: TouchGameProps) {
   };
 
   return (
-    <div className="flex flex-col gap-4 md:gap-6 lg:w-full lg:gap-[calc(var(--u)*1.1)]">
+    <div className="flex flex-col gap-4 md:gap-6 lg:mr-auto lg:w-[53vw] lg:max-w-full lg:gap-[calc(var(--u)*1.1)]">
       <div className="flex flex-col gap-4 md:gap-6 lg:flex-row-reverse lg:items-stretch lg:gap-[calc(var(--u)*1.2)]">
         {/* The touch's picture */}
         <div className="relative aspect-square w-full overflow-hidden rounded-[28px] motion-safe:animate-fade-in-scale md:rounded-[40px] lg:w-[46%] lg:shrink-0 lg:rounded-[calc(var(--u)*2.7)]">
