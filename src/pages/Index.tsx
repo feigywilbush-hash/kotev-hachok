@@ -42,7 +42,7 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title"> & Partial<Pick<Less
   },
   6: {
     title: "בקשת סליחה",
-    image: { src: "./assets/lesson-7.webp", alt: "ילד מבקש סליחה מחבר שלו על הגלידה שנפלה, והחבר עם הכובע הכחול-לבן והחולצה המשובצת מושיט לו יד ומחייך" },
+    image: { src: "./assets/lesson-6f.webp", alt: "ילד מבקש סליחה מחבר שלו על הגלידה שנפלה, והחבר עם הכובע הכחול-לבן והחולצה המשובצת מושיט לו יד ומחייך" },
   },
   7: {
     title: "התחשבות באחר",
@@ -78,7 +78,7 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title"> & Partial<Pick<Less
   },
   15: {
     title: "אמירת תודה",
-    image: { src: "./assets/lesson-15f.webp", alt: "אמא מגישה לילד עם הכובע הכחול-לבן כריך במטבח, והוא אומר לה תודה בחיוך ויד על הלב" },
+    image: { src: "./assets/lesson-15g.webp", alt: "אמא מגישה לילד עם הכובע הכחול-לבן כריך במטבח, והוא אומר לה תודה בחיוך ויד על הלב" },
   },
   16: {
     title: "יוזמה",
