@@ -35,8 +35,12 @@ export const lesson1: LessonContent = {
     poster: "./assets/social-road-poster.jpg",
     next: [
       {
-        instruction:
-          "צפה בסרטון בלי מילים. בכל פעם שמישהו לא שומר על הפרטיות, לחץ על תמרור ה״אין כניסה״ שעל הסרטון. תצליח לתפוס את כל 3 המצבים?",
+        instruction: (
+          <>
+            צפה בסרטון בלי מילים. בכל פעם שמישהו לא <br className="max-lg:hidden" />
+            שומר על הפרטיות, לחץ על תמרור ה״אין כניסה״ שעל הסרטון. תצליח לתפוס את כל 3 המצבים?
+          </>
+        ),
         title: "אין כניסה: שלושה מצבים בלי מילים",
         src: "./assets/no-entry-silent.mp4",
         poster: "./assets/no-entry-silent-poster.jpg",
