@@ -56,7 +56,7 @@ const WRITE_HINT = "כתבו משפט שקשור לשיחה שלהם.";
  * Text that shrinks until it fits its box (the speech bubbles are small, and a typed sentence can be long).
  * The box is absolutely placed by `style`; the font starts at `max` percent of the box height.
  */
-function FitText({ text, style, className, max = 0.34 }: { text: string; style: React.CSSProperties; className?: string; max?: number }) {
+export function FitText({ text, style, className, max = 0.34 }: { text: string; style: React.CSSProperties; className?: string; max?: number }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
   const [size, setSize] = useState(0);

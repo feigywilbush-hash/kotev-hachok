@@ -4,6 +4,7 @@ import { burstConfetti } from "@/lib/confetti";
 import { cn } from "@/lib/utils";
 import { playFail, playSuccess } from "../games/driveSounds";
 import { NavButton } from "./QuizStep";
+import { ComicFixGame, type ComicRound } from "./ComicFixGame";
 import { RuleSortGame, type SortRound } from "./RuleSortGame";
 import { LawTitle, NextStepButton } from "./StepParts";
 
@@ -39,7 +40,9 @@ type PyramidStepProps = {
   title: string;
   instruction: ReactNode;
   rounds: PyramidRound[];
-  /** An extra last question after the pyramid rounds: sort sentences into two boxes (RuleSortGame). */
+  /** Comic questions after the pyramid rounds: fix a funny scene where someone acts above his place (ComicFixGame). */
+  comics?: { instruction: ReactNode; rounds: ComicRound[] };
+  /** An extra last question after the pyramid rounds (and comics): sort sentences into two boxes (RuleSortGame). */
   sort?: SortRound;
   /** Lesson step shown on the last round's "next step" button. */
   step: number;
@@ -82,7 +85,7 @@ const floorPoints = ({ top, bottom }: { top: number; bottom: number }) =>
 
 type Drag = { id: string; x0: number; y0: number; dx: number; dy: number; moved: boolean };
 
-export function PyramidStep({ lawNumber, title, instruction, rounds, sort, step, totalSteps, onNext, onSolve }: PyramidStepProps) {
+export function PyramidStep({ lawNumber, title, instruction, rounds, comics, sort, step, totalSteps, onNext, onSolve }: PyramidStepProps) {
   const [round, setRound] = useState(0);
   /** Card id → floor index, for the cards on the pyramid. */
   const [placed, setPlaced] = useState<Record<string, number>>({});
@@ -94,8 +97,15 @@ export function PyramidStep({ lawNumber, title, instruction, rounds, sort, step,
   const pyramidRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<Drag | null>(null);
 
-  const total = rounds.length + (sort ? 1 : 0);
-  const isSort = !!sort && round === rounds.length;
+  const comicRounds = comics?.rounds ?? [];
+  const sortAt = rounds.length + comicRounds.length;
+  const total = sortAt + (sort ? 1 : 0);
+  const comicIndex = round - rounds.length;
+  const isComic = comicIndex >= 0 && comicIndex < comicRounds.length;
+  const isSort = !!sort && round === sortAt;
+  /** What the player wrote in each comic, and which comics are solved, kept when going back and forth. */
+  const [comicTexts, setComicTexts] = useState<string[]>(() => comicRounds.map(() => ""));
+  const [comicSolved, setComicSolved] = useState<boolean[]>(() => comicRounds.map(() => false));
   const current = rounds[Math.min(round, rounds.length - 1)];
   const cards = current.cards;
   /** A four-card round shrinks its cards so they still fit one row. */
@@ -265,17 +275,36 @@ export function PyramidStep({ lawNumber, title, instruction, rounds, sort, step,
 
   const tray = cards.filter((c) => placed[c.id] === undefined);
 
+  if (isComic && comics)
+    return (
+      <ComicFixGame
+        lawNumber={lawNumber}
+        title={title}
+        instruction={comics.instruction}
+        comic={comicRounds[comicIndex]}
+        text={comicTexts[comicIndex]}
+        onText={(v) => setComicTexts((t) => t.map((x, i) => (i === comicIndex ? v : x)))}
+        solved={comicSolved[comicIndex]}
+        onSolve={() => {
+          setComicSolved((d) => d.map((x, i) => (i === comicIndex ? true : x)));
+          onSolve?.(round);
+        }}
+        onBack={() => goRound(round - 1)}
+        onForward={() => goRound(round + 1)}
+      />
+    );
+
   if (isSort)
     return (
       <RuleSortGame
         lawNumber={lawNumber}
         title={title}
         round={sort}
-        onBack={() => goRound(rounds.length - 1)}
+        onBack={() => goRound(sortAt - 1)}
         step={step}
         totalSteps={totalSteps}
         onNext={onNext}
-        onSolve={() => onSolve?.(rounds.length)}
+        onSolve={() => onSolve?.(sortAt)}
       />
     );
 

@@ -271,6 +271,7 @@ const Index = () => {
           title={shared.title}
           instruction={lesson.pyramid.instruction}
           rounds={lesson.pyramid.rounds}
+          comics={lesson.pyramid.comics}
           sort={lesson.pyramid.sort}
           step={shared.step}
           totalSteps={shared.totalSteps}
