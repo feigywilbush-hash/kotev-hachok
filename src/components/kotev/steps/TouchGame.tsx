@@ -13,9 +13,8 @@ import { softCard, softShadow } from "./StepParts";
  * for each person on a list, if this touch fits him ("מתאים") or not ("לא מתאים"). Marking "fits" on
  * someone it does not fit opens a red "מוגנות" (child-safety) warning; marking "does not fit" on someone
  * it fits shows a gentle hint. When every person is marked right: confetti and success.
- * Under the question a box reminds: even when it is pleasant for me, I check that it is pleasant for the other.
- * Desktop: the panel is on the right of the picture, and the two together are exactly as wide as the
- * reminder box under them: 53vw (never wider than the game column); the picture is 46% of it, the
+ * The reminder "חשוב! גם אם נעים לי..." is shown under the instruction in the text column (SpaceChoiceStep).
+ * Desktop: the panel is on the right of the picture, the two together 53vw (never wider than the game column); the picture is 46% of it, the
  * panel the rest. Mobile: the panel under the picture.
  * Sizes: px on mobile/tablet; on desktop multiples of --u (u = px / 19.2 from the 1920px frame).
  */
@@ -226,10 +225,6 @@ export function TouchGame({ round, solved, onHint, onSolve }: TouchGameProps) {
         </div>
       </div>
 
-      {/* The reminder box under the question */}
-      <p className="rounded-[20px] border-2 border-dashed border-primary/50 bg-primary/10 px-4 py-3 text-center text-[17px] font-bold md:text-[20px] lg:rounded-[calc(var(--u)*1.2)] lg:border-[calc(var(--u)*0.12)] lg:px-[calc(var(--u)*1.2)] lg:py-[calc(var(--u)*0.8)] lg:text-[calc(var(--u)*1.15)]">
-        גם אם נעים לי, אני צריך לבדוק שנעים לאחר <span aria-hidden="true">❤️</span>
-      </p>
     </div>
   );
 }
