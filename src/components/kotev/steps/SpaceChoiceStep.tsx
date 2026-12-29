@@ -173,7 +173,7 @@ export function SpaceChoiceStep({ lawNumber, title, instruction, rounds, desk, t
       {/* Game column (left on desktop): the two pictures, as tall as the step allows */}
       <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:justify-end">
         {touchRound ? (
-          <div key={`touch-${round}`} className="order-3">
+          <div key={`touch-${round}`} className="order-3 lg:w-full">
             <TouchGame
               round={touchRound}
               solved={solved}
