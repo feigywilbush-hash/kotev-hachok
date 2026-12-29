@@ -38,3 +38,56 @@ export function saveVisit(lesson: number, step: number) {
     // Private mode: progress lasts until the page is closed.
   }
 }
+
+/* ---------- snails ---------- */
+
+const SNAILS_KEY = "kotev-snails-v1";
+
+/** The snail successes already counted (each key once), so points last after the page is closed. */
+export function loadEarned(): string[] {
+  try {
+    const raw = window.localStorage.getItem(SNAILS_KEY);
+    const keys = raw ? (JSON.parse(raw) as unknown) : [];
+    return Array.isArray(keys) ? keys.filter((k): k is string => typeof k === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveEarned(keys: string[]) {
+  try {
+    window.localStorage.setItem(SNAILS_KEY, JSON.stringify(keys));
+  } catch {
+    // Storage blocked: points last until the page is closed.
+  }
+}
+
+/* ---------- this week's challenge at home ---------- */
+
+const CHALLENGE_KEY = "kotev-challenge-v1";
+
+/** Sunday of this week as yyyy-mm-dd: the challenge's days restart every week. */
+export function weekKey(now = new Date()) {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/** Days (0 = Sunday) ticked this week for a law's challenge. */
+export function loadChallengeDays(lesson: number, week = weekKey()): number[] {
+  try {
+    const all = JSON.parse(window.localStorage.getItem(CHALLENGE_KEY) ?? "{}") as Record<string, number[]>;
+    return all[`${week}/${lesson}`] ?? [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveChallengeDays(lesson: number, days: number[], week = weekKey()) {
+  try {
+    const all = JSON.parse(window.localStorage.getItem(CHALLENGE_KEY) ?? "{}") as Record<string, number[]>;
+    all[`${week}/${lesson}`] = days;
+    window.localStorage.setItem(CHALLENGE_KEY, JSON.stringify(all));
+  } catch {
+    // Storage blocked.
+  }
+}

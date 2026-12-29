@@ -1,8 +1,9 @@
-import { useEffect, useRef } from "react";
-import { Check, Download, Lock } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Download, Lock, Sparkles } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import type { Progress } from "@/lib/progress";
+import { loadChallengeDays, saveChallengeDays, weekKey, type Progress } from "@/lib/progress";
+import { CHALLENGES, WEEK_DAYS, tipOfTheDay } from "@/home/homeContent";
 import { buildThreads, loadStored, FORUM_HASH } from "@/forum/forumData";
 import { ArrowLeftIcon, ForumIcon, LessonsIcon } from "../icons";
 import { softCard, softShadow } from "../steps/StepParts";
@@ -31,6 +32,8 @@ type HomePageProps = {
   progress: Progress;
   /** Address of a law's step. */
   stepHref: (lesson: number, step: number) => string;
+  /** Counts a snail once per key. */
+  onEarn: (key: string) => void;
 };
 
 /** The title band in the top strip: a handwritten hello over the coral question. */
@@ -48,13 +51,14 @@ export function HomeBanner({ userName }: { userName: string }) {
 const card = cn("rounded-[24px] bg-card sm:rounded-[32px] lg:rounded-[1.667vw]", softCard, softShadow);
 const sectionTitle = "text-[24px] font-bold leading-tight md:text-[30px] lg:text-[1.667vw]";
 
-export function HomePage({ points, lessons, steps, progress, stepHref }: HomePageProps) {
+export function HomePage({ points, lessons, steps, progress, stepHref, onEarn }: HomePageProps) {
   const built = lessons.filter((l) => l.href);
   const current = built.find((l) => l.number === progress.lesson) ?? built[0];
   const fresh = progress.lesson === 1 && progress.step === 0 && progress.done.length === 0;
   const stepIndex = current.number === progress.lesson ? progress.step : 0;
   const doneCount = progress.done.length;
   const newest = buildThreads(loadStored())[0];
+  const upcoming = lessons.find((l) => !l.href);
 
   return (
     <div className="flex flex-col gap-8 px-4 pb-12 pt-6 md:gap-10 md:px-8 md:pt-10 lg:gap-[2.2vw] lg:px-[3.5vw] lg:pb-[3vw] lg:pt-[2.6vw]">
@@ -89,6 +93,14 @@ export function HomePage({ points, lessons, steps, progress, stepHref }: HomePag
         </div>
       </div>
 
+      {/* this week's challenge at home, and the tip of the day */}
+      <div className="grid gap-4 md:gap-6 lg:grid-cols-[1.75fr_1fr] lg:gap-[1.667vw]">
+        {CHALLENGES[current.number] && (
+          <WeekChallenge key={current.number} lesson={current} text={CHALLENGES[current.number]} onEarn={onEarn} />
+        )}
+        <DailyTip />
+      </div>
+
       {/* 3: the road of all the laws */}
       <section aria-labelledby="road-title" className="motion-safe:animate-fade-up motion-safe:[animation-delay:200ms]">
         <div className="mb-3 flex items-baseline justify-between gap-4 md:mb-4 lg:mb-[1vw]">
@@ -99,6 +111,12 @@ export function HomePage({ points, lessons, steps, progress, stepHref }: HomePag
         </div>
         <LawRoad lessons={lessons} current={current.number} done={progress.done} />
       </section>
+
+      {/* the signs collected, and the next law to open */}
+      <div className="grid gap-4 md:gap-6 lg:grid-cols-[1.75fr_1fr] lg:gap-[1.667vw]">
+        <SignShelf lessons={lessons} done={progress.done} />
+        {upcoming && <ComingSoon lesson={upcoming} />}
+      </div>
 
       {/* 4: shortcuts */}
       <section aria-label="קיצורי דרך" className="grid gap-4 md:grid-cols-3 md:gap-6 lg:gap-[1.667vw]">
@@ -183,7 +201,7 @@ function ContinueCard({
           href={href}
           className="group flex w-full items-center justify-between rounded-full bg-brand-sun p-3 text-right transition-[filter,transform] duration-200 hover:brightness-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] md:p-3.5 lg:p-[0.7vw]"
         >
-          <span className="ps-3 text-[18px] md:ps-4 md:text-[22px] lg:ps-[0.833vw] lg:text-[1.25vw]">{fresh ? "יוצאים לדרך" : `ממשיכים ל${steps[stepIndex]}`}</span>
+          <span className="ps-3 text-[18px] md:ps-4 md:text-[22px] lg:ps-[0.833vw] lg:text-[1.25vw]">{fresh ? "יוצאים לדרך" : "ממשיכים לנסוע"}</span>
           <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card md:size-12 lg:size-[2.6vw]">
             <ArrowLeftIcon className="size-6 text-primary transition-transform duration-300 ease-out motion-safe:group-hover:-translate-x-1 lg:size-[1.25vw]" />
           </span>
@@ -349,5 +367,141 @@ function Shortcut({
       </span>
       <ArrowLeftIcon className="size-5 shrink-0 text-primary transition-transform duration-300 motion-safe:group-hover:-translate-x-1 lg:size-[1.1vw]" />
     </a>
+  );
+}
+
+/** One thing to do at home every day this week: a tick for each day (up to today) and a snail for each tick. */
+function WeekChallenge({ lesson, text, onEarn }: { lesson: HomeLesson; text: string; onEarn: (key: string) => void }) {
+  const today = new Date().getDay();
+  const week = weekKey();
+  const [days, setDays] = useState(() => loadChallengeDays(lesson.number));
+  const toggle = (day: number) => {
+    const next = days.includes(day) ? days.filter((d) => d !== day) : [...days, day];
+    setDays(next);
+    saveChallengeDays(lesson.number, next);
+    if (!days.includes(day)) onEarn(`challenge-${week}-${lesson.number}-${day}`);
+  };
+  const all = days.length === WEEK_DAYS.length;
+
+  return (
+    <section aria-labelledby="challenge-title" className={cn(card, "flex flex-col gap-4 p-5 motion-safe:animate-fade-up md:p-7 lg:gap-[1.1vw] lg:p-[1.667vw]")}>
+      <div className="flex items-start justify-between gap-4">
+        <div className="text-right">
+          <p className="text-[15px] md:text-[18px] lg:text-[1.05vw]">אתגר השבוע בבית · חוק {lesson.number}</p>
+          <h2 id="challenge-title" className="mt-1 text-[20px] font-bold leading-snug md:text-[26px] lg:text-[1.55vw]">{text}</h2>
+        </div>
+        <p dir="ltr" className="flex shrink-0 items-center gap-1 rounded-full bg-surface px-3 py-1.5 text-[16px] md:text-[18px] lg:gap-[0.3vw] lg:px-[0.8vw] lg:py-[0.35vw] lg:text-[1.05vw]">
+          <span>{days.length}/7</span>
+          <img src={SNAIL_SRC} alt="" className="w-6 lg:w-[1.4vw]" />
+        </p>
+      </div>
+      <ul className="grid grid-cols-7 gap-1.5 md:gap-3 lg:gap-[0.7vw]">
+        {WEEK_DAYS.map((name, i) => {
+          const ticked = days.includes(i);
+          const future = i > today;
+          return (
+            <li key={name}>
+              <button
+                type="button"
+                onClick={() => toggle(i)}
+                disabled={future}
+                aria-pressed={ticked}
+                aria-label={`יום ${name}${ticked ? ", הצלחתי" : ""}`}
+                className={cn(
+                  "flex w-full flex-col items-center gap-1 rounded-[16px] py-2 text-[15px] transition-[background-color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95 md:rounded-[20px] md:py-3 md:text-[18px] lg:gap-[0.3vw] lg:rounded-[1.05vw] lg:py-[0.65vw] lg:text-[1.05vw]",
+                  ticked ? "bg-primary text-primary-foreground" : "bg-surface hover:bg-answer",
+                  i === today && !ticked && "ring-2 ring-primary/60",
+                  future && "cursor-not-allowed opacity-45 hover:bg-surface",
+                )}
+              >
+                <span>{name}</span>
+                <span
+                  className={cn(
+                    "flex size-7 items-center justify-center rounded-full md:size-8 lg:size-[1.7vw]",
+                    ticked ? "bg-card text-primary" : "border-2 border-dashed border-mist",
+                  )}
+                >
+                  {ticked && <Check className="size-4 motion-safe:animate-pop lg:size-[0.95vw]" strokeWidth={3.5} />}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="text-[14px] opacity-80 md:text-[16px] lg:text-[0.94vw]" aria-live="polite">
+        {all ? "שבוע שלם! אלוף של כביש חברתי" : "הצלחת היום? סמן וי וקבל חילזון"}
+      </p>
+    </section>
+  );
+}
+
+/** A short tip from כותב החוק, a different one every day. */
+function DailyTip() {
+  return (
+    <aside aria-label="טיפ מכותב החוק" className={cn(card, "relative flex flex-col justify-center gap-3 overflow-hidden bg-surface p-5 motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] md:p-7 lg:gap-[0.8vw] lg:p-[1.667vw]")}>
+      <p className="flex items-center gap-2 text-[15px] text-primary md:text-[18px] lg:gap-[0.5vw] lg:text-[1.05vw]">
+        <Sparkles className="size-5 lg:size-[1.15vw]" strokeWidth={2.2} />
+        הטיפ של היום
+      </p>
+      <p className="font-hand text-[30px] leading-[1.25] md:text-[38px] lg:text-[2.25vw]">{tipOfTheDay()}</p>
+      <p className="text-[14px] opacity-80 md:text-[16px] lg:text-[0.94vw]">כותב החוק</p>
+    </aside>
+  );
+}
+
+/**
+ * "אוסף התמרורים שלי": a round sign for every law, on a shelf. A finished law's sign is coral and its own;
+ * the rest wait as dashed outlines with their number.
+ */
+function SignShelf({ lessons, done }: { lessons: HomeLesson[]; done: number[] }) {
+  return (
+    <section aria-labelledby="signs-title" className={cn(card, "p-5 motion-safe:animate-fade-up md:p-7 lg:p-[1.667vw]")}>
+      <div className="mb-4 flex items-baseline justify-between gap-4 lg:mb-[1.1vw]">
+        <h2 id="signs-title" className={sectionTitle}>אוסף התמרורים שלי</h2>
+        <p className="text-[15px] md:text-[18px] lg:text-[1.05vw]">
+          {done.length} מתוך {lessons.length}
+        </p>
+      </div>
+      <ul className="grid grid-cols-5 gap-x-2 gap-y-4 md:grid-cols-10 md:gap-x-3 lg:gap-x-[0.6vw] lg:gap-y-[1vw]">
+        {lessons.map((l) => {
+          const got = done.includes(l.number);
+          return (
+            <li key={l.number} className="flex flex-col items-center gap-1.5 text-center lg:gap-[0.35vw]" aria-label={`תמרור חוק ${l.number}: ${l.title}${got ? "" : " (עוד לא)"}`}>
+              <span
+                className={cn(
+                  "flex aspect-square w-full max-w-[64px] items-center justify-center rounded-full text-[20px] font-bold md:text-[22px] lg:max-w-[3.6vw] lg:text-[1.35vw]",
+                  got
+                    ? "border-[5px] border-primary bg-card text-foreground shadow-[0_4px_10px_hsl(var(--primary)/0.25)] lg:border-[0.3vw]"
+                    : "border-2 border-dashed border-mist text-mist",
+                )}
+              >
+                {l.number}
+              </span>
+              <span className={cn("line-clamp-2 text-[11px] leading-tight md:text-[12px] lg:text-[0.68vw]", !got && "opacity-45")}>{l.title}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/** The next law that isn't open yet: its picture and name, "בקרוב". */
+function ComingSoon({ lesson }: { lesson: HomeLesson }) {
+  return (
+    <aside aria-label="החוק הבא" className={cn(card, "flex flex-col gap-3 p-2 motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] sm:p-3 lg:gap-[0.6vw] lg:p-[0.833vw]")}>
+      {lesson.image && (
+        <div className="relative aspect-[16/9] overflow-hidden rounded-[16px] bg-surface sm:rounded-[24px] lg:rounded-[1.25vw]">
+          <img src={lesson.image.src} alt={lesson.image.alt} loading="lazy" className="size-full object-cover" />
+          <span className="absolute right-3 top-3 rounded-full bg-brand-sun px-3 py-1 text-[14px] font-bold md:text-[16px] lg:right-[0.8vw] lg:top-[0.8vw] lg:px-[0.8vw] lg:py-[0.3vw] lg:text-[0.94vw]">
+            בקרוב
+          </span>
+        </div>
+      )}
+      <div className="px-3 pb-2 text-right lg:px-[0.8vw] lg:pb-[0.5vw]">
+        <p className="font-hand text-[30px] leading-normal md:text-[38px] lg:text-[2.1vw]">חוק מספר {lesson.number}</p>
+        <h2 className="-mt-2.5 text-[26px] font-bold leading-tight text-primary md:-mt-3 md:text-[32px] lg:-mt-[0.8vw] lg:text-[1.9vw]">{lesson.title}</h2>
+      </div>
+    </aside>
   );
 }

@@ -9,7 +9,7 @@ import { ForumBanner, ForumPage } from "@/components/kotev/pages/ForumPage";
 import { FORUM_HASH, isForumHash } from "@/forum/forumData";
 import { HomeBanner, HomePage, type HomeLesson } from "@/components/kotev/pages/HomePage";
 import { LessonsBanner, LessonsPage, type Lesson } from "@/components/kotev/pages/LessonsPage";
-import { loadProgress, saveVisit } from "@/lib/progress";
+import { loadEarned, loadProgress, saveEarned, saveVisit } from "@/lib/progress";
 import { HomePracticeStep } from "@/components/kotev/steps/HomePracticeStep";
 import { IntroStep } from "@/components/kotev/steps/IntroStep";
 import { NoEntryVideo } from "@/components/kotev/steps/NoEntryVideo";
@@ -150,14 +150,16 @@ const Index = () => {
   const [showForum, setShowForum] = useState(isForumPage);
   const [showHome, setShowHome] = useState(isHomePage);
 
-  // Snail points: start at 0, one for each step finished and each success inside a step.
+  // Snail points: one for each step finished and each success inside a step (and each day of the home challenge).
   // Each success counts once (keyed), so replaying the game or revisiting a step doesn't add more.
-  const [points, setPoints] = useState(0);
-  const earned = useRef(new Set<string>());
+  // The keys are kept in the browser, so the snails are still there next time.
+  const earned = useRef(new Set<string>(loadEarned()));
+  const [points, setPoints] = useState(() => earned.current.size);
   const earn = (key: string) => {
     if (earned.current.has(key)) return;
     earned.current.add(key);
-    setPoints((p) => p + 1);
+    saveEarned([...earned.current]);
+    setPoints(earned.current.size);
   };
 
   const goTo = (index: number) => {
@@ -204,6 +206,7 @@ const Index = () => {
           steps={LESSON_STEPS}
           progress={loadProgress()}
           stepHref={stepHash}
+          onEarn={earn}
         />
       </KotevLayout>
     );
