@@ -88,6 +88,16 @@ export const lesson1: LessonContent = {
       correct: 0,
     },
     {
+      kind: "pictures",
+      question: "בדרך חזרה מהבית של יוני, יצאנו יחד לקנות ברד.\nליד הקופה היו כל מיני ממתקים צבעוניים ומעניינים. אני כל כך אוהב למשש את האריזות, להפוך אותן ולבדוק מה יש בפנים. אפילו כשאני בכלל לא מתכנן לקנות אותן...\nמה לדעתכם כדאי לי לעשות? 🤔",
+      answers: [
+        { image: "./assets/candy-answer-touch.webp", phoneImage: "./assets/candy-answer-touch-phone.webp", imageFocus: "100% center", text: "מותר לי לגעת בממתקים, הרי בדיוק בשביל זה מניחים אותם ליד הקופה!" },
+        { image: "./assets/candy-answer-no-touch.webp", phoneImage: "./assets/candy-answer-no-touch-phone.webp", imageFocus: "100% center", text: "אם אני לא מתכנן לקנות את הממתקים, לא אגע בהם." },
+        { image: "./assets/candy-answer-ask.webp", phoneImage: "./assets/candy-answer-ask-phone.webp", imageFocus: "100% center", text: "אם ממש מתחשק לי לגעת, אשאל את המוכר אם הוא מרשה לי." },
+      ],
+      correct: 1,
+    },
+    {
       kind: "comic",
       question: "הסתכלו על הקומיקס והחליטו:\nהאם מתאים לשאול את השאלה הזו? 🤔",
       image: "./assets/comic-recess.webp",
