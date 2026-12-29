@@ -126,8 +126,8 @@ export function NoEntryVideo({
           )}
 
           {ended && (
-            <div className="absolute inset-x-0 top-1/2 z-10 mx-auto flex w-fit -translate-y-1/2 flex-col items-center gap-2 rounded-2xl bg-card/95 px-4 py-3 md:gap-3 md:rounded-3xl md:px-6 md:py-4 text-center shadow-xl motion-safe:animate-fade-up lg:gap-[calc(var(--u)*0.83)] lg:px-[calc(var(--u)*1.67)] lg:py-[calc(var(--u)*1.04)]">
-              <p className="text-[15px] font-bold md:text-[22px] lg:text-[calc(var(--u)*1.25)]">
+            <div className="absolute inset-x-0 top-1/2 z-10 mx-auto flex w-fit -translate-y-1/2 flex-col items-center gap-3 rounded-2xl bg-card/95 px-5 py-4 md:gap-4 md:rounded-3xl md:px-9 md:py-6 text-center shadow-xl motion-safe:animate-fade-up lg:gap-[calc(var(--u)*1.25)] lg:px-[calc(var(--u)*2.5)] lg:py-[calc(var(--u)*1.67)]">
+              <p className="text-[17px] font-bold md:text-[26px] lg:text-[calc(var(--u)*1.56)]">
                 {count === moments.length
                   ? `כל הכבוד! תפסת את כל ${moments.length} המצבים 🎉`
                   : `תפסת ${count} מתוך ${moments.length} מצבים`}
@@ -136,7 +136,7 @@ export function NoEntryVideo({
                 <button
                   type="button"
                   onClick={replay}
-                  className="rounded-full bg-brand-sun px-4 py-1.5 text-[13px] font-bold md:text-[18px] lg:px-[calc(var(--u)*1.25)] lg:py-[calc(var(--u)*0.52)] lg:text-[calc(var(--u)*1)]"
+                  className="rounded-full bg-brand-sun px-5 py-2 text-[15px] md:px-6 md:py-2.5 md:text-[20px] lg:px-[calc(var(--u)*1.56)] lg:py-[calc(var(--u)*0.62)] lg:text-[calc(var(--u)*1.2)]"
                 >
                   לצפות שוב ולנסות לתפוס הכול
                 </button>
