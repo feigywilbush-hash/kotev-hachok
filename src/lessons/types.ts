@@ -35,7 +35,7 @@ export type LessonContent = {
     src: string;
     poster: string;
     next?: {
-      instruction: string;
+      instruction: ReactNode;
       title: string;
       src: string;
       poster: string;
