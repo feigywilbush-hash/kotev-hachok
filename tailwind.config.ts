@@ -67,6 +67,8 @@ export default {
         bob: { "0%, 100%": { translate: "0 0" }, "50%": { translate: "0 -6%" } },
         shake: { "0%, 100%": { translate: "0 0" }, "20%, 60%": { translate: "-6px 0" }, "40%, 80%": { translate: "6px 0" } },
         pop: { "0%, 100%": { scale: "1" }, "40%": { scale: "1.18" } },
+        breathe: { "0%, 100%": { scale: "1" }, "50%": { scale: "1.07" } },
+        "soft-ring": { "0%": { opacity: "0.55", scale: "1" }, "80%, 100%": { opacity: "0", scale: "1.45" } },
         "float-away": {
           "0%": { opacity: "0", translate: "0 6px", scale: "0.8" },
           "20%": { opacity: "1", translate: "0 0", scale: "1" },
@@ -81,6 +83,8 @@ export default {
         shake: "shake 0.4s ease-in-out",
         "float-away": "float-away 1.1s ease-out both",
         pop: "pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)",
+        breathe: "breathe 2.2s ease-in-out infinite",
+        "soft-ring": "soft-ring 2.2s ease-out infinite",
       },
       borderRadius: {
         lg: "var(--radius)",

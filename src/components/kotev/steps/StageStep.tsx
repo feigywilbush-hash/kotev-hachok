@@ -35,6 +35,8 @@ type StageStepProps = {
   layout?: "game" | "video";
   /** Text of the next-step button, when it does something else first (e.g. "לסרטון הבא"). */
   nextLabel?: string;
+  /** Video layout: a line under the instruction (on phones under the video) for "right / not yet" messages. */
+  feedback?: ReactNode;
 };
 
 export function StageStep({
@@ -50,6 +52,7 @@ export function StageStep({
   columnClassName,
   layout = "game",
   nextLabel,
+  feedback,
 }: StageStepProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   // The game can open to the whole screen: real fullscreen where the browser allows it on an element,
@@ -110,7 +113,15 @@ export function StageStep({
           <p className="order-2 text-right text-[17px] leading-normal motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] md:text-[20px] lg:mt-[calc(var(--u)*1.25)] lg:text-[calc(var(--u)*1.042)]">
             {instruction}
           </p>
-          <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} label={nextLabel} className="order-4 lg:mt-auto" />
+          {feedback !== undefined && (
+            <p
+              role="status"
+              className="order-4 min-h-[1.5em] text-center text-[17px] font-bold leading-normal text-primary md:text-[20px] lg:mt-[calc(var(--u)*1.25)] lg:text-right lg:text-[calc(var(--u)*1.146)]"
+            >
+              {feedback}
+            </p>
+          )}
+          <NextStepButton step={step} totalSteps={totalSteps} onNext={onNext} label={nextLabel} className="order-5 lg:mt-auto" />
         </div>
         {/* The video keeps 16:9 and fills the rest of the row, never taller than the step allows. */}
         <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:justify-end">

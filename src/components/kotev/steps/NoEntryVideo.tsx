@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { burstConfetti } from "@/lib/confetti";
-import { cn } from "@/lib/utils";
 import { StepVideo } from "./StepVideo";
 
 /** A stretch of the video (seconds) where someone crosses a boundary and "אין כניסה" is the right press. */
@@ -16,7 +15,7 @@ const FEEDBACK_TEXT: Record<NonNullable<Feedback>["kind"], string> = {
 
 /**
  * A silent lesson video with a "אין כניסה" sign button on it: the child presses it whenever someone in
- * the video doesn't respect another's privacy. Each moment counts once; the dots show how many were
+ * the video doesn't respect another's privacy. Each moment counts once; the messages say when one was
  * caught, and the end of the video says how many of all of them.
  */
 export function NoEntryVideo({
@@ -24,11 +23,14 @@ export function NoEntryVideo({
   poster,
   title,
   moments,
+  onFeedback,
 }: {
   src: string;
   poster?: string;
   title: string;
   moments: NoEntryMoment[];
+  /** Gets each "right / not yet" message (null to clear); the step shows it under its instruction. */
+  onFeedback: (message: string | null) => void;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [caught, setCaught] = useState<boolean[]>(() =>
@@ -36,19 +38,32 @@ export function NoEntryVideo({
   );
   const [feedback, setFeedback] = useState<Feedback>(null);
   const [ended, setEnded] = useState(false);
+  // After a wrong press the sign rests for a moment, so pressing all the time doesn't catch everything.
+  const [resting, setResting] = useState(false);
   const count = caught.filter(Boolean).length;
 
   useEffect(() => {
+    onFeedback(feedback ? FEEDBACK_TEXT[feedback.kind] : null);
     if (!feedback) return;
-    const t = window.setTimeout(() => setFeedback(null), 1800);
+    const t = window.setTimeout(() => setFeedback(null), 2200);
     return () => window.clearTimeout(t);
-  }, [feedback]);
+  }, [feedback, onFeedback]);
+
+  useEffect(() => {
+    if (!resting) return;
+    const t = window.setTimeout(() => setResting(false), 2500);
+    return () => window.clearTimeout(t);
+  }, [resting]);
 
   const press = (e: MouseEvent<HTMLButtonElement>) => {
+    if (resting) return;
     const t = video.current?.currentTime ?? 0;
     const i = moments.findIndex((m) => t >= m.start && t <= m.end);
     const key = Date.now();
-    if (i === -1) return setFeedback({ kind: "early", key });
+    if (i === -1) {
+      setResting(true);
+      return setFeedback({ kind: "early", key });
+    }
     if (caught[i]) return setFeedback({ kind: "again", key });
     setCaught((c) => c.map((v, j) => v || j === i));
     setFeedback({ kind: "right", key });
@@ -56,9 +71,20 @@ export function NoEntryVideo({
     burstConfetti({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
   };
 
-  const replay = () => {
+  // A new viewing starts over: from the start (the player's own replay too) or scrubbed back before the first moment.
+  const reset = () => {
     setCaught(moments.map(() => false));
     setEnded(false);
+    setResting(false);
+    setFeedback(null);
+  };
+  const restartIfAtStart = () => {
+    const v = video.current;
+    if (v && (ended || v.currentTime < (moments[0]?.start ?? 0))) reset();
+  };
+
+  const replay = () => {
+    reset();
     const v = video.current;
     if (!v) return;
     v.currentTime = 0;
@@ -71,57 +97,32 @@ export function NoEntryVideo({
       src={src}
       poster={poster}
       aria-label={title}
-      onPlay={() => setEnded(false)}
+      onPlay={restartIfAtStart}
+      onSeeked={restartIfAtStart}
       onEnded={() => setEnded(true)}
       overlay={
         <>
-          {/* The sign button sits at the top left, clear of the player's bar and the phone fullscreen toggle;
-              it steps aside for the end-of-video summary. */}
+          {/* The sign button sits at the top left, clear of the player's bar and the phone fullscreen toggle,
+              and steps aside for the end-of-video summary. It gently breathes, with a soft ring spreading
+              from it, to invite a press; after a wrong press it rests and dims for a moment. */}
           {!ended && (
-            <div className="absolute left-2 top-2 z-10 flex flex-col items-center gap-1.5 md:left-3 md:top-3 lg:left-[calc(var(--u)*0.833)] lg:top-[calc(var(--u)*0.833)] lg:gap-[calc(var(--u)*0.42)]">
-              <button
-                type="button"
-                onClick={press}
-                aria-label="אין כניסה! לחצו כשמישהו לא שומר על הפרטיות"
-                className="group flex size-12 items-center justify-center rounded-full bg-card p-1 shadow-lg transition-transform duration-150 ease-out active:scale-90 md:size-20 lg:size-[calc(var(--u)*5)] motion-safe:hover:scale-105"
-              >
-                <span className="flex size-full items-center justify-center rounded-full bg-alert">
-                  <span className="h-[18%] w-[66%] rounded-[3px] bg-card" />
-                </span>
-              </button>
-              <span className="rounded-full bg-card/90 px-1.5 py-0.5 text-[11px] font-bold text-alert shadow-sm md:text-[15px] lg:px-[calc(var(--u)*0.52)] lg:text-[calc(var(--u)*0.83)]">
-                אין כניסה!
-              </span>
-              <span
-                className="flex gap-1 lg:gap-[calc(var(--u)*0.26)]"
-                aria-label={`תפסת ${count} מתוך ${moments.length}`}
-              >
-                {caught.map((c, i) => (
-                  <span
-                    key={i}
-                    className={cn(
-                      "size-2 rounded-full border-2 border-card md:size-2.5 transition-colors lg:size-[calc(var(--u)*0.62)]",
-                      c ? "bg-lime" : "bg-card/40",
-                    )}
-                  />
-                ))}
-              </span>
-            </div>
-          )}
-
-          {feedback && (
-            <p
-              key={feedback.key}
-              role="status"
-              className={cn(
-                "absolute left-1/2 top-3 z-10 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1 text-[13px] font-bold shadow-lg motion-safe:animate-fade-up md:text-[18px] lg:top-[calc(var(--u)*0.833)] lg:px-[calc(var(--u)*1.04)] lg:py-[calc(var(--u)*0.42)] lg:text-[calc(var(--u)*1.04)]",
-                feedback.kind === "right"
-                  ? "bg-lime text-foreground"
-                  : "bg-card text-foreground",
-              )}
+            <button
+              type="button"
+              onClick={press}
+              aria-disabled={resting || undefined}
+              aria-label={`אין כניסה! לחצו כשמישהו לא שומר על הפרטיות. תפסת ${count} מתוך ${moments.length}`}
+              className="group absolute left-2 top-2 z-10 flex size-14 items-center justify-center rounded-full bg-card p-1 shadow-lg transition-[opacity,filter] duration-300 active:scale-90 md:left-3 md:top-3 md:size-24 lg:left-[calc(var(--u)*0.833)] lg:top-[calc(var(--u)*0.833)] lg:size-[calc(var(--u)*6)] motion-safe:animate-breathe aria-disabled:animate-none aria-disabled:opacity-50 aria-disabled:grayscale"
             >
-              {FEEDBACK_TEXT[feedback.kind]}
-            </p>
+              {!resting && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-full border-4 border-card motion-safe:animate-soft-ring"
+                />
+              )}
+              <span className="relative flex size-full items-center justify-center rounded-full bg-alert">
+                <span className="h-[18%] w-[66%] rounded-[3px] bg-card" />
+              </span>
+            </button>
           )}
 
           {ended && (
