@@ -10,6 +10,7 @@ import { FORUM_HASH, isForumHash } from "@/forum/forumData";
 import { LessonsBanner, LessonsPage, type Lesson } from "@/components/kotev/pages/LessonsPage";
 import { HomePracticeStep } from "@/components/kotev/steps/HomePracticeStep";
 import { IntroStep } from "@/components/kotev/steps/IntroStep";
+import { NoEntryVideo } from "@/components/kotev/steps/NoEntryVideo";
 import { LessonVideo } from "@/components/kotev/steps/LessonVideo";
 import { PyramidStep } from "@/components/kotev/steps/PyramidStep";
 import { QuizStep } from "@/components/kotev/steps/QuizStep";
@@ -330,7 +331,11 @@ function VideosStep({
       nextLabel={isLast ? undefined : "לסרטון הבא"}
       onNext={isLast ? shared.onNext : () => setIndex((i) => i + 1)}
     >
-      <LessonVideo key={current.src} title={current.title} src={current.src} poster={current.poster} />
+      {"noEntryMoments" in current && current.noEntryMoments ? (
+        <NoEntryVideo key={current.src} title={current.title} src={current.src} poster={current.poster} moments={current.noEntryMoments} />
+      ) : (
+        <LessonVideo key={current.src} title={current.title} src={current.src} poster={current.poster} />
+      )}
     </StageStep>
   );
 }

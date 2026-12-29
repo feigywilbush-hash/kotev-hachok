@@ -33,7 +33,14 @@ export type LessonContent = {
     title: string;
     src: string;
     poster: string;
-    next?: { instruction: string; title: string; src: string; poster: string }[];
+    next?: {
+      instruction: string;
+      title: string;
+      src: string;
+      poster: string;
+      /** Seconds where pressing the "אין כניסה" button on the video is right; shows the button when set. */
+      noEntryMoments?: { start: number; end: number }[];
+    }[];
   };
   /** When set, the "בכביש החברתי" step is these short videos, each followed by an activity, instead of the one video. */
   socialParts?: SocialPart[];

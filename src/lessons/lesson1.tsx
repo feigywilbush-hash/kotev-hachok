@@ -36,10 +36,16 @@ export const lesson1: LessonContent = {
     next: [
       {
         instruction:
-          "צפה בסרטון בלי מילים: שלושה מצבים שבהם ילד נכנס בלי רשות. נסה לזהות איפה היה צריך לעצור.",
+          "צפה בסרטון בלי מילים. בכל פעם שמישהו לא שומר על הפרטיות, לחץ על תמרור ה״אין כניסה״ שעל הסרטון. תצליח לתפוס את כל 3 המצבים?",
         title: "אין כניסה: שלושה מצבים בלי מילים",
         src: "./assets/no-entry-silent.mp4",
         poster: "./assets/no-entry-silent-poster.jpg",
+        // Opens the principal's door without knocking · plays with the friend's things · keeps asking.
+        noEntryMoments: [
+          { start: 2.5, end: 12.2 },
+          { start: 12.8, end: 20.6 },
+          { start: 20.8, end: 29.6 },
+        ],
       },
     ],
   },

@@ -1,4 +1,4 @@
-import { forwardRef, type PointerEvent, useEffect, useRef, useState, type VideoHTMLAttributes } from "react";
+import { forwardRef, type PointerEvent, type ReactNode, useEffect, useRef, useState, type VideoHTMLAttributes } from "react";
 import { Maximize2, Minimize2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -12,8 +12,11 @@ const isPhone = () =>
  * turned sideways the browser's bars would eat the screen, so the next tap there asks the browser for
  * real fullscreen (a turn alone doesn't count as a tap, so the browser wouldn't allow it then).
  */
-export const StepVideo = forwardRef<HTMLVideoElement, VideoHTMLAttributes<HTMLVideoElement>>(function StepVideo(
-  { className, ...props },
+export const StepVideo = forwardRef<
+  HTMLVideoElement,
+  VideoHTMLAttributes<HTMLVideoElement> & { /** Drawn on top of the video, also in our phone fullscreen. */ overlay?: ReactNode }
+>(function StepVideo(
+  { className, overlay, ...props },
   ref,
 ) {
   const [phone, setPhone] = useState(false);
@@ -73,6 +76,7 @@ export const StepVideo = forwardRef<HTMLVideoElement, VideoHTMLAttributes<HTMLVi
         {...props}
         className={cn("size-full bg-foreground object-contain max-md:bg-surface", className)}
       />
+      {overlay}
       {phone && (
         <button
           type="button"
