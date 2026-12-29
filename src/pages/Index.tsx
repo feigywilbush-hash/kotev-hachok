@@ -322,6 +322,7 @@ function VideosStep({
 }) {
   const videos = [video, ...(video.next ?? [])];
   const [index, setIndex] = useState(0);
+  const [feedback, setFeedback] = useState<string | null>(null);
   const current = videos[index];
   const isLast = index === videos.length - 1;
   return (
@@ -331,9 +332,10 @@ function VideosStep({
       layout="video"
       nextLabel={isLast ? undefined : "לסרטון הבא"}
       onNext={isLast ? shared.onNext : () => setIndex((i) => i + 1)}
+      feedback={"noEntryMoments" in current && current.noEntryMoments ? feedback : undefined}
     >
       {"noEntryMoments" in current && current.noEntryMoments ? (
-        <NoEntryVideo key={current.src} title={current.title} src={current.src} poster={current.poster} moments={current.noEntryMoments} />
+        <NoEntryVideo key={current.src} title={current.title} src={current.src} poster={current.poster} moments={current.noEntryMoments} onFeedback={setFeedback} />
       ) : (
         <LessonVideo key={current.src} title={current.title} src={current.src} poster={current.poster} />
       )}

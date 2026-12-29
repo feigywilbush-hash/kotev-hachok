@@ -40,11 +40,12 @@ export const lesson1: LessonContent = {
         title: "אין כניסה: שלושה מצבים בלי מילים",
         src: "./assets/no-entry-silent.mp4",
         poster: "./assets/no-entry-silent-poster.jpg",
-        // Opens the principal's door without knocking · plays with the friend's things · keeps asking.
+        // Only while the boy crosses the line: opens the principal's door and walks in · holds the friend's things ·
+        // taps and nags. The principal's and the friend's reactions don't count.
         noEntryMoments: [
-          { start: 2.5, end: 12.2 },
-          { start: 12.8, end: 20.6 },
-          { start: 20.8, end: 29.6 },
+          { start: 2.8, end: 7.6 },
+          { start: 12.5, end: 16.4 },
+          { start: 21.0, end: 28.9 },
         ],
       },
     ],
