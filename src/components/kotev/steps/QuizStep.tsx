@@ -196,7 +196,7 @@ export function QuizStep({ lawNumber, title, questions, step, totalSteps, onFini
             role="status"
             key={`e${index}`}
             className={cn(
-              "order-5 min-h-[1.5em] text-center text-[16px] leading-normal md:text-[18px] lg:mt-[calc(var(--u)*1.667)] lg:text-right lg:text-[calc(var(--u)*1.146)]",
+              "order-5 min-h-[1.5em] text-center text-[16px] text-primary leading-normal md:text-[18px] lg:mt-[calc(var(--u)*1.667)] lg:text-right lg:text-[calc(var(--u)*1.146)]",
               solved && "font-bold motion-safe:animate-fade-up",
             )}
           >
