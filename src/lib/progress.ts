@@ -91,3 +91,26 @@ export function saveChallengeDays(lesson: number, days: number[], week = weekKey
     // Storage blocked.
   }
 }
+
+/* ---------- which laws are open to this child ---------- */
+
+const DAY = 86_400_000;
+
+export type Access = {
+  /** Laws 1..open are open. */
+  open: number;
+  /** Days until the next law opens (null when not signed up, or when all are open). */
+  nextInDays: number | null;
+  signedUp: boolean;
+};
+
+/**
+ * Law 1 is open to everyone, to try the site before paying. Signing up opens law 2, and from then on
+ * one more law opens every week, counted from the child's own sign-up day (not a shared calendar).
+ */
+export function accessFor(signedUpAt: number | null, total: number, now = Date.now()): Access {
+  if (signedUpAt == null) return { open: 1, nextInDays: null, signedUp: false };
+  const days = Math.max(0, Math.floor((now - signedUpAt) / DAY));
+  const open = Math.min(total, 2 + Math.floor(days / 7));
+  return { open, nextInDays: open >= total ? null : 7 - (days % 7), signedUp: true };
+}
