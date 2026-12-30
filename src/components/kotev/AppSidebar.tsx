@@ -178,7 +178,7 @@ function SidebarBody({ user, activeHref, variant }: AppSidebarProps & { variant:
  * As in Figma, its edge meets the rail's left side exactly where the top banner ends:
  * the path point (1378.83, 154.52) is pinned to (rail left, --banner-h).
  */
-function SidebarShape() {
+export function SidebarShape() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
     <svg

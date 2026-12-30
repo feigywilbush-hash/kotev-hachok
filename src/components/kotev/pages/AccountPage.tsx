@@ -12,7 +12,7 @@ import type { Lesson } from "./LessonsPage";
  *  - Phones only: shortcuts to the printables and the parents' guide (the phone tab bar has room for four pages).
  *  - "הרישיון החברתי": the child's driving licence on the social road: name, since when, the level reached,
  *    and a stamp for every law finished. (The home page tells where the child is; this is who they are.)
- *  - "המנוי השנתי": paid once a year, doesn't renew: the payment, the invoice to download, and when access ends.
+ *  - "הגישה שלי למערכת": paid once, no subscription: laws opened so far, the payment and the invoice to download.
  *  - "הקצב שלי": one law a week from the child's own sign-up day, the next dates, and whether the child keeps up.
  *  - "הפרטים שלנו" and "התראות להורה": kept in this browser until there are real accounts.
  * Sizes are px on mobile/tablet and vw on desktop (px / 19.2 from the 1920 frame), like the home page.
@@ -22,7 +22,6 @@ const DAY = 86_400_000;
 const DETAILS_KEY = "kotev-account-v1";
 /** The yearly price (an example until the payment system is connected), and how long it opens the site. */
 const PRICE = 150;
-const YEAR_DAYS = 365;
 
 type Details = { child: string; parent: string; email: string; phone: string; mailNewLaw: boolean; mailChallenge: boolean };
 
@@ -92,7 +91,7 @@ table{width:100%;border-collapse:collapse;margin-top:28px}td,th{padding:12px;bor
 <h1>כותב החוק</h1><p class="muted">חשבונית מס קבלה (לדוגמה) · מספר ${escapeHtml(inv.number)}</p>
 <p>תאריך: ${dateFmt.format(inv.paidAt)}<br>לכבוד: ${escapeHtml(inv.parentName || "ההורה")}</p>
 <table><tr><th>פריט</th><th>סכום</th></tr>
-<tr><td>מנוי שנתי לכותב החוק עבור ${escapeHtml(inv.childName)}, עד ${dateFmt.format(inv.paidAt + YEAR_DAYS * DAY)}</td><td>${inv.amount} ₪</td></tr>
+<tr><td>גישה לשנה למערכת כותב החוק עבור ${escapeHtml(inv.childName)}</td><td>${inv.amount} ₪</td></tr>
 <tr class="total"><td>סה"כ שולם</td><td>${inv.amount} ₪</td></tr></table>
 <p class="muted">שולם בכרטיס אשראי.</p><script>window.onload=()=>window.print()</script></body></html>`;
   const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
@@ -126,9 +125,11 @@ type AccountPageProps = {
   signedUpAt: number | null;
   /** The child's name was saved: the rail, the tab bar and the greetings show it right away. */
   onNameChange?: (name: string) => void;
+  /** Demo: leave the bought access, back to the sales page. */
+  onLogout?: () => void;
 };
 
-export function AccountPage({ childName, points, lessons, progress, access, signedUpAt, onNameChange }: AccountPageProps) {
+export function AccountPage({ childName, points, lessons, progress, access, signedUpAt, onNameChange, onLogout }: AccountPageProps) {
   const [details, setDetails] = useState(() => loadDetails(childName));
 
   const save = (d: Details) => {
@@ -144,7 +145,7 @@ export function AccountPage({ childName, points, lessons, progress, access, sign
 
       <div className="grid gap-4 md:gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-[1.667vw]">
         <Licence name={name} points={points} lessons={lessons} done={progress.done} signedUpAt={signedUpAt} />
-        <Subscription access={access} signedUpAt={signedUpAt} childName={name} parentName={details.parent} />
+        <Subscription access={access} signedUpAt={signedUpAt} childName={name} parentName={details.parent} total={lessons.length} />
       </div>
 
       <div className="grid gap-4 md:gap-6 lg:grid-cols-[1fr_1.35fr] lg:gap-[1.667vw]">
@@ -154,6 +155,16 @@ export function AccountPage({ childName, points, lessons, progress, access, sign
           <Notifications details={details} onChange={save} />
         </div>
       </div>
+
+      {onLogout && (
+        <button
+          type="button"
+          onClick={onLogout}
+          className="self-center rounded-full px-5 py-2 text-[16px] underline-offset-4 opacity-80 hover:underline md:text-[18px] lg:text-[1vw]"
+        >
+          יציאה מהמערכת (לדוגמה: חזרה לעמוד המכירה)
+        </button>
+      )}
     </div>
   );
 }
@@ -231,51 +242,55 @@ function Field({ label, value, wide }: { label: string; value: string; wide?: bo
 }
 
 /** The yearly subscription: paid once, opens the site for a year, and doesn't renew by itself. */
-function Subscription({ access, signedUpAt, childName, parentName }: { access: Access; signedUpAt: number | null; childName: string; parentName: string }) {
-  const now = Date.now();
+const YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+
+function Subscription({ access, signedUpAt, childName, parentName, total }: { access: Access; signedUpAt: number | null; childName: string; parentName: string; total: number }) {
   if (!access.signedUp || signedUpAt == null) {
     return (
       <section aria-labelledby="sub-title" className={cn(card, "flex flex-col gap-5 p-5 motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] md:p-8 lg:gap-[1.2vw] lg:p-[2vw]")}>
         <div className="flex items-center justify-between gap-3">
-          <h2 id="sub-title" className={sectionTitle}>המנוי</h2>
+          <h2 id="sub-title" className={sectionTitle}>הגישה למערכת</h2>
           <Pill className="bg-surface">חוק 1 לניסיון</Pill>
         </div>
-        <p className={small}>החוק הראשון פתוח לכולם, כדי להכיר את הדרך. אחרי ההרשמה נפתח החוק השני, ומשם חוק חדש בכל שבוע, לשנה שלמה.</p>
+        <p className={small}>החוק הראשון פתוח לכולם, כדי להכיר את הדרך. אחרי הרכישה נפתח החוק השני, ומשם חוק חדש בכל שבוע.</p>
         <p className="leading-none">
           <span className="text-[44px] font-bold text-primary md:text-[64px] lg:text-[3.8vw]">{PRICE} ₪</span>
-          <span className="text-[20px] md:text-[28px] lg:text-[1.667vw]"> לשנה</span>
+          <span className="text-[20px] md:text-[28px] lg:text-[1.667vw]"> לשנה, בלי חידוש</span>
         </p>
-        <button type="button" className={cn(sunButton, "mt-auto")}>להרשמה</button>
+        <a href="#home" className={cn(sunButton, "mt-auto text-center")}>לרכישה</a>
       </section>
     );
   }
 
-  const endsAt = signedUpAt + YEAR_DAYS * DAY;
-  const daysLeft = Math.max(0, Math.ceil((endsAt - now) / DAY));
-  const used = Math.min(1, (now - signedUpAt) / (YEAR_DAYS * DAY));
   const invoice = { number: invoiceNumber(signedUpAt), paidAt: signedUpAt, amount: PRICE, childName, parentName };
 
   return (
     <section aria-labelledby="sub-title" className={cn(card, "flex flex-col gap-5 p-5 motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] md:p-8 lg:gap-[1.2vw] lg:p-[2vw]")}>
       <div className="flex items-center justify-between gap-3">
-        <h2 id="sub-title" className={sectionTitle}>המנוי השנתי</h2>
-        <Pill className={daysLeft > 30 ? "bg-lime" : "bg-brand-sun"}>{daysLeft > 0 ? "פעיל" : "הסתיים"}</Pill>
+        <h2 id="sub-title" className={sectionTitle}>הגישה שלי למערכת</h2>
+        <Pill className="bg-lime">פעילה</Pill>
       </div>
 
       <div>
-        <p className={small}>הגישה פתוחה עד</p>
-        <p className="text-[34px] font-bold leading-tight text-primary md:text-[44px] lg:text-[2.5vw]">{dateFmt.format(endsAt)}</p>
+        <p className={small}>חוקים שנפתחו לי</p>
+        <p className="text-[34px] font-bold leading-tight text-primary md:text-[44px] lg:text-[2.5vw]">
+          {access.open} מתוך {total}
+        </p>
         <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-progress-track md:h-3 lg:mt-[0.5vw] lg:h-[0.625vw]" role="presentation">
-          <div className="h-full rounded-full bg-primary transition-[width] duration-700" style={{ width: `${used * 100}%` }} />
+          <div className="h-full rounded-full bg-primary transition-[width] duration-700" style={{ width: `${(access.open / total) * 100}%` }} />
         </div>
-        <p className="mt-1.5 text-[14px] opacity-80 md:text-[17px] lg:mt-[0.4vw] lg:text-[0.95vw]">נשארו עוד {daysLeft} ימים. המנוי לא מתחדש לבד.</p>
+        <p className="mt-1.5 text-[14px] opacity-80 md:text-[17px] lg:mt-[0.4vw] lg:text-[0.95vw]">
+          {access.nextInDays == null ? "כל החוקים פתוחים." : `החוק הבא נפתח בעוד ${access.nextInDays} ימים.`}
+        </p>
       </div>
 
       <dl className="grid grid-cols-2 gap-3 rounded-[16px] bg-surface p-4 md:p-5 lg:gap-[0.8vw] lg:rounded-[1vw] lg:p-[1.1vw]">
-        <Field label="תאריך התשלום" value={dateFmt.format(signedUpAt)} />
+        <Field label="תאריך הרכישה" value={dateFmt.format(signedUpAt)} />
+        <Field label="הגישה בתוקף עד" value={dateFmt.format(signedUpAt + YEAR_MS)} />
         <Field label="סכום" value={`${PRICE} ₪`} />
         <Field label="מספר חשבונית" value={invoice.number} />
         <Field label="אמצעי תשלום" value="כרטיס אשראי" />
+        <Field label="חידוש אוטומטי" value="לא" />
       </dl>
 
       <button

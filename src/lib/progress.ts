@@ -114,3 +114,49 @@ export function accessFor(signedUpAt: number | null, total: number, now = Date.n
   const open = Math.min(total, 2 + Math.floor(days / 7));
   return { open, nextInDays: open >= total ? null : 7 - (days % 7), signedUp: true };
 }
+
+/* ---------- bought access or not ---------- */
+
+const MEMBER_KEY = "kotev-member-v1";
+
+/** Whether this browser has bought access (until real accounts and payments, a demo flag). */
+export function loadMember(): boolean {
+  try {
+    return window.localStorage.getItem(MEMBER_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function saveMember(member: boolean) {
+  try {
+    if (member) window.localStorage.setItem(MEMBER_KEY, "1");
+    else window.localStorage.removeItem(MEMBER_KEY);
+  } catch {
+    // Storage blocked.
+  }
+}
+
+/* ---------- surprises opened ---------- */
+
+const SURPRISE_KEY = "kotev-surprises-v1";
+
+/** Laws whose end-of-law surprise card was already scratched. */
+export function loadOpenedSurprises(): number[] {
+  try {
+    const v = JSON.parse(window.localStorage.getItem(SURPRISE_KEY) ?? "[]") as unknown;
+    return Array.isArray(v) ? v.filter((n): n is number => typeof n === "number") : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveOpenedSurprise(lesson: number) {
+  const all = loadOpenedSurprises();
+  if (all.includes(lesson)) return;
+  try {
+    window.localStorage.setItem(SURPRISE_KEY, JSON.stringify([...all, lesson]));
+  } catch {
+    // Storage blocked.
+  }
+}
