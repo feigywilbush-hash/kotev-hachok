@@ -53,6 +53,13 @@ export const lesson1: LessonContent = {
           { start: 20.6, end: 29.6 },
         ],
       },
+      {
+        instruction:
+          "צפה בסרטון: כותב החוק אוהב להציץ בקלפים של החברים. תגלה אילו שלושה כללים עוזרים לו לשמור על הפרטיות של החברים בזמן המשחק.",
+        title: "כותב החוק משחק בקלפים: שומרים על פרטיות במשחק",
+        src: "./assets/privacy-cards.mp4",
+        poster: "./assets/privacy-cards-poster.jpg",
+      },
     ],
   },
   quiz: [
