@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Download, Lock, Sparkles } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { loadChallengeDays, saveChallengeDays, weekKey, type Progress } from "@/lib/progress";
+import { loadChallengeDays, saveChallengeDays, weekKey, type Access, type Progress } from "@/lib/progress";
 import { CHALLENGES, WEEK_DAYS, tipOfTheDay } from "@/home/homeContent";
 import { buildThreads, loadStored, FORUM_HASH } from "@/forum/forumData";
 import { ArrowLeftIcon, ForumIcon, LessonsIcon } from "../icons";
 import { softCard, softShadow } from "../steps/StepParts";
+import { LessonVideo } from "../steps/LessonVideo";
 import type { Lesson } from "./LessonsPage";
 
 /*
@@ -14,7 +15,8 @@ import type { Lesson } from "./LessonsPage";
  *  1. "ממשיכים בדרך": the law and step they stopped at, with one yellow button back into it.
  *  2. Snails collected and laws finished.
  *  3. "המסלול שלי": all 20 laws as stops on the lesson road, the snail standing on the current one.
- *  4. Shortcuts: the newest forum question, all lessons, and the current law's sheet to print.
+ *  3. "כל מה שצריך לחוק": the current law's video, its rule in short, the tip of the day, its sheet to print and the challenge at home.
+ *  4. Shortcuts: the newest forum question and all lessons.
  * Sizes are px on mobile/tablet and vw on desktop (px / 19.2 from the 1920 frame), like the lessons page.
  */
 
@@ -22,7 +24,11 @@ const SNAIL_SRC = "./assets/snail.png";
 
 export type HomeLesson = Lesson & {
   /** Built laws only: the step names, and the "יישום בבית" sheet to download. */
-  sheet?: { href: string; name: string };
+  sheet?: { href: string; name: string; image: { src: string; alt: string } };
+  /** Built laws only: the social-road rule in short, and the law's first video. */
+  week?: { rule: ReactNode; video?: { src: string; poster: string; title: string } };
+  /** Laws not open to this child yet: in how many days this one opens. */
+  opensInDays?: number;
 };
 
 type HomePageProps = {
@@ -30,6 +36,8 @@ type HomePageProps = {
   lessons: HomeLesson[];
   steps: string[];
   progress: Progress;
+  /** Which laws are open to this child (law 1 for everyone, then one a week from the sign-up day). */
+  access: Access;
   /** Address of a law's step. */
   stepHref: (lesson: number, step: number) => string;
   /** Counts a snail once per key. */
@@ -51,9 +59,19 @@ export function HomeBanner({ userName }: { userName: string }) {
 const card = cn("rounded-[24px] bg-card sm:rounded-[32px] lg:rounded-[1.667vw]", softCard, softShadow);
 const sectionTitle = "text-[24px] font-bold leading-tight md:text-[30px] lg:text-[1.667vw]";
 
-export function HomePage({ points, lessons, steps, progress, stepHref, onEarn }: HomePageProps) {
+export function HomePage({ points, lessons: allLessons, steps, progress, access, stepHref, onEarn }: HomePageProps) {
+  // Laws past the child's own opening schedule are closed: no link, and the days until each one opens.
+  const lessons: HomeLesson[] = allLessons.map((l) =>
+    l.number <= access.open
+      ? l
+      : { ...l, href: undefined, opensInDays: access.nextInDays == null ? undefined : access.nextInDays + 7 * (l.number - access.open - 1) },
+  );
   const built = lessons.filter((l) => l.href);
-  const current = built.find((l) => l.number === progress.lesson) ?? built[0];
+  // Where the child is now; and the newest law opened to them, if it's a different one they haven't finished.
+  const current = built.find((l) => l.number === progress.lesson) ?? built[built.length - 1];
+  const latest = lessons[access.open - 1];
+  const newLaw = latest?.href && latest.number !== current.number && !progress.done.includes(latest.number) ? latest : undefined;
+  const currentIsNew = access.signedUp && access.open > 1 && current.number === access.open;
   const fresh = progress.lesson === 1 && progress.step === 0 && progress.done.length === 0;
   const stepIndex = current.number === progress.lesson ? progress.step : 0;
   const doneCount = progress.done.length;
@@ -62,6 +80,9 @@ export function HomePage({ points, lessons, steps, progress, stepHref, onEarn }:
 
   return (
     <div className="flex flex-col gap-8 px-4 pb-12 pt-6 md:gap-10 md:px-8 md:pt-10 lg:gap-[2.2vw] lg:px-[3.5vw] lg:pb-[3vw] lg:pt-[2.6vw]">
+      {/* a law that just opened, when the child is still in the middle of an earlier one */}
+      {newLaw && <NewLawBanner lesson={newLaw} href={stepHref(newLaw.number, 0)} />}
+
       {/* 1 + 2: continue, and the two counters */}
       <div className="grid gap-4 md:gap-6 lg:grid-cols-[1.75fr_1fr] lg:gap-[1.667vw]">
         <ContinueCard
@@ -69,6 +90,7 @@ export function HomePage({ points, lessons, steps, progress, stepHref, onEarn }:
           steps={steps}
           stepIndex={stepIndex}
           fresh={fresh}
+          isNew={currentIsNew}
           href={stepHref(current.number, stepIndex)}
         />
         <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-1 lg:gap-[1.667vw]">
@@ -93,13 +115,8 @@ export function HomePage({ points, lessons, steps, progress, stepHref, onEarn }:
         </div>
       </div>
 
-      {/* this week's challenge at home, and the tip of the day */}
-      <div className="grid gap-4 md:gap-6 lg:grid-cols-[1.75fr_1fr] lg:gap-[1.667vw]">
-        {CHALLENGES[current.number] && (
-          <WeekChallenge key={current.number} lesson={current} text={CHALLENGES[current.number]} onEarn={onEarn} />
-        )}
-        <DailyTip />
-      </div>
+      {/* everything for the law the child is on this week */}
+      <WeekLaw lesson={current} onEarn={onEarn} />
 
       {/* 3: the road of all the laws */}
       <section aria-labelledby="road-title" className="motion-safe:animate-fade-up motion-safe:[animation-delay:200ms]">
@@ -119,7 +136,7 @@ export function HomePage({ points, lessons, steps, progress, stepHref, onEarn }:
       </div>
 
       {/* 4: shortcuts */}
-      <section aria-label="קיצורי דרך" className="grid gap-4 md:grid-cols-3 md:gap-6 lg:gap-[1.667vw]">
+      <section aria-label="קיצורי דרך" className="grid gap-4 md:grid-cols-2 md:gap-6 lg:gap-[1.667vw]">
         <Shortcut
           href={newest ? `${FORUM_HASH}/${encodeURIComponent(newest.id)}` : FORUM_HASH}
           icon={<ForumIcon className="size-full" />}
@@ -131,19 +148,9 @@ export function HomePage({ points, lessons, steps, progress, stepHref, onEarn }:
           href="#lessons"
           icon={<LessonsIcon className="size-[66%]" />}
           kicker="כל השיעורים"
-          title={`${built.length} חוקים מחכים לך`}
+          title={`${built.length} חוקים פתוחים לך`}
           delay={320}
         />
-        {current.sheet && (
-          <Shortcut
-            href={current.sheet.href}
-            download={current.sheet.name}
-            icon={<Download className="size-[58%]" strokeWidth={2.4} />}
-            kicker="להדפסה בבית"
-            title={`דף פעילות: ${current.title}`}
-            delay={380}
-          />
-        )}
       </section>
     </div>
   );
@@ -155,12 +162,15 @@ function ContinueCard({
   steps,
   stepIndex,
   fresh,
+  isNew,
   href,
 }: {
   lesson: HomeLesson;
   steps: string[];
   stepIndex: number;
   fresh: boolean;
+  /** The law the child is on is also the one that just opened: one card says both. */
+  isNew: boolean;
   href: string;
 }) {
   return (
@@ -168,11 +178,12 @@ function ContinueCard({
       {lesson.image && (
         <a href={href} tabIndex={-1} aria-hidden="true" className="group relative block aspect-[4/3] overflow-hidden rounded-[16px] bg-surface sm:rounded-[24px] md:self-center lg:rounded-[1.25vw]">
           <img src={lesson.image.src} alt="" className="size-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]" />
+          {isNew && <NewBadge />}
         </a>
       )}
       <div className="flex flex-col justify-between gap-5 px-3 pb-3 md:py-3 md:pe-4 md:ps-0 lg:gap-[1.25vw] lg:py-[0.8vw] lg:pe-[1vw]">
         <div className="text-right">
-          <p className="text-[15px] md:text-[18px] lg:text-[1.05vw]">{fresh ? "מתחילים את הדרך" : "ממשיכים מאיפה שעצרת"}</p>
+          <p className="text-[15px] md:text-[18px] lg:text-[1.05vw]">{isNew && stepIndex === 0 ? "נפתח לך חוק חדש" : fresh ? "מתחילים את הדרך" : "ממשיכים מאיפה שעצרת"}</p>
           <p className="mt-1 font-hand text-[34px] leading-normal md:text-[44px] lg:text-[2.6vw]">חוק מספר {lesson.number}</p>
           <h2 className="-mt-3 text-[34px] font-bold leading-[1.1] text-primary md:-mt-4 md:text-[44px] lg:-mt-[1.1vw] lg:text-[2.8vw]">{lesson.title}</h2>
         </div>
@@ -201,7 +212,7 @@ function ContinueCard({
           href={href}
           className="group flex w-full items-center justify-between rounded-full bg-brand-sun p-3 text-right transition-[filter,transform] duration-200 hover:brightness-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] md:p-3.5 lg:p-[0.7vw]"
         >
-          <span className="ps-3 text-[18px] md:ps-4 md:text-[22px] lg:ps-[0.833vw] lg:text-[1.25vw]">{fresh ? "יוצאים לדרך" : "ממשיכים לנסוע"}</span>
+          <span className="ps-3 text-[18px] md:ps-4 md:text-[22px] lg:ps-[0.833vw] lg:text-[1.25vw]">{fresh ? "יוצאים לדרך" : isNew && stepIndex === 0 ? "מתחילים את החוק" : "ממשיכים לנסוע"}</span>
           <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card md:size-12 lg:size-[2.6vw]">
             <ArrowLeftIcon className="size-6 text-primary transition-transform duration-300 ease-out motion-safe:group-hover:-translate-x-1 lg:size-[1.25vw]" />
           </span>
@@ -311,11 +322,12 @@ function RoadStop({
         )}
       >
         {title}
+        {locked && lesson.opensInDays != null && ` · בעוד ${lesson.opensInDays} ימים`}
       </span>
     </>
   );
 
-  const label = `חוק מספר ${number}: ${title}${isDone ? " (סיימתי)" : isCurrent ? " (אני כאן)" : locked ? " (בקרוב)" : ""}`;
+  const label = `חוק מספר ${number}: ${title}${isDone ? " (סיימתי)" : isCurrent ? " (אני כאן)" : locked ? (lesson.opensInDays != null ? ` (נפתח בעוד ${lesson.opensInDays} ימים)` : " (עוד לא נפתח)") : ""}`;
 
   return (
     <li ref={itemRef} className="relative flex justify-center" aria-current={isCurrent ? "step" : undefined}>
@@ -438,7 +450,7 @@ function WeekChallenge({ lesson, text, onEarn }: { lesson: HomeLesson; text: str
 /** A short tip from כותב החוק, a different one every day. */
 function DailyTip() {
   return (
-    <aside aria-label="טיפ מכותב החוק" className={cn(card, "relative flex flex-col justify-center gap-3 overflow-hidden bg-surface p-5 motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] md:p-7 lg:gap-[0.8vw] lg:p-[1.667vw]")}>
+    <aside aria-label="טיפ מכותב החוק" className={cn(card, "relative flex flex-col justify-center gap-3 overflow-hidden bg-card p-5 motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] md:p-7 lg:gap-[0.8vw] lg:p-[1.667vw]")}>
       <p className="flex items-center gap-2 text-[15px] text-primary md:text-[18px] lg:gap-[0.5vw] lg:text-[1.05vw]">
         <Sparkles className="size-5 lg:size-[1.15vw]" strokeWidth={2.2} />
         הטיפ של היום
@@ -486,22 +498,137 @@ function SignShelf({ lessons, done }: { lessons: HomeLesson[]; done: number[] })
   );
 }
 
-/** The next law that isn't open yet: its picture and name, "בקרוב". */
+/** The next law that isn't open to the child yet: its picture and name, and in how many days it opens for them. */
 function ComingSoon({ lesson }: { lesson: HomeLesson }) {
+  const days = lesson.opensInDays;
+  const when = days == null ? "נפתח אחרי ההרשמה" : days === 1 ? "נפתח לך מחר!" : `נפתח לך בעוד ${days} ימים`;
   return (
     <aside aria-label="החוק הבא" className={cn(card, "flex flex-col gap-3 p-2 motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] sm:p-3 lg:gap-[0.6vw] lg:p-[0.833vw]")}>
       {lesson.image && (
         <div className="relative aspect-[16/9] overflow-hidden rounded-[16px] bg-surface sm:rounded-[24px] lg:rounded-[1.25vw]">
           <img src={lesson.image.src} alt={lesson.image.alt} loading="lazy" className="size-full object-cover" />
           <span className="absolute right-3 top-3 rounded-full bg-brand-sun px-3 py-1 text-[14px] font-bold md:text-[16px] lg:right-[0.8vw] lg:top-[0.8vw] lg:px-[0.8vw] lg:py-[0.3vw] lg:text-[0.94vw]">
-            בקרוב
+            {when}
           </span>
         </div>
       )}
       <div className="px-3 pb-2 text-right lg:px-[0.8vw] lg:pb-[0.5vw]">
         <p className="font-hand text-[30px] leading-normal md:text-[38px] lg:text-[2.1vw]">חוק מספר {lesson.number}</p>
         <h2 className="-mt-2.5 text-[26px] font-bold leading-tight text-primary md:-mt-3 md:text-[32px] lg:-mt-[0.8vw] lg:text-[1.9vw]">{lesson.title}</h2>
+        <p className="mt-1 text-[15px] md:text-[18px] lg:mt-[0.3vw] lg:text-[1.05vw]">כל שבוע נפתח לך חוק חדש</p>
       </div>
     </aside>
+  );
+}
+
+/**
+ * "כל מה שצריך לחוק": one band with everything for the law the child is on:
+ * its video, the rule in short with the tip of the day, the sheet to print, and the challenge at home.
+ */
+function WeekLaw({ lesson, onEarn }: { lesson: HomeLesson; onEarn: (key: string) => void }) {
+  const { week, sheet } = lesson;
+  const challenge = CHALLENGES[lesson.number];
+  return (
+    <section
+      aria-labelledby="week-law-title"
+      className="rounded-[28px] bg-surface p-3 motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] sm:rounded-[40px] sm:p-5 md:p-6 lg:rounded-[2.2vw] lg:p-[1.667vw]"
+    >
+      <header className="mb-4 px-2 text-right md:mb-5 lg:mb-[1.25vw] lg:px-[0.5vw]">
+        <p className="font-hand text-[30px] leading-normal md:text-[40px] lg:text-[2.4vw]">כל מה שצריך לחוק</p>
+        <h2 id="week-law-title" className="-mt-2.5 text-[28px] font-bold leading-tight text-primary md:-mt-3 md:text-[40px] lg:-mt-[0.9vw] lg:text-[2.5vw]">
+          חוק {lesson.number}: {lesson.title}
+        </h2>
+      </header>
+
+      <div className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-[1.35fr_1fr_0.75fr] lg:gap-[1.25vw]">
+        {week?.video && (
+          <div className={cn(card, "flex flex-col gap-3 p-2 sm:p-3 md:col-span-2 lg:col-span-1 lg:gap-[0.6vw] lg:p-[0.833vw]")}>
+            <div className="relative aspect-video overflow-hidden rounded-[16px] bg-foreground sm:rounded-[24px] lg:rounded-[1.25vw]">
+              <LessonVideo src={week.video.src} poster={week.video.poster} title={week.video.title} />
+            </div>
+            <p className="px-2 pb-1 text-[15px] md:text-[18px] lg:px-[0.5vw] lg:pb-[0.3vw] lg:text-[1.05vw]">
+              <strong>הסרטון של החוק.</strong> רוצים לראות שוב? אפשר כאן.
+            </p>
+          </div>
+        )}
+
+        <div className="flex flex-col gap-4 md:gap-5 lg:gap-[1.25vw]">
+          {week?.rule && (
+            <div className={cn(card, "flex-1 p-5 text-right md:p-6 lg:p-[1.4vw]")}>
+              <h3 className="text-[18px] font-bold md:text-[22px] lg:text-[1.3vw]">בכביש החברתי:</h3>
+              <div className="mt-2 text-[16px] leading-relaxed md:text-[18px] lg:mt-[0.5vw] lg:text-[1.05vw]">{week.rule}</div>
+            </div>
+          )}
+          <DailyTip />
+        </div>
+
+        {sheet && (
+          <a
+            href={sheet.href}
+            download={sheet.name}
+            className={cn(
+              card,
+              "group flex flex-col gap-3 p-2 transition-transform duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-3 lg:gap-[0.6vw] lg:p-[0.833vw]",
+            )}
+          >
+            <div className="flex aspect-[3/4] items-center justify-center overflow-hidden rounded-[16px] bg-background p-3 sm:rounded-[24px] lg:rounded-[1.25vw] lg:p-[0.8vw] max-md:aspect-[4/3]">
+              <img src={sheet.image.src} alt={sheet.image.alt} loading="lazy" className="max-h-full max-w-full rotate-[-2deg] object-contain shadow-[0_6px_18px_hsl(var(--mist)/0.6)] transition-transform duration-300 group-hover:rotate-0" />
+            </div>
+            <span className="flex items-center justify-between gap-3 px-2 pb-1 lg:px-[0.5vw] lg:pb-[0.3vw]">
+              <span className="text-right">
+                <span className="block text-[14px] opacity-80 md:text-[16px] lg:text-[0.94vw]">יישום בבית</span>
+                <span className="block text-[17px] font-bold md:text-[19px] lg:text-[1.1vw]">דף להדפסה</span>
+              </span>
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-sun text-primary md:size-12 lg:size-[2.6vw]">
+                <Download className="size-5 lg:size-[1.2vw]" strokeWidth={2.4} />
+              </span>
+            </span>
+          </a>
+        )}
+
+        {challenge && (
+          <div className="md:col-span-2 lg:col-span-3">
+            <WeekChallenge key={lesson.number} lesson={lesson} text={challenge} onEarn={onEarn} />
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** "חדש!" sticker on a law's picture. */
+function NewBadge() {
+  return (
+    <span className="absolute right-3 top-3 rounded-full bg-brand-sun px-3 py-1 text-[14px] font-bold shadow-sm md:text-[16px] lg:right-[0.8vw] lg:top-[0.8vw] lg:px-[0.8vw] lg:py-[0.3vw] lg:text-[0.94vw]">
+      חדש! נפתח לך השבוע
+    </span>
+  );
+}
+
+/** A law that just opened for the child while they're still in an earlier one: a yellow strip that leads to it. */
+function NewLawBanner({ lesson, href }: { lesson: HomeLesson; href: string }) {
+  return (
+    <a
+      href={href}
+      className={cn(
+        card,
+        "group flex items-center gap-4 bg-brand-sun/45 p-2 pe-4 transition-transform duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:animate-fade-up sm:p-3 sm:pe-5 md:gap-6 lg:gap-[1.25vw] lg:p-[0.833vw] lg:pe-[1.4vw]",
+      )}
+    >
+      {lesson.image && (
+        <span className="block aspect-[4/3] w-[110px] shrink-0 overflow-hidden rounded-[16px] md:w-[180px] md:rounded-[20px] lg:w-[11vw] lg:rounded-[1.05vw]">
+          <img src={lesson.image.src} alt="" className="size-full object-cover" />
+        </span>
+      )}
+      <span className="min-w-0 flex-1 text-right">
+        <span className="block text-[14px] font-bold text-primary md:text-[18px] lg:text-[1.05vw]">חדש! נפתח לך השבוע</span>
+        <span className="block font-hand text-[26px] leading-normal md:text-[36px] lg:text-[2.1vw]">חוק מספר {lesson.number}</span>
+        <span className="-mt-2 block text-[22px] font-bold leading-tight md:-mt-3 md:text-[32px] lg:-mt-[0.75vw] lg:text-[2vw]">{lesson.title}</span>
+      </span>
+      <span className="max-md:hidden text-[18px] lg:text-[1.15vw]">אפשר להתחיל כשתסיים את החוק הנוכחי, או כבר עכשיו</span>
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card md:size-12 lg:size-[2.6vw]">
+        <ArrowLeftIcon className="size-6 text-primary transition-transform duration-300 ease-out motion-safe:group-hover:-translate-x-1 lg:size-[1.25vw]" />
+      </span>
+    </a>
   );
 }

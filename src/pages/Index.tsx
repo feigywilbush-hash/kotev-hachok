@@ -9,7 +9,7 @@ import { ForumBanner, ForumPage } from "@/components/kotev/pages/ForumPage";
 import { FORUM_HASH, isForumHash } from "@/forum/forumData";
 import { HomeBanner, HomePage, type HomeLesson } from "@/components/kotev/pages/HomePage";
 import { LessonsBanner, LessonsPage, type Lesson } from "@/components/kotev/pages/LessonsPage";
-import { loadEarned, loadProgress, saveEarned, saveVisit } from "@/lib/progress";
+import { accessFor, loadEarned, loadProgress, saveEarned, saveVisit } from "@/lib/progress";
 import { HomePracticeStep } from "@/components/kotev/steps/HomePracticeStep";
 import { IntroStep } from "@/components/kotev/steps/IntroStep";
 import { NoEntryVideo } from "@/components/kotev/steps/NoEntryVideo";
@@ -115,8 +115,20 @@ const LESSONS: Lesson[] = Array.from({ length: LESSON_COUNT }, (_, i) => {
 /** The home page lists the same laws, with each built law's sheet to print. */
 const HOME_LESSONS: HomeLesson[] = LESSONS.map((l, i) => {
   const built = BUILT_LESSONS[i];
-  return built ? { ...l, sheet: { href: built.home.downloadHref, name: built.home.downloadName } } : l;
+  if (!built) return l;
+  const firstVideo = built.video ?? built.socialParts?.[0]?.video;
+  return {
+    ...l,
+    sheet: { href: built.home.downloadHref, name: built.home.downloadName, image: built.home.sheet },
+    week: { rule: built.intro.socialText, video: firstVideo && { src: firstVideo.src, poster: firstVideo.poster, title: firstVideo.title } },
+  };
 });
+
+/**
+ * When the child signed up (null = not signed up: only law 1 is open). Until there are real accounts,
+ * the demo child "דניאל" signed up 10 days ago, so laws 1-3 are open and law 4 opens in 4 days.
+ */
+const DEMO_SIGNED_UP_AT: number | null = Date.now() - 10 * 86_400_000;
 
 const HOME_HASH = "#home";
 /** The site opens on the home page (no address, or #home). */
@@ -205,6 +217,7 @@ const Index = () => {
           lessons={HOME_LESSONS}
           steps={LESSON_STEPS}
           progress={loadProgress()}
+          access={accessFor(DEMO_SIGNED_UP_AT, LESSON_COUNT)}
           stepHref={stepHash}
           onEarn={earn}
         />
