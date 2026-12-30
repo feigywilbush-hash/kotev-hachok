@@ -115,7 +115,13 @@ const LESSONS: Lesson[] = Array.from({ length: LESSON_COUNT }, (_, i) => {
 /** The home page lists the same laws, with each built law's sheet to print. */
 const HOME_LESSONS: HomeLesson[] = LESSONS.map((l, i) => {
   const built = BUILT_LESSONS[i];
-  return built ? { ...l, sheet: { href: built.home.downloadHref, name: built.home.downloadName } } : l;
+  if (!built) return l;
+  const firstVideo = built.video ?? built.socialParts?.[0]?.video;
+  return {
+    ...l,
+    sheet: { href: built.home.downloadHref, name: built.home.downloadName, image: built.home.sheet },
+    week: { rule: built.intro.socialText, video: firstVideo && { src: firstVideo.src, poster: firstVideo.poster, title: firstVideo.title } },
+  };
 });
 
 const HOME_HASH = "#home";
