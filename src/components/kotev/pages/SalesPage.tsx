@@ -29,7 +29,7 @@ type SalesPageProps = {
 };
 
 const wrap = "mx-auto w-full max-w-[1280px] px-5 md:px-10";
-const h2 = "text-[clamp(30px,3.4vw,52px)] font-bold leading-[1.12] text-foreground";
+const h2 = "text-balance text-[clamp(30px,3.4vw,52px)] font-bold leading-[1.12] text-foreground";
 const kicker = "font-hand text-[clamp(26px,2.4vw,40px)] leading-normal text-foreground";
 const body = "text-[clamp(17px,1.25vw,21px)] leading-relaxed";
 const softShadow = "shadow-[3px_9px_24px_0_hsl(var(--mist)/0.35)]";
@@ -81,6 +81,7 @@ export function SalesPage({ lessons, trialHref, joinOpen, onJoinOpenChange, onDe
         <Method />
         <Benefits />
         <Steps />
+        <Screens />
         <Inside lessons={lessons} trialHref={trialHref} />
         <Founder />
         <Price onJoin={openJoin} />
@@ -140,6 +141,35 @@ function scrollToId(e: React.MouseEvent, href: string) {
 
 /* ---------- hero ---------- */
 
+/* ---------- device mockups: real screens of the system in a laptop and a phone ---------- */
+
+const MOCK = "./assets/mockups/";
+
+function Laptop({ src, alt, className, eager }: { src: string; alt: string; className?: string; eager?: boolean }) {
+  return (
+    <figure className={cn("relative", className)}>
+      <div className="rounded-t-[18px] bg-[#1f2a33] p-[2.2%] pb-[2.6%] shadow-[0_30px_70px_hsl(var(--mist)/0.75)]">
+        <img src={MOCK + src} alt={alt} loading={eager ? "eager" : "lazy"} className="block aspect-[16/10] w-full rounded-[6px] bg-surface object-cover object-top" />
+      </div>
+      {/* the base, slightly wider than the screen, with the notch */}
+      <div aria-hidden="true" className="relative -mx-[6%] h-[14px] rounded-b-[18px] bg-gradient-to-b from-[#d9e3e8] to-[#aebdc6] md:h-[18px]">
+        <span className="absolute left-1/2 top-0 h-[5px] w-[16%] -translate-x-1/2 rounded-b-[8px] bg-[#97a8b2]" />
+      </div>
+    </figure>
+  );
+}
+
+function Phone({ src, alt, className, eager }: { src: string; alt: string; className?: string; eager?: boolean }) {
+  return (
+    <figure className={cn("relative rounded-[13%/6%] bg-[#1f2a33] p-[3.2%] shadow-[0_24px_50px_hsl(var(--foreground)/0.28)]", className)}>
+      <img src={MOCK + src} alt={alt} loading={eager ? "eager" : "lazy"} className="block aspect-[390/844] w-full rounded-[10%/4.6%] bg-surface object-cover object-top" />
+      <span aria-hidden="true" className="absolute left-1/2 top-[3.2%] h-[2.6%] w-[30%] -translate-x-1/2 rounded-b-[12px] bg-[#1f2a33]" />
+    </figure>
+  );
+}
+
+/* ---------- hero ---------- */
+
 function Hero({ onJoin, trialHref }: { onJoin: () => void; trialHref: string }) {
   return (
     <section className="relative overflow-hidden bg-surface">
@@ -147,20 +177,20 @@ function Hero({ onJoin, trialHref }: { onJoin: () => void; trialHref: string }) 
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[64px] bg-progress-track/60 md:h-[76px]">
         <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 bg-[repeating-linear-gradient(to_left,white_0_48px,transparent_48px_88px)]" />
       </div>
-      <div className={cn(wrap, "relative grid items-center gap-10 pb-[104px] pt-10 md:pb-[120px] md:pt-14 lg:grid-cols-[1.3fr_0.9fr] lg:gap-14")}>
+      <div className={cn(wrap, "relative grid items-center gap-10 pb-[104px] pt-10 md:pb-[120px] md:pt-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10")}>
         <div className="text-right motion-safe:animate-fade-up">
           <p className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 text-[15px] md:text-[17px]">
             <Sparkles className="size-4 text-primary" />
             השיטה של רוחי סקיגן, קלינאית תקשורת
           </p>
-          <h1 className="mt-5 text-[clamp(40px,4.4vw,70px)] font-bold leading-[1.08]">
+          <h1 className="mt-5 text-[clamp(40px,3.6vw,64px)] font-bold leading-[1.08]">
             כמו שיש חוקים בכביש,
             <span className="block text-primary">יש חוקים גם בחברה.</span>
           </h1>
           <p className={cn(body, "mt-5 max-w-[34em]")}>
             כותב החוק היא מערכת דיגיטלית שמלמדת ילדים קודים חברתיים צעד אחר צעד. כל חוק חברתי מתחבר לחוק שהילד כבר מכיר מהכביש, דרך סרטונים, משחקים ותרגול בבית.
           </p>
-          <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <BuyButton onClick={onJoin} />
             <TrialLink href={trialHref} />
           </div>
@@ -169,20 +199,18 @@ function Hero({ onJoin, trialHref }: { onJoin: () => void; trialHref: string }) 
           </p>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[560px] motion-safe:animate-fade-in-scale">
-          <div className="relative rotate-[2.5deg] rounded-[36px] bg-card p-3 shadow-[0_24px_60px_hsl(var(--mist)/0.7)] md:p-4">
-            <img src="./assets/intro-no-entry.webp" alt="ילד עם כובע כחול-לבן עומד ליד תמרור אין כניסה ומביט בו" className="aspect-[4/5] w-full rounded-[26px] object-cover" />
+        <div className="relative mx-auto w-full max-w-[760px] pb-6 pl-[14%] motion-safe:animate-fade-in-scale lg:-ml-6 lg:pl-[12%]">
+          <Laptop eager src="d-traffic.webp" alt="מסך משחק הנהיגה של חוק 1: מכונית על כביש ותמרור אין כניסה" />
+          <Phone eager src="m-practice.webp" alt="מסך התרגול בפלאפון: ילד דופק על דלת סגורה" className="absolute -bottom-2 left-0 w-[27%] rotate-[-4deg]" />
+          <div className={cn("absolute -top-8 right-[-4px] rotate-[3deg] rounded-[18px] bg-card px-4 py-3 text-right md:right-[-36px]", softShadow)}>
+            <p className="text-[13px] font-bold text-primary md:text-[14px]">בכביש התנועה</p>
+            <p className="text-[15px] leading-snug md:text-[16px]">משחק נהיגה אמיתי</p>
           </div>
-          {/* the two roads, as small cards on the picture */}
-          <div className={cn("absolute -right-2 top-8 max-w-[230px] rotate-[-3deg] rounded-[20px] bg-card p-4 text-right md:-right-10", softShadow)}>
-            <p className="text-[14px] font-bold text-primary">בכביש התנועה</p>
-            <p className="mt-1 text-[16px] leading-snug">תמרור "אין כניסה": לא נכנסים.</p>
+          <div className={cn("absolute -bottom-2 right-[6%] rotate-[-2deg] rounded-[18px] bg-brand-sun px-4 py-3 text-right", softShadow)}>
+            <p className="text-[13px] font-bold md:text-[14px]">בכביש החברתי</p>
+            <p className="text-[15px] leading-snug md:text-[16px]">מתרגלים את אותו חוק</p>
           </div>
-          <div className={cn("absolute -left-2 bottom-10 max-w-[240px] rotate-[2deg] rounded-[20px] bg-brand-sun p-4 text-right md:-left-10", softShadow)}>
-            <p className="text-[14px] font-bold">בכביש החברתי</p>
-            <p className="mt-1 text-[16px] leading-snug">דלת סגורה? דופקים ומחכים לתשובה.</p>
-          </div>
-          <img src="./assets/snail.png" alt="" className="absolute -bottom-6 right-10 w-[72px] motion-safe:animate-bob md:w-[92px]" />
+          <img src="./assets/snail.png" alt="" className="absolute -bottom-6 left-[22%] w-[64px] motion-safe:animate-bob md:w-[84px]" />
         </div>
       </div>
     </section>
@@ -309,11 +337,13 @@ function Benefits() {
   return (
     <section className="py-16 md:py-24">
       <div className={wrap}>
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+        <div>
         <div className="max-w-[760px] text-right">
           <p className={kicker}>מה זה נותן לילד</p>
           <h2 className={cn(h2, "-mt-2")}>הבנה, ביטחון, וחברים שרוצים להיות איתו.</h2>
         </div>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2">
           {items.map((it) => (
             <li key={it.title} className="rounded-[28px] border border-mist/40 bg-card p-6 text-right">
               <span className="flex size-12 items-center justify-center rounded-full bg-surface text-primary">{it.icon}</span>
@@ -322,6 +352,13 @@ function Benefits() {
             </li>
           ))}
         </ul>
+        </div>
+        <div className="relative mx-auto w-full max-w-[620px] pb-6 pr-[12%]">
+          <Laptop src="d-member.webp" alt="דף הבית האישי של הילד: ממשיכים מאיפה שעצרנו, כרטיס גירוד וכל מה שצריך לחוק" />
+          <Phone src="m-home.webp" alt="יישום בבית בפלאפון: דף מדבקות להדפסה" className="absolute -bottom-4 right-0 w-[27%] rotate-[3deg]" />
+          <img src="./assets/snail.png" alt="" className="absolute -top-8 left-6 w-[64px] motion-safe:animate-bob md:w-[80px]" />
+        </div>
+        </div>
       </div>
     </section>
   );
@@ -330,33 +367,105 @@ function Benefits() {
 /* ---------- the five stops of a law ---------- */
 
 const STEPS = [
-  { name: "הקדמה", text: "מכירים את החוק: מה הוא אומר בכביש התנועה, ומה בכביש החברתי." },
-  { name: "בכביש התנועה", text: "משחק נהיגה שבו הילד שומר על החוק בעצמו, על הכביש." },
-  { name: "בכביש החברתי", text: "סרטונים קצרים עם הילד שלנו, שמראים את החוק בחיים." },
-  { name: "משחק ותרגול", text: "שאלות ומשחקים שבודקים שהחוק הובן, עם הסבר על כל תשובה." },
-  { name: "יישום בבית", text: "דף פעילות להדפסה ואתגר שבועי, לתרגול עם ההורים." },
+  { name: "הקדמה", text: "מכירים את החוק: מה הוא אומר בכביש התנועה, ומה בכביש החברתי.", shot: "intro", alt: "מסך ההקדמה של חוק 1: ילד ליד תמרור אין כניסה, וההסבר בכביש התנועה ובכביש החברתי" },
+  { name: "בכביש התנועה", text: "משחק נהיגה שבו הילד שומר על החוק בעצמו, על הכביש.", shot: "traffic", alt: "משחק הנהיגה: מכוניות על כביש ובחירה מתי להיכנס" },
+  { name: "בכביש החברתי", text: "סרטונים קצרים עם הילד שלנו, שמראים את החוק בחיים.", shot: "social", alt: "סרטון של כותב החוק שמסביר את החוק בחיים" },
+  { name: "משחק ותרגול", text: "משחקים ושאלות שבודקים שהחוק הובן, עם הסבר על כל תשובה.", shot: "practice", alt: "משחק תרגול: ילד מול דלת סגורה, ובחירה מה נכון לעשות" },
+  { name: "יישום בבית", text: "דף פעילות להדפסה ואתגר שבועי, לתרגול עם ההורים.", shot: "home", alt: "יישום בבית: דף מדבקות אין כניסה להדפסה" },
 ];
 
 function Steps() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  // the tour drives itself until the visitor picks a stop (and never with reduced motion)
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setActive((a) => (a + 1) % STEPS.length), 4500);
+    return () => window.clearInterval(id);
+  }, [paused]);
+
+  const pick = (i: number) => {
+    setActive(i);
+    setPaused(true);
+  };
+  const step = STEPS[active];
+  const desktopShot = active === 1 ? "d-traffic.webp" : `d-${step.shot}.webp`;
+  const phoneShot = active === 1 ? "m-traffic.webp" : `m-${step.shot}.webp`;
+
   return (
-    <section id="sales-steps" className="scroll-mt-24 bg-foreground py-16 text-card md:py-24">
+    <section id="sales-steps" className="scroll-mt-24 overflow-hidden bg-foreground py-16 text-card md:py-24">
       <div className={wrap}>
         <div className="mx-auto max-w-[760px] text-center">
-          <p className={cn(kicker, "text-card")}>איך זה עובד</p>
+          <p className={cn(kicker, "text-card")}>סיור במשחק</p>
           <h2 className={cn(h2, "-mt-2 text-card")}>כל חוק הוא נסיעה קצרה עם חמש תחנות.</h2>
+          <p className={cn(body, "mt-3 opacity-85")}>ככה זה נראה אצל הילד, במחשב ובפלאפון. לחצו על תחנה כדי לראות אותה.</p>
         </div>
-        <ol className="relative mt-14 grid gap-8 md:grid-cols-5 md:gap-4">
-          <span aria-hidden="true" className="absolute right-[10%] left-[10%] top-7 hidden h-1.5 rounded-full bg-[repeating-linear-gradient(to_left,hsl(var(--brand-sun))_0_26px,transparent_26px_44px)] md:block" />
-          {STEPS.map((s, i) => (
-            <li key={s.name} className="relative flex gap-4 text-right md:flex-col md:items-center md:text-center">
-              <span className="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-full bg-brand-sun text-[24px] font-bold text-foreground ring-8 ring-foreground">{i + 1}</span>
-              <span>
-                <span className="block text-[21px] font-bold">{s.name}</span>
-                <span className="mt-1 block text-[16px] leading-relaxed opacity-85">{s.text}</span>
-              </span>
+
+        <div className="mt-12 grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <ol className="flex flex-col gap-2" role="tablist" aria-label="חמש התחנות של חוק">
+            {STEPS.map((s, i) => {
+              const on = i === active;
+              return (
+                <li key={s.name} role="presentation">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    aria-controls="tour-panel"
+                    onClick={() => pick(i)}
+                    className={cn(
+                      "flex w-full items-start gap-4 rounded-[22px] p-4 text-right transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sun md:p-5",
+                      on ? "bg-card text-foreground" : "hover:bg-card/10",
+                    )}
+                  >
+                    <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-full text-[20px] font-bold", on ? "bg-brand-sun text-foreground" : "bg-card/15")}>{i + 1}</span>
+                    <span>
+                      <span className="block text-[20px] font-bold leading-tight md:text-[22px]">{s.name}</span>
+                      <span className={cn("block overflow-hidden text-[16px] leading-relaxed transition-all", on ? "mt-1 max-h-24 opacity-90" : "max-h-0 opacity-0")}>{s.text}</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+
+          <div id="tour-panel" role="tabpanel" aria-live="polite" className="relative pb-4 pl-[13%]">
+            <Laptop key={desktopShot} src={desktopShot} alt={step.alt} className="motion-safe:animate-fade-in-scale" />
+            <Phone key={phoneShot} src={phoneShot} alt={step.alt + " (בפלאפון)"} className="absolute -bottom-4 left-0 w-[26%] rotate-[-3deg] motion-safe:animate-fade-up" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- the system on a phone ---------- */
+
+const SCREENS = [
+  { src: "m-member.webp", title: "דף בית אישי", text: "הילד ממשיך בדיוק מאיפה שעצר.", alt: "דף הבית של הילד: לאן נוסעים היום, והחוק שנפתח השבוע" },
+  { src: "m-distance.webp", title: "משחקי נהיגה", text: "בכל חוק משחק אחר על הכביש.", alt: "משחק נהיגה: שומרים מרחק מהרכב שמלפנים" },
+  { src: "m-forum.webp", title: "פורום ילדים מוגן", text: "שואלים, עוזרים, וכותב החוק עונה.", alt: "פורום הילדים וכללי הפורום" },
+  { src: "m-account.webp", title: "רישיון חברתי", text: "חותמת על כל חוק שהושלם.", alt: "הרישיון החברתי של הילד עם חותמות" },
+];
+
+function Screens() {
+  return (
+    <section aria-labelledby="screens-title" className="overflow-hidden bg-surface py-16 md:py-24">
+      <div className={wrap}>
+        <div className="mx-auto max-w-[760px] text-center">
+          <p className={kicker}>עובד גם בפלאפון</p>
+          <h2 id="screens-title" className={cn(h2, "-mt-2")}>הכול במקום אחד, בכל מכשיר.</h2>
+        </div>
+        <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4 md:gap-8">
+          {SCREENS.map((sc, i) => (
+            <li key={sc.src} className={cn("text-center", i % 2 === 1 && "md:translate-y-10")}>
+              <Phone src={sc.src} alt={sc.alt} className={cn("mx-auto w-full max-w-[250px]", i % 2 ? "rotate-[2deg]" : "rotate-[-2deg]")} />
+              <p className="mt-5 text-[19px] font-bold text-primary md:text-[21px]">{sc.title}</p>
+              <p className="mt-1 text-[15px] leading-snug md:text-[17px]">{sc.text}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );
