@@ -124,12 +124,18 @@ type AccountPageProps = {
   access: Access;
   /** When the child signed up (null: not signed up, law 1 only). */
   signedUpAt: number | null;
+  /** The child's name was saved: the rail, the tab bar and the greetings show it right away. */
+  onNameChange?: (name: string) => void;
 };
 
-export function AccountPage({ childName, points, lessons, progress, access, signedUpAt }: AccountPageProps) {
+export function AccountPage({ childName, points, lessons, progress, access, signedUpAt, onNameChange }: AccountPageProps) {
   const [details, setDetails] = useState(() => loadDetails(childName));
 
-  const save = (d: Details) => (setDetails(d), saveDetails(d));
+  const save = (d: Details) => {
+    setDetails(d);
+    saveDetails(d);
+    onNameChange?.(d.child.trim());
+  };
   const name = details.child.trim() || childName;
 
   return (

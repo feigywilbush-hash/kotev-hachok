@@ -166,7 +166,7 @@ const Index = () => {
   const [showForum, setShowForum] = useState(isForumPage);
   const [showHome, setShowHome] = useState(isHomePage);
   const [showAccount, setShowAccount] = useState(isAccountPage);
-  const childName = savedChildName("דניאל");
+  const [childName, setChildName] = useState(() => savedChildName("דניאל"));
 
   // Snail points: one for each step finished and each success inside a step (and each day of the home challenge).
   // Each success counts once (keyed), so replaying the game or revisiting a step doesn't add more.
@@ -226,6 +226,7 @@ const Index = () => {
           progress={loadProgress()}
           access={accessFor(DEMO_SIGNED_UP_AT, LESSON_COUNT)}
           signedUpAt={DEMO_SIGNED_UP_AT}
+          onNameChange={(name) => setChildName(name || "דניאל")}
         />
       </KotevLayout>
     );
