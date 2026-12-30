@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Download, Lock, Sparkles } from "lucide-react";
+import { Check, Download, Gift, Sparkles } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { loadChallengeDays, saveChallengeDays, weekKey, type Access, type Progress } from "@/lib/progress";
+import { loadChallengeDays, loadOpenedSurprises, saveChallengeDays, saveOpenedSurprise, weekKey, type Access, type Progress } from "@/lib/progress";
 import { CHALLENGES, WEEK_DAYS, tipOfTheDay } from "@/home/homeContent";
 import { buildThreads, loadStored, FORUM_HASH } from "@/forum/forumData";
-import { ArrowLeftIcon, ForumIcon, LessonsIcon } from "../icons";
+import { ArrowLeftIcon, ForumIcon } from "../icons";
 import { softCard, softShadow } from "../steps/StepParts";
 import { LessonVideo } from "../steps/LessonVideo";
 import type { Lesson } from "./LessonsPage";
@@ -59,7 +59,7 @@ export function HomeBanner({ userName }: { userName: string }) {
 const card = cn("rounded-[24px] bg-card sm:rounded-[32px] lg:rounded-[1.667vw]", softCard, softShadow);
 const sectionTitle = "text-[24px] font-bold leading-tight md:text-[30px] lg:text-[1.667vw]";
 
-export function HomePage({ points, lessons: allLessons, steps, progress, access, stepHref, onEarn }: HomePageProps) {
+export function HomePage({ lessons: allLessons, steps, progress, access, stepHref, onEarn }: HomePageProps) {
   // Laws past the child's own opening schedule are closed: no link, and the days until each one opens.
   const lessons: HomeLesson[] = allLessons.map((l) =>
     l.number <= access.open
@@ -74,8 +74,6 @@ export function HomePage({ points, lessons: allLessons, steps, progress, access,
   const currentIsNew = access.signedUp && access.open > 1 && current.number === access.open;
   const fresh = progress.lesson === 1 && progress.step === 0 && progress.done.length === 0;
   const stepIndex = current.number === progress.lesson ? progress.step : 0;
-  const doneCount = progress.done.length;
-  const newest = buildThreads(loadStored())[0];
   const upcoming = lessons.find((l) => !l.href);
 
   return (
@@ -83,7 +81,7 @@ export function HomePage({ points, lessons: allLessons, steps, progress, access,
       {/* a law that just opened, when the child is still in the middle of an earlier one */}
       {newLaw && <NewLawBanner lesson={newLaw} href={stepHref(newLaw.number, 0)} />}
 
-      {/* 1 + 2: continue, and the two counters */}
+      {/* where I am, and a surprise waiting */}
       <div className="grid gap-4 md:gap-6 lg:grid-cols-[1.75fr_1fr] lg:gap-[1.667vw]">
         <ContinueCard
           lesson={current}
@@ -93,65 +91,20 @@ export function HomePage({ points, lessons: allLessons, steps, progress, access,
           isNew={currentIsNew}
           href={stepHref(current.number, stepIndex)}
         />
-        <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-1 lg:gap-[1.667vw]">
-          <div className={cn(card, "flex flex-col justify-between gap-2 bg-brand-sun/45 p-5 motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] md:p-7 lg:gap-[0.5vw] lg:p-[1.667vw]")}>
-            <p className="text-[16px] md:text-[22px] lg:text-[1.25vw]">החלזונות שלי</p>
-            <div dir="ltr" className="flex items-center justify-end gap-2 lg:gap-[0.6vw]">
-              <span className="text-[44px] font-bold leading-none md:text-[64px] lg:text-[3.8vw]">{points}</span>
-              <img src={SNAIL_SRC} alt="" className="w-[44px] md:w-[64px] lg:w-[3.6vw]" />
-            </div>
-            <p className="text-[14px] opacity-80 md:text-[18px] lg:text-[0.99vw]">על כל שלב והצלחה</p>
-          </div>
-          <div className={cn(card, "flex flex-col justify-between gap-2 p-5 motion-safe:animate-fade-up motion-safe:[animation-delay:140ms] md:p-7 lg:gap-[0.5vw] lg:p-[1.667vw]")}>
-            <p className="text-[16px] md:text-[22px] lg:text-[1.25vw]">חוקים שסיימתי</p>
-            <p className="leading-none">
-              <span className="text-[44px] font-bold text-primary md:text-[64px] lg:text-[3.8vw]">{doneCount}</span>
-              <span className="text-[20px] md:text-[28px] lg:text-[1.667vw]"> מתוך {lessons.length}</span>
-            </p>
-            <div className="h-2.5 overflow-hidden rounded-full bg-progress-track md:h-3 lg:h-[0.625vw]" role="presentation">
-              <div className="h-full rounded-full bg-primary transition-[width] duration-700" style={{ width: `${(doneCount / lessons.length) * 100}%` }} />
-            </div>
-          </div>
-        </div>
+        <SurpriseCard done={progress.done} current={current} lessons={lessons} onEarn={onEarn} />
       </div>
 
       {/* everything for the law the child is on this week */}
       <WeekLaw lesson={current} onEarn={onEarn} />
 
-      {/* 3: the road of all the laws */}
-      <section aria-labelledby="road-title" className="motion-safe:animate-fade-up motion-safe:[animation-delay:200ms]">
-        <div className="mb-3 flex items-baseline justify-between gap-4 md:mb-4 lg:mb-[1vw]">
-          <h2 id="road-title" className={sectionTitle}>המסלול שלי</h2>
-          <a href="#lessons" className="rounded-full text-[16px] text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-[20px] lg:text-[1.1vw]">
-            לכל השיעורים
-          </a>
-        </div>
-        <LawRoad lessons={lessons} current={current.number} done={progress.done} />
-      </section>
-
-      {/* the signs collected, and the next law to open */}
+      {/* the kids' forum, and the next law to open */}
       <div className="grid gap-4 md:gap-6 lg:grid-cols-[1.75fr_1fr] lg:gap-[1.667vw]">
-        <SignShelf lessons={lessons} done={progress.done} />
+        <Community />
         {upcoming && <ComingSoon lesson={upcoming} />}
       </div>
 
-      {/* 4: shortcuts */}
-      <section aria-label="קיצורי דרך" className="grid gap-4 md:grid-cols-2 md:gap-6 lg:gap-[1.667vw]">
-        <Shortcut
-          href={newest ? `${FORUM_HASH}/${encodeURIComponent(newest.id)}` : FORUM_HASH}
-          icon={<ForumIcon className="size-full" />}
-          kicker="שאלה חדשה בפורום"
-          title={newest?.title ?? "פורום לילדים"}
-          delay={260}
-        />
-        <Shortcut
-          href="#lessons"
-          icon={<LessonsIcon className="size-[66%]" />}
-          kicker="כל השיעורים"
-          title={`${built.length} חוקים פתוחים לך`}
-          delay={320}
-        />
-      </section>
+      {/* everything opened so far, to go back to any time */}
+      <Library lessons={built} stepHref={stepHref} />
     </div>
   );
 }
@@ -219,166 +172,6 @@ function ContinueCard({
         </a>
       </div>
     </article>
-  );
-}
-
-/**
- * All the laws as stops along the lesson road (the same light-blue track and coral line as the steps road):
- * a round picture for each law, coral up to the current one, the snail standing on it.
- * Phones and tablets scroll it sideways and start at the current stop.
- */
-function LawRoad({ lessons, current, done }: { lessons: HomeLesson[]; current: number; done: number[] }) {
-  const scroller = useRef<HTMLDivElement>(null);
-  const currentRef = useRef<HTMLLIElement>(null);
-  const reach = ((current - 0.5) / lessons.length) * 100;
-
-  useEffect(() => {
-    const box = scroller.current;
-    const stop = currentRef.current;
-    if (!box || !stop || box.scrollWidth <= box.clientWidth) return;
-    const b = box.getBoundingClientRect();
-    const r = stop.getBoundingClientRect();
-    box.scrollLeft += r.left + r.width / 2 - (b.left + b.width / 2);
-  }, []);
-
-  return (
-    <div className={cn(card, "overflow-hidden")}>
-      <div ref={scroller} className="overflow-x-auto px-4 pb-5 pt-12 [scrollbar-width:thin] md:px-6 md:pt-14 lg:overflow-visible lg:px-[1.4vw] lg:pb-[1.3vw] lg:pt-[3.3vw]">
-        <ol className="relative grid min-w-[1100px] grid-cols-[repeat(20,minmax(0,1fr))] lg:min-w-0">
-          {/* the track, and the coral line up to the current law (RTL: it grows from the right) */}
-          <span aria-hidden="true" className="absolute inset-x-[2.5%] top-[24px] h-2 rounded-full bg-progress-track lg:top-[1.24vw] lg:h-[0.42vw]" />
-          <span
-            aria-hidden="true"
-            className="absolute right-[2.5%] top-[24px] h-2 origin-right rounded-full bg-primary motion-safe:animate-grow-x lg:top-[1.24vw] lg:h-[0.42vw]"
-            style={{ width: `${reach - 2.5}%` }}
-          />
-          {lessons.map((lesson) => (
-            <RoadStop
-              key={lesson.number}
-              lesson={lesson}
-              isCurrent={lesson.number === current}
-              isDone={done.includes(lesson.number)}
-              itemRef={lesson.number === current ? currentRef : undefined}
-            />
-          ))}
-        </ol>
-      </div>
-    </div>
-  );
-}
-
-function RoadStop({
-  lesson,
-  isCurrent,
-  isDone,
-  itemRef,
-}: {
-  lesson: HomeLesson;
-  isCurrent: boolean;
-  isDone: boolean;
-  itemRef?: React.Ref<HTMLLIElement>;
-}) {
-  const { number, title, image, href } = lesson;
-  const locked = !href;
-  const face = (
-    <>
-      <span
-        className={cn(
-          "relative block size-[56px] rounded-full bg-card p-[3px] transition-transform duration-300 lg:size-[2.9vw] lg:p-[0.16vw]",
-          isCurrent ? "ring-[3px] ring-primary lg:ring-[0.16vw]" : isDone ? "ring-2 ring-primary/70" : "ring-2 ring-mist/60",
-          href && "group-hover:-translate-y-1",
-        )}
-      >
-        {image ? (
-          <img src={image.src} alt="" loading="lazy" className={cn("size-full rounded-full object-cover", locked && "opacity-45 grayscale-[0.7]")} />
-        ) : (
-          <span className="block size-full rounded-full bg-surface" />
-        )}
-        {isDone && (
-          <span className="absolute -bottom-1 -left-1 flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground lg:size-[1.15vw]">
-            <Check className="size-3 lg:size-[0.7vw]" strokeWidth={3.5} />
-          </span>
-        )}
-        {locked && (
-          <span className="absolute -bottom-1 -left-1 flex size-5 items-center justify-center rounded-full bg-card text-mist ring-1 ring-mist/50 lg:size-[1.15vw]">
-            <Lock className="size-2.5 lg:size-[0.6vw]" strokeWidth={2.6} />
-          </span>
-        )}
-        {isCurrent && (
-          <img
-            src={SNAIL_SRC}
-            alt=""
-            className="absolute -top-[38px] left-1/2 w-[40px] -translate-x-1/2 motion-safe:animate-bob lg:-top-[2.15vw] lg:w-[2.3vw]"
-          />
-        )}
-      </span>
-      <span className={cn("mt-2 block text-[14px] leading-tight md:text-[15px] lg:mt-[0.5vw] lg:text-[0.83vw]", isCurrent ? "font-bold text-primary" : locked && "opacity-60")}>
-        {number}
-      </span>
-      <span
-        className={cn(
-          "pointer-events-none absolute top-full z-10 mt-1 whitespace-nowrap rounded-full bg-foreground px-3 py-1 text-[13px] text-card opacity-0 transition-opacity lg:px-[0.7vw] lg:text-[0.78vw]",
-          "group-hover:opacity-100 group-focus-visible:opacity-100",
-        )}
-      >
-        {title}
-        {locked && lesson.opensInDays != null && ` · בעוד ${lesson.opensInDays} ימים`}
-      </span>
-    </>
-  );
-
-  const label = `חוק מספר ${number}: ${title}${isDone ? " (סיימתי)" : isCurrent ? " (אני כאן)" : locked ? (lesson.opensInDays != null ? ` (נפתח בעוד ${lesson.opensInDays} ימים)` : " (עוד לא נפתח)") : ""}`;
-
-  return (
-    <li ref={itemRef} className="relative flex justify-center" aria-current={isCurrent ? "step" : undefined}>
-      {href ? (
-        <a href={href} aria-label={label} className="group relative flex flex-col items-center rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          {face}
-        </a>
-      ) : (
-        <div role="img" aria-label={label} className="group relative flex flex-col items-center">
-          {face}
-        </div>
-      )}
-    </li>
-  );
-}
-
-/** A soft card with a round icon, a small kicker and a one-line title, leading somewhere. */
-function Shortcut({
-  href,
-  download,
-  icon,
-  kicker,
-  title,
-  delay,
-}: {
-  href: string;
-  download?: string;
-  icon: React.ReactNode;
-  kicker: string;
-  title: string;
-  delay: number;
-}) {
-  return (
-    <a
-      href={href}
-      download={download}
-      className={cn(
-        card,
-        "group flex min-w-0 items-center gap-4 p-4 transition-transform duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] motion-safe:animate-fade-up md:p-5 lg:gap-[1vw] lg:p-[1.25vw]",
-      )}
-      style={{ animationDelay: `${delay}ms` }}
-    >
-      <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-surface text-primary md:size-16 lg:size-[3.4vw]">
-        <span className="flex size-[60%] items-center justify-center">{icon}</span>
-      </span>
-      <span className="min-w-0 flex-1 text-right">
-        <span className="block text-[14px] opacity-80 md:text-[16px] lg:text-[0.94vw]">{kicker}</span>
-        <span className="mt-0.5 block truncate text-[18px] font-bold md:text-[20px] lg:text-[1.15vw]">{title}</span>
-      </span>
-      <ArrowLeftIcon className="size-5 shrink-0 text-primary transition-transform duration-300 motion-safe:group-hover:-translate-x-1 lg:size-[1.1vw]" />
-    </a>
   );
 }
 
@@ -458,43 +251,6 @@ function DailyTip() {
       <p className="font-hand text-[30px] leading-[1.25] md:text-[38px] lg:text-[2.25vw]">{tipOfTheDay()}</p>
       <p className="text-[14px] opacity-80 md:text-[16px] lg:text-[0.94vw]">כותב החוק</p>
     </aside>
-  );
-}
-
-/**
- * "אוסף התמרורים שלי": a round sign for every law, on a shelf. A finished law's sign is coral and its own;
- * the rest wait as dashed outlines with their number.
- */
-function SignShelf({ lessons, done }: { lessons: HomeLesson[]; done: number[] }) {
-  return (
-    <section aria-labelledby="signs-title" className={cn(card, "p-5 motion-safe:animate-fade-up md:p-7 lg:p-[1.667vw]")}>
-      <div className="mb-4 flex items-baseline justify-between gap-4 lg:mb-[1.1vw]">
-        <h2 id="signs-title" className={sectionTitle}>אוסף התמרורים שלי</h2>
-        <p className="text-[15px] md:text-[18px] lg:text-[1.05vw]">
-          {done.length} מתוך {lessons.length}
-        </p>
-      </div>
-      <ul className="grid grid-cols-5 gap-x-2 gap-y-4 md:grid-cols-10 md:gap-x-3 lg:gap-x-[0.6vw] lg:gap-y-[1vw]">
-        {lessons.map((l) => {
-          const got = done.includes(l.number);
-          return (
-            <li key={l.number} className="flex flex-col items-center gap-1.5 text-center lg:gap-[0.35vw]" aria-label={`תמרור חוק ${l.number}: ${l.title}${got ? "" : " (עוד לא)"}`}>
-              <span
-                className={cn(
-                  "flex aspect-square w-full max-w-[64px] items-center justify-center rounded-full text-[20px] font-bold md:text-[22px] lg:max-w-[3.6vw] lg:text-[1.35vw]",
-                  got
-                    ? "border-[5px] border-primary bg-card text-foreground shadow-[0_4px_10px_hsl(var(--primary)/0.25)] lg:border-[0.3vw]"
-                    : "border-2 border-dashed border-mist text-mist",
-                )}
-              >
-                {l.number}
-              </span>
-              <span className={cn("line-clamp-2 text-[11px] leading-tight md:text-[12px] lg:text-[0.68vw]", !got && "opacity-45")}>{l.title}</span>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
   );
 }
 
@@ -630,5 +386,224 @@ function NewLawBanner({ lesson, href }: { lesson: HomeLesson; href: string }) {
         <ArrowLeftIcon className="size-6 text-primary transition-transform duration-300 ease-out motion-safe:group-hover:-translate-x-1 lg:size-[1.25vw]" />
       </span>
     </a>
+  );
+}
+
+/* ---------- a surprise for every law finished ---------- */
+
+const BONUS_SNAILS = 3;
+
+/**
+ * "יש לך הפתעה!": every law the child finishes leaves a scratch card here. Scratching it (finger or mouse)
+ * shows the law's road sign and adds bonus snails. With nothing to scratch, it says where the next one waits.
+ */
+function SurpriseCard({ done, current, lessons, onEarn }: { done: number[]; current: HomeLesson; lessons: HomeLesson[]; onEarn: (key: string) => void }) {
+  const [opened, setOpened] = useState(loadOpenedSurprises);
+  const pending = done.find((n) => !opened.includes(n));
+  const [revealed, setRevealed] = useState<number | null>(null);
+  const shown = revealed ?? pending;
+  const law = shown != null ? lessons.find((l) => l.number === shown) : undefined;
+
+  const reveal = () => {
+    if (pending == null) return;
+    saveOpenedSurprise(pending);
+    for (let i = 1; i <= BONUS_SNAILS; i++) onEarn(`surprise-${pending}-${i}`);
+    setRevealed(pending);
+    setOpened((o) => [...o, pending]);
+  };
+
+  return (
+    <section aria-labelledby="surprise-title" className={cn(card, "flex flex-col gap-3 p-5 motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] md:p-6 lg:gap-[0.8vw] lg:p-[1.4vw]")}>
+      <div className="flex items-center gap-2 lg:gap-[0.5vw]">
+        <Gift className="size-6 text-primary lg:size-[1.4vw]" />
+        <h2 id="surprise-title" className="text-[20px] font-bold md:text-[24px] lg:text-[1.4vw]">
+          {law ? (revealed ? "איזו הפתעה!" : "יש לך הפתעה!") : "ההפתעה הבאה"}
+        </h2>
+      </div>
+
+      {law ? (
+        <>
+          <p className="text-[15px] md:text-[18px] lg:text-[1.05vw]">{revealed ? `קיבלת את התמרור של חוק ${law.number}, ועוד ${BONUS_SNAILS} חלזונות!` : `סיימת את חוק ${law.number}. גרדו כאן עם האצבע או העכבר`}</p>
+          <ScratchArea key={law.number} done={revealed != null} onDone={reveal}>
+            <div className="flex size-full flex-col items-center justify-center gap-2 bg-surface lg:gap-[0.5vw]">
+              <span className="flex size-[92px] items-center justify-center rounded-full border-[7px] border-primary bg-card text-[34px] font-bold shadow-[0_6px_16px_hsl(var(--primary)/0.3)] md:size-[110px] lg:size-[6vw] lg:border-[0.4vw] lg:text-[2vw]">
+                {law.number}
+              </span>
+              <span className="text-[18px] font-bold text-primary md:text-[22px] lg:text-[1.3vw]">{law.title}</span>
+              <span dir="ltr" className="flex items-center gap-1 text-[16px] font-bold md:text-[18px] lg:text-[1.05vw]">
+                +{BONUS_SNAILS}
+                <img src={SNAIL_SRC} alt="חלזונות" className="w-7 lg:w-[1.6vw]" />
+              </span>
+            </div>
+          </ScratchArea>
+        </>
+      ) : (
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-[16px] border-2 border-dashed border-mist p-5 text-center lg:gap-[0.7vw] lg:rounded-[1vw] lg:p-[1.2vw]">
+          <Gift className="size-12 text-mist lg:size-[3vw]" strokeWidth={1.5} />
+          <p className="text-[16px] md:text-[19px] lg:text-[1.1vw]">
+            בסוף <strong>חוק {current.number}</strong> מחכה לך כרטיס גירוד עם תמרור ועוד {BONUS_SNAILS} חלזונות.
+          </p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** A coral cover over the prize; scratching clears it, and past ~45% it opens all the way. */
+function ScratchArea({ children, done, onDone }: { children: ReactNode; done: boolean; onDone: () => void }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const drawing = useRef(false);
+  const finished = useRef(done);
+
+  useEffect(() => {
+    const c = canvas.current;
+    if (!c || done) return;
+    const rect = c.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    c.width = rect.width * dpr;
+    c.height = rect.height * dpr;
+    const ctx = c.getContext("2d")!;
+    ctx.scale(dpr, dpr);
+    const g = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+    g.addColorStop(0, "#EC6F59");
+    g.addColorStop(1, "#F49A7B");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.fillStyle = "rgba(255,255,255,0.9)";
+    ctx.font = `bold ${Math.max(18, rect.width / 14)}px Polin, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("גרדו כאן ✨", rect.width / 2, rect.height / 2);
+  }, [done]);
+
+  const scratch = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!drawing.current || finished.current) return;
+    const c = e.currentTarget;
+    const r = c.getBoundingClientRect();
+    const ctx = c.getContext("2d")!;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.arc(e.clientX - r.left, e.clientY - r.top, Math.max(18, r.width / 14), 0, Math.PI * 2);
+    ctx.fill();
+  };
+
+  const check = () => {
+    drawing.current = false;
+    const c = canvas.current;
+    if (!c || finished.current) return;
+    const data = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+    let clear = 0;
+    for (let i = 3; i < data.length; i += 4 * 16) if (data[i] === 0) clear++;
+    if (clear / (data.length / (4 * 16)) > 0.45) {
+      finished.current = true;
+      onDone();
+    }
+  };
+
+  return (
+    <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] sm:rounded-[20px] lg:rounded-[1.05vw]">
+      {children}
+      {!done && (
+        <canvas
+          ref={canvas}
+          aria-label="כרטיס גירוד: גרדו כדי לגלות את ההפתעה"
+          role="img"
+          className="absolute inset-0 size-full cursor-pointer touch-none"
+          onPointerDown={(e) => {
+            drawing.current = true;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            scratch(e);
+          }}
+          onPointerMove={scratch}
+          onPointerUp={check}
+          onPointerCancel={check}
+        />
+      )}
+      {!done && (
+        <button type="button" onClick={onDone} className="absolute bottom-2 left-2 rounded-full bg-card/90 px-3 py-1 text-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:text-[0.75vw]">
+          לגלות בלי לגרד
+        </button>
+      )}
+    </div>
+  );
+}
+
+/* ---------- community ---------- */
+
+/** The kids' forum: the newest question, and one still waiting for an answer. */
+function Community() {
+  const threads = buildThreads(loadStored());
+  const newest = threads[0];
+  const waiting = [...threads].sort((a, b) => a.replies.length - b.replies.length).find((t) => t.id !== newest?.id);
+  const href = (id: string) => `${FORUM_HASH}/${encodeURIComponent(id)}`;
+  return (
+    <section aria-labelledby="community-title" className={cn(card, "flex flex-col gap-4 p-5 motion-safe:animate-fade-up md:p-7 lg:gap-[1vw] lg:p-[1.667vw]")}>
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 id="community-title" className={cn(sectionTitle, "flex items-center gap-2 lg:gap-[0.5vw]")}>
+          <ForumIcon className="size-7 text-primary lg:size-[1.7vw]" />
+          מה קורה בפורום
+        </h2>
+        <a href={FORUM_HASH} className="text-[16px] text-primary underline-offset-4 hover:underline md:text-[19px] lg:text-[1.05vw]">לפורום</a>
+      </div>
+      <div className="grid gap-3 md:grid-cols-2 lg:gap-[0.8vw]">
+        {newest && (
+          <a href={href(newest.id)} className="group flex flex-col gap-1 rounded-[16px] bg-surface p-4 transition-colors hover:bg-answer lg:rounded-[1vw] lg:p-[1vw]">
+            <span className="text-[14px] opacity-80 md:text-[16px] lg:text-[0.9vw]">שאלה חדשה</span>
+            <span className="text-[17px] font-bold leading-snug md:text-[19px] lg:text-[1.1vw]">{newest.title}</span>
+            <span className="mt-auto pt-1 text-[14px] text-primary md:text-[16px] lg:text-[0.9vw]">{newest.replies.length} תשובות</span>
+          </a>
+        )}
+        {waiting && (
+          <a href={href(waiting.id)} className="group flex flex-col gap-1 rounded-[16px] bg-brand-sun/45 p-4 transition-[filter] hover:brightness-[1.02] lg:rounded-[1vw] lg:p-[1vw]">
+            <span className="text-[14px] font-bold md:text-[16px] lg:text-[0.9vw]">ילד צריך עזרה. תעזור לו?</span>
+            <span className="text-[17px] font-bold leading-snug md:text-[19px] lg:text-[1.1vw]">{waiting.title}</span>
+            <span className="mt-auto flex items-center gap-1 pt-1 text-[14px] text-primary md:text-[16px] lg:text-[0.9vw]">
+              לענות ולקבל חילזון
+              <ArrowLeftIcon className="size-4 transition-transform motion-safe:group-hover:-translate-x-1 lg:size-[0.9vw]" />
+            </span>
+          </a>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- everything opened so far ---------- */
+
+/** Every law open to the child, with a way straight back to its game, videos, practice and sheet. */
+function Library({ lessons, stepHref }: { lessons: HomeLesson[]; stepHref: (lesson: number, step: number) => string }) {
+  const chip = "rounded-full bg-surface px-3 py-1.5 text-[14px] transition-colors hover:bg-answer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-[16px] lg:px-[0.7vw] lg:py-[0.35vw] lg:text-[0.9vw]";
+  return (
+    <section aria-labelledby="library-title" className="motion-safe:animate-fade-up">
+      <div className="mb-3 flex items-baseline justify-between gap-4 md:mb-4 lg:mb-[1vw]">
+        <h2 id="library-title" className={sectionTitle}>כל מה שנפתח לי</h2>
+        <a href="#lessons" className="text-[16px] text-primary underline-offset-4 hover:underline md:text-[19px] lg:text-[1.05vw]">לכל השיעורים</a>
+      </div>
+      <ul className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3 lg:gap-[1.25vw]">
+        {lessons.map((l) => (
+          <li key={l.number} className={cn(card, "flex gap-3 p-2 sm:p-3 lg:gap-[0.8vw] lg:p-[0.7vw]")}>
+            <a href={stepHref(l.number, 0)} className="block aspect-square w-[96px] shrink-0 overflow-hidden rounded-[14px] md:w-[110px] lg:w-[6.4vw] lg:rounded-[0.9vw]" aria-label={`חוק ${l.number}: ${l.title}`}>
+              {l.image && <img src={l.image.src} alt="" loading="lazy" className="size-full object-cover" />}
+            </a>
+            <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 text-right lg:gap-[0.45vw]">
+              <p className="truncate text-[18px] font-bold md:text-[20px] lg:text-[1.15vw]">
+                <span className="text-primary">חוק {l.number}:</span> {l.title}
+              </p>
+              <div className="flex flex-wrap gap-1.5 lg:gap-[0.35vw]">
+                <a href={stepHref(l.number, 1)} className={chip}>משחק נהיגה</a>
+                <a href={stepHref(l.number, 2)} className={chip}>סרטונים</a>
+                <a href={stepHref(l.number, 3)} className={chip}>תרגול</a>
+                {l.sheet && (
+                  <a href={l.sheet.href} download={l.sheet.name} className={cn(chip, "inline-flex items-center gap-1")}>
+                    <Download className="size-3.5 lg:size-[0.8vw]" />
+                    דף להדפסה
+                  </a>
+                )}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

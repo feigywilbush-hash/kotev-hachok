@@ -10,7 +10,8 @@ import { FORUM_HASH, isForumHash } from "@/forum/forumData";
 import { AccountBanner, AccountPage, savedChildName } from "@/components/kotev/pages/AccountPage";
 import { HomeBanner, HomePage, type HomeLesson } from "@/components/kotev/pages/HomePage";
 import { LessonsBanner, LessonsPage, type Lesson } from "@/components/kotev/pages/LessonsPage";
-import { accessFor, loadEarned, loadProgress, saveEarned, saveVisit } from "@/lib/progress";
+import { accessFor, loadEarned, loadMember, loadProgress, saveEarned, saveMember, saveVisit } from "@/lib/progress";
+import { SalesPage } from "@/components/kotev/pages/SalesPage";
 import { HomePracticeStep } from "@/components/kotev/steps/HomePracticeStep";
 import { IntroStep } from "@/components/kotev/steps/IntroStep";
 import { NoEntryVideo } from "@/components/kotev/steps/NoEntryVideo";
@@ -129,7 +130,7 @@ const HOME_LESSONS: HomeLesson[] = LESSONS.map((l, i) => {
  * When the child signed up (null = not signed up: only law 1 is open). Until there are real accounts,
  * the demo child "דניאל" signed up 10 days ago, so laws 1-3 are open and law 4 opens in 4 days.
  */
-const DEMO_SIGNED_UP_AT: number | null = Date.now() - 10 * 86_400_000;
+const DEMO_SIGNED_UP_AT: number = Date.now() - 10 * 86_400_000;
 
 const HOME_HASH = "#home";
 /** The site opens on the home page (no address, or #home). */
@@ -167,6 +168,24 @@ const Index = () => {
   const [showHome, setShowHome] = useState(isHomePage);
   const [showAccount, setShowAccount] = useState(isAccountPage);
   const [childName, setChildName] = useState(() => savedChildName("דניאל"));
+  // Bought access or not. Visitors see the sales page as the home page and can try law 1 only.
+  const [member, setMember] = useState(loadMember);
+  const [joinOpen, setJoinOpen] = useState(false);
+  const signedUpAt = member ? DEMO_SIGNED_UP_AT : null;
+  const access = accessFor(signedUpAt, LESSON_COUNT);
+  const login = () => {
+    saveMember(true);
+    setMember(true);
+    setJoinOpen(false);
+    window.location.hash = HOME_HASH;
+    window.scrollTo({ top: 0 });
+  };
+  const logout = () => {
+    saveMember(false);
+    setMember(false);
+    window.location.hash = HOME_HASH;
+    window.scrollTo({ top: 0 });
+  };
 
   // Snail points: one for each step finished and each success inside a step (and each day of the home challenge).
   // Each success counts once (keyed), so replaying the game or revisiting a step doesn't add more.
@@ -202,9 +221,16 @@ const Index = () => {
 
   // Remember the step the child is on, for "ממשיכים מאיפה שעצרת" on the home page.
   const inLesson = !showHome && !showLessons && !showForum && !showAccount;
+  // Laws after the first are for children who bought access: visitors go to the price on the sales page.
+  const lockedLesson = inLesson && !member && lesson.number > 1;
   useEffect(() => {
-    if (inLesson) saveVisit(lesson.number, step);
-  }, [inLesson, lesson.number, step]);
+    if (inLesson && !lockedLesson) saveVisit(lesson.number, step);
+  }, [inLesson, lockedLesson, lesson.number, step]);
+  useEffect(() => {
+    if (!lockedLesson) return;
+    window.location.replace(HOME_HASH);
+    window.setTimeout(() => document.querySelector("#sales-price")?.scrollIntoView({ block: "start" }), 120);
+  }, [lockedLesson]);
 
   // Points are keyed by law too, so finishing the same step in another law still counts.
   const earnHere = (key: string) => earn(`${lesson.number}-${key}`);
@@ -224,15 +250,27 @@ const Index = () => {
           points={points}
           lessons={LESSONS}
           progress={loadProgress()}
-          access={accessFor(DEMO_SIGNED_UP_AT, LESSON_COUNT)}
-          signedUpAt={DEMO_SIGNED_UP_AT}
+          access={access}
+          signedUpAt={signedUpAt}
           onNameChange={(name) => setChildName(name || "דניאל")}
+          onLogout={member ? logout : undefined}
         />
       </KotevLayout>
     );
   }
 
-  if (showHome) {
+  if (showHome || lockedLesson) {
+    if (!member) {
+      return (
+        <SalesPage
+          lessons={LESSONS}
+          trialHref={stepHash(1, 0)}
+          joinOpen={joinOpen}
+          onJoinOpenChange={setJoinOpen}
+          onDemoLogin={login}
+        />
+      );
+    }
     return (
       <KotevLayout user={{ name: childName, points }} banner={<HomeBanner userName={childName} />} activeHref={HOME_HASH}>
         <HomePage
@@ -240,7 +278,7 @@ const Index = () => {
           lessons={HOME_LESSONS}
           steps={LESSON_STEPS}
           progress={loadProgress()}
-          access={accessFor(DEMO_SIGNED_UP_AT, LESSON_COUNT)}
+          access={access}
           stepHref={stepHash}
           onEarn={earn}
         />
@@ -259,7 +297,8 @@ const Index = () => {
   if (showLessons) {
     return (
       <KotevLayout user={{ name: childName, points }} banner={<LessonsBanner />} activeHref={LESSONS_HASH}>
-        <LessonsPage lessons={LESSONS} />
+        {/* Visitors can open law 1; the other built laws lead to the sales page. */}
+        <LessonsPage lessons={member ? LESSONS : LESSONS.map((l) => (l.number > 1 && l.href ? { ...l, href: HOME_HASH } : l))} />
       </KotevLayout>
     );
   }
