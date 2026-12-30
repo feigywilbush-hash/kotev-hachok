@@ -123,7 +123,7 @@ export const lesson2: LessonContent = {
           image: { src: "./assets/comic-hierarchy-teacher.webp", alt: "בכיתה: תלמיד צוחק עם תיק על הגב מנופף לשלום באמצע השיעור, והמורה עומדת נבוכה" },
           speech: "אני הולך הביתה, למדתי מספיק להיום!",
           bubble: { cx: 920, cy: 140, rx: 228, ry: 115.5 },
-          speakers: [{ x: 745, y: 335 }, { x: 540, y: 318 }],
+          speakers: [{ x: 735, y: 345 }, { x: 548, y: 300 }],
           example: "המורה, מתי נגמר השיעור?",
           praise: "נכון! בכיתה המורה מחליטה מתי השיעור נגמר, לא התלמיד.",
         },
