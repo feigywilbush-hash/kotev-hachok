@@ -81,7 +81,7 @@ const UPCOMING_LESSONS: Record<number, Pick<Lesson, "title"> & Partial<Pick<Less
   },
   15: {
     title: "אמירת תודה",
-    image: { src: "./assets/lesson-15g.webp", alt: "אמא מגישה לילד עם הכובע הכחול-לבן כריך במטבח, והוא אומר לה תודה בחיוך ויד על הלב" },
+    image: { src: "./assets/lesson-15h.webp", alt: "אמא מגישה לילד עם הכובע הכחול-לבן כריך במטבח, והוא אומר לה תודה בחיוך ויד על הלב" },
   },
   16: {
     title: "יוזמה",
