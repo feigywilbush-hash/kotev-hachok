@@ -7,6 +7,7 @@ import { NoEntryDriveGame } from "@/components/kotev/games/NoEntryDriveGame";
 import { KotevLayout } from "@/components/kotev/KotevLayout";
 import { ForumBanner, ForumPage } from "@/components/kotev/pages/ForumPage";
 import { FORUM_HASH, isForumHash } from "@/forum/forumData";
+import { AccountBanner, AccountPage, savedChildName } from "@/components/kotev/pages/AccountPage";
 import { HomeBanner, HomePage, type HomeLesson } from "@/components/kotev/pages/HomePage";
 import { LessonsBanner, LessonsPage, type Lesson } from "@/components/kotev/pages/LessonsPage";
 import { accessFor, loadEarned, loadProgress, saveEarned, saveVisit } from "@/lib/progress";
@@ -134,6 +135,9 @@ const HOME_HASH = "#home";
 /** The site opens on the home page (no address, or #home). */
 const isHomePage = () => window.location.hash === "" || window.location.hash === "#" || window.location.hash === HOME_HASH;
 
+const ACCOUNT_HASH = "#account";
+const isAccountPage = () => window.location.hash === ACCOUNT_HASH;
+
 const LESSONS_HASH = "#lessons";
 const isLessonsPage = () => window.location.hash === LESSONS_HASH;
 const isForumPage = () => isForumHash(window.location.hash);
@@ -161,6 +165,8 @@ const Index = () => {
   const [showLessons, setShowLessons] = useState(isLessonsPage);
   const [showForum, setShowForum] = useState(isForumPage);
   const [showHome, setShowHome] = useState(isHomePage);
+  const [showAccount, setShowAccount] = useState(isAccountPage);
+  const childName = savedChildName("דניאל");
 
   // Snail points: one for each step finished and each success inside a step (and each day of the home challenge).
   // Each success counts once (keyed), so replaying the game or revisiting a step doesn't add more.
@@ -186,6 +192,7 @@ const Index = () => {
       setShowLessons(isLessonsPage());
       setShowForum(isForumPage());
       setShowHome(isHomePage());
+      setShowAccount(isAccountPage());
       setPlace(placeFromHash());
       window.scrollTo({ top: 0 });
     };
@@ -194,7 +201,7 @@ const Index = () => {
   }, []);
 
   // Remember the step the child is on, for "ממשיכים מאיפה שעצרת" on the home page.
-  const inLesson = !showHome && !showLessons && !showForum;
+  const inLesson = !showHome && !showLessons && !showForum && !showAccount;
   useEffect(() => {
     if (inLesson) saveVisit(lesson.number, step);
   }, [inLesson, lesson.number, step]);
@@ -209,9 +216,24 @@ const Index = () => {
     },
   };
 
+  if (showAccount) {
+    return (
+      <KotevLayout user={{ name: childName, points }} banner={<AccountBanner userName={childName} />} activeHref={ACCOUNT_HASH}>
+        <AccountPage
+          childName={childName}
+          points={points}
+          lessons={LESSONS}
+          progress={loadProgress()}
+          access={accessFor(DEMO_SIGNED_UP_AT, LESSON_COUNT)}
+          signedUpAt={DEMO_SIGNED_UP_AT}
+        />
+      </KotevLayout>
+    );
+  }
+
   if (showHome) {
     return (
-      <KotevLayout user={{ name: "דניאל", points }} banner={<HomeBanner userName="דניאל" />} activeHref={HOME_HASH}>
+      <KotevLayout user={{ name: childName, points }} banner={<HomeBanner userName={childName} />} activeHref={HOME_HASH}>
         <HomePage
           points={points}
           lessons={HOME_LESSONS}
@@ -227,15 +249,15 @@ const Index = () => {
 
   if (showForum) {
     return (
-      <KotevLayout user={{ name: "דניאל", points }} banner={<ForumBanner />} activeHref={FORUM_HASH}>
-        <ForumPage userName="דניאל" onEarn={earn} />
+      <KotevLayout user={{ name: childName, points }} banner={<ForumBanner />} activeHref={FORUM_HASH}>
+        <ForumPage userName={childName} onEarn={earn} />
       </KotevLayout>
     );
   }
 
   if (showLessons) {
     return (
-      <KotevLayout user={{ name: "דניאל", points }} banner={<LessonsBanner />} activeHref={LESSONS_HASH}>
+      <KotevLayout user={{ name: childName, points }} banner={<LessonsBanner />} activeHref={LESSONS_HASH}>
         <LessonsPage lessons={LESSONS} />
       </KotevLayout>
     );
@@ -243,7 +265,7 @@ const Index = () => {
 
   return (
     <KotevLayout
-      user={{ name: "דניאל", points }}
+      user={{ name: childName, points }}
       steps={LESSON_STEPS}
       currentStep={step}
       stepProgress={STEP_PROGRESS[step]}

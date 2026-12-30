@@ -35,7 +35,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "פורום לילדים", href: "#forum", icon: ForumIcon, fullSize: true },
   { label: "קבצים להדפסה", href: "/printables", icon: PrintIcon },
   { label: "הדרכה להורים", href: "/parents", icon: ParentsIcon },
-  { label: "חשבון", href: "/account", icon: AccountIcon, fullSize: true },
+  { label: "חשבון", href: "#account", icon: AccountIcon, fullSize: true },
 ];
 
 export type SidebarUser = {
