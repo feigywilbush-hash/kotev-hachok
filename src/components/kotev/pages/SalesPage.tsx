@@ -165,7 +165,7 @@ function Hero({ onJoin, trialHref }: { onJoin: () => void; trialHref: string }) 
             <TrialLink href={trialHref} />
           </div>
           <p className="mt-4 text-[15px] opacity-80 md:text-[17px]">
-            <s className="opacity-70">{FULL_PRICE} ₪</s> · {PRICE} ₪ במחיר השקה · תשלום אחד, בלי מנוי
+            <s className="opacity-70">{FULL_PRICE} ₪</s> · {PRICE} ₪ במחיר השקה · גישה לשנה, בלי חידוש אוטומטי
           </p>
         </div>
 
@@ -489,7 +489,7 @@ function Price({ onJoin }: { onJoin: () => void }) {
               <span className="text-[clamp(52px,5vw,76px)] font-bold leading-none text-primary">{PRICE} ₪</span>
               <s className="text-[22px] opacity-60">{FULL_PRICE} ₪</s>
             </p>
-            <p className="mt-2 text-[16px] opacity-80">תשלום אחד, בלי מנוי ובלי חיובים חוזרים</p>
+            <p className="mt-2 text-[16px] opacity-80">תשלום אחד לשנה שלמה, בלי חידוש אוטומטי</p>
             <ul className="mt-6 flex flex-col gap-3">
               {included.map((it) => (
                 <li key={it} className="flex items-start gap-3 text-[17px] md:text-[18px]">
@@ -514,7 +514,7 @@ const FAQ: [string, string][] = [
   ["למי זה מתאים?", "לילדים שרוצים ללמוד ולתרגל קודים חברתיים בצורה ברורה ומדורגת, ולהורים שמחפשים שפה משותפת וכלים לבית."],
   ["אפשר לנסות לפני שקונים?", "כן. החוק הראשון, שמירת פרטיות, פתוח לכולם עם כל חמשת השלבים, בלי הרשמה."],
   ["איך החוקים נפתחים?", "מיד אחרי הרכישה נפתח החוק השני, ומשם נפתח חוק חדש בכל שבוע, לפי יום ההצטרפות של הילד. ככה יש זמן לתרגל כל חוק בבית."],
-  ["זה מנוי?", "לא. משלמים פעם אחת ומקבלים גישה למערכת, בלי חיובים חוזרים."],
+  ["זה מנוי מתחדש?", "לא. משלמים פעם אחת ומקבלים גישה למערכת לשנה שלמה. אין חידוש אוטומטי ואין חיובים נוספים."],
   ["צריך שהורה יישב ליד הילד?", "הילד יכול לעבור את השלבים לבד. בשלב יישום בבית יש דף פעילות ואתגר שבועי שכדאי לעשות יחד."],
   ["הפורום בטוח לילדים?", "הפורום מנוהל ויש לו כללים ברורים. אסור לשתף בו פרטים אישיים, וכותב החוק עונה בו בעצמו."],
 ];

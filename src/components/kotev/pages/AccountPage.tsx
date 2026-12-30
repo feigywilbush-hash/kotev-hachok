@@ -91,7 +91,7 @@ table{width:100%;border-collapse:collapse;margin-top:28px}td,th{padding:12px;bor
 <h1>כותב החוק</h1><p class="muted">חשבונית מס קבלה (לדוגמה) · מספר ${escapeHtml(inv.number)}</p>
 <p>תאריך: ${dateFmt.format(inv.paidAt)}<br>לכבוד: ${escapeHtml(inv.parentName || "ההורה")}</p>
 <table><tr><th>פריט</th><th>סכום</th></tr>
-<tr><td>גישה למערכת כותב החוק עבור ${escapeHtml(inv.childName)}</td><td>${inv.amount} ₪</td></tr>
+<tr><td>גישה לשנה למערכת כותב החוק עבור ${escapeHtml(inv.childName)}</td><td>${inv.amount} ₪</td></tr>
 <tr class="total"><td>סה"כ שולם</td><td>${inv.amount} ₪</td></tr></table>
 <p class="muted">שולם בכרטיס אשראי.</p><script>window.onload=()=>window.print()</script></body></html>`;
   const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
@@ -242,6 +242,8 @@ function Field({ label, value, wide }: { label: string; value: string; wide?: bo
 }
 
 /** The yearly subscription: paid once, opens the site for a year, and doesn't renew by itself. */
+const YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+
 function Subscription({ access, signedUpAt, childName, parentName, total }: { access: Access; signedUpAt: number | null; childName: string; parentName: string; total: number }) {
   if (!access.signedUp || signedUpAt == null) {
     return (
@@ -253,7 +255,7 @@ function Subscription({ access, signedUpAt, childName, parentName, total }: { ac
         <p className={small}>החוק הראשון פתוח לכולם, כדי להכיר את הדרך. אחרי הרכישה נפתח החוק השני, ומשם חוק חדש בכל שבוע.</p>
         <p className="leading-none">
           <span className="text-[44px] font-bold text-primary md:text-[64px] lg:text-[3.8vw]">{PRICE} ₪</span>
-          <span className="text-[20px] md:text-[28px] lg:text-[1.667vw]"> תשלום אחד</span>
+          <span className="text-[20px] md:text-[28px] lg:text-[1.667vw]"> לשנה, בלי חידוש</span>
         </p>
         <a href="#home" className={cn(sunButton, "mt-auto text-center")}>לרכישה</a>
       </section>
@@ -278,15 +280,17 @@ function Subscription({ access, signedUpAt, childName, parentName, total }: { ac
           <div className="h-full rounded-full bg-primary transition-[width] duration-700" style={{ width: `${(access.open / total) * 100}%` }} />
         </div>
         <p className="mt-1.5 text-[14px] opacity-80 md:text-[17px] lg:mt-[0.4vw] lg:text-[0.95vw]">
-          {access.nextInDays == null ? "כל החוקים פתוחים." : `החוק הבא נפתח בעוד ${access.nextInDays} ימים. תשלום אחד, בלי חיובים חוזרים.`}
+          {access.nextInDays == null ? "כל החוקים פתוחים." : `החוק הבא נפתח בעוד ${access.nextInDays} ימים.`}
         </p>
       </div>
 
       <dl className="grid grid-cols-2 gap-3 rounded-[16px] bg-surface p-4 md:p-5 lg:gap-[0.8vw] lg:rounded-[1vw] lg:p-[1.1vw]">
         <Field label="תאריך הרכישה" value={dateFmt.format(signedUpAt)} />
+        <Field label="הגישה בתוקף עד" value={dateFmt.format(signedUpAt + YEAR_MS)} />
         <Field label="סכום" value={`${PRICE} ₪`} />
         <Field label="מספר חשבונית" value={invoice.number} />
         <Field label="אמצעי תשלום" value="כרטיס אשראי" />
+        <Field label="חידוש אוטומטי" value="לא" />
       </dl>
 
       <button
